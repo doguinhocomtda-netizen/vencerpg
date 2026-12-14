@@ -367,7 +367,7 @@
         <button data-import><img src="${icon("chest_madeira")}" alt=""><b>Importar palácios</b><small>do Dojo (backup) ou colados · vários de uma vez</small></button>
         <button data-tpl="facul"><img src="${icon("book")}" alt=""><b>Modelo: Faculdade</b><small>20 lóci · 4 lugares</small></button>
       </div>
-      ${VR.PalaceTrain && L.some(p => p.loci.length) ? `<button class="vr-btn block" data-train>Treinos: Flash de lóci, Saltos RAM, Rodízio e Prova Real</button>` : ""}
+      ${VR.PalaceTrain && L.some(p => p.loci.length) ? `<button class="vr-btn wide" data-train>Treinos: Flash de lóci, Saltos RAM, Rodízio e Prova Real</button>` : ""}
       <h3 class="vr-h3">Meus palácios <small class="vr-mono">${L.length}</small></h3>
       ${L.length ? `<div class="vr-pal-list">${L.slice().sort((a, b) => (isDue(b) - isDue(a)) || (b.created - a.created)).map(p => palCard(p)).join("")}</div>` : `<p class="vr-empty">Nenhum palácio ainda. Comece pelo salão onde você está.</p>`}`);
     const b = sh.body;

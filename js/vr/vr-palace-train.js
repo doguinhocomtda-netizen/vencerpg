@@ -71,7 +71,7 @@
           <h4 class="vr-pt-l">Ordem</h4>${chips("ordem", [["seq", "Na ordem"], ["rnd", "Aleatório"], ["rev", "De trás pra frente"], ["fracos", "Fracos primeiro"]], cfg.ordem)}
           <h4 class="vr-pt-l">Quantos</h4>${chips("n", [[10, "10"], [20, "20"], [50, "50"], [0, "Todos"]], cfg.n)}
           <h4 class="vr-pt-l">Avanço automático</h4>${chips("auto", [[0, "Desligado"], [3, "3 s"], [5, "5 s"], [8, "8 s"]], cfg.auto)}
-          <button class="vr-btn block" data-pt-start>Começar</button>`);
+          <button class="vr-btn wide" data-pt-start>Começar</button>`);
         bindTabs(); bindChips(cfg);
         sh.body.querySelector("[data-pt-start]").onclick = () => runFlash(sel);
       } else if (tab === "ram") {
@@ -82,7 +82,7 @@
           <h4 class="vr-pt-l">Tipos de pergunta</h4>
           <div class="vr-tabs wrap">${Object.entries(PC.RAM_T).map(([k, n]) => `<button class="vr-tab ${ram.types[k] ? "on" : ""}" data-pt-type="${k}">${n}</button>`).join("")}</div>
           <h4 class="vr-pt-l">Quantas</h4>${chips("n", [[10, "10"], [15, "15"], [30, "30"]], ram.n)}
-          <button class="vr-btn block" data-pt-start>Começar</button>`);
+          <button class="vr-btn wide" data-pt-start>Começar</button>`);
         bindTabs(); bindChips(ram);
         sh.body.querySelectorAll("[data-pt-type]").forEach(b => b.onclick = () => { const k = b.dataset.ptType; ram.types[k] = !ram.types[k]; home(); });
         sh.body.querySelector("[data-pt-start]").onclick = () => runRam(selPals(ram.pal));
@@ -106,7 +106,7 @@
         sh.set(`${head()}
           <p class="vr-hint">Recordação tardia: as cenas que você gravou nos lóci (Flash de números ou Arena com palácio) voltam depois de pelo menos 1 hora. Compare com a primeira nota.</p>
           ${ready.length ? `<div class="vr-list">${ready.map(x => `<div class="vr-li" data-pt-scene><span>${esc(x.locus)} <small>· ${esc(x.palName)} · ${x.digits.length} dígitos</small></span><small>${fmtH((Date.now() - x.at) / H)} atrás</small></div>`).join("")}</div>
-            <button class="vr-btn block" data-pt-start>Fazer a Prova Real (${ready.length})</button>`
+            <button class="vr-btn wide" data-pt-start>Fazer a Prova Real (${ready.length})</button>`
             : `<p class="vr-empty">Nenhuma cena pronta. ${wait ? `${wait} cena(s) ainda esperando completar 1 hora.` : "Faça um Flash de números com palácio na Forja e volte daqui a 1 hora."}</p>`}`);
         bindTabs();
         const b = sh.body.querySelector("[data-pt-start]"); if (b) b.onclick = () => runProva(ready);
@@ -125,7 +125,7 @@
         sh.set(`<div class="vr-pt-run"><p class="vr-mono">${k + 1}/${q.length} · ${esc(x.p.name)} ${dot(force(x.p, x.l))}</p>
           <div class="vr-pt-card"><small>${esc(PC.MODOS[cfg.modo])}</small><b>${esc(c.front)}</b>${rev ? `<div class="vr-pt-back">${esc(c.back)}</div>` : ""}</div>
           ${rev ? `<div class="vr-pt-grade"><button class="vr-btn danger" data-pt-g="0">Não sabia</button><button class="vr-btn ghost" data-pt-g="1">Mais ou menos</button><button class="vr-btn" data-pt-g="2">Sabia</button></div>`
-            : `<button class="vr-btn block" data-pt-rev>Revelar</button>`}
+            : `<button class="vr-btn wide" data-pt-rev>Revelar</button>`}
           <button class="vr-btn ghost sm" data-pt-stop>Parar</button></div>`);
         const r = sh.body.querySelector("[data-pt-rev]"); if (r) r.onclick = () => show(true);
         if (!rev && cfg.auto) timer = setTimeout(() => show(true), cfg.auto * 1000);
@@ -145,7 +145,7 @@
         VR.reward({ area: "mente", kind: "flash-loci", txt: `Flash de lóci: ${ok}/${n}`, xp, units: { questions: n, correct: ok } });
         VR.save();
         sh.set(`<div class="vr-pt-run"><h3 class="vr-h3">Flash de lóci</h3><p class="vr-big"><b>${ok}</b>/${n} sabia · ${mid} mais ou menos</p><p class="vr-hint">+${xp} XP. Os que você errou ficam marcados como fracos e voltam primeiro em "Fracos primeiro".</p>
-          <button class="vr-btn block" data-pt-again>De novo</button><button class="vr-btn ghost block" data-pt-back>Voltar</button></div>`);
+          <button class="vr-btn wide" data-pt-again>De novo</button><button class="vr-btn ghost wide" data-pt-back>Voltar</button></div>`);
         sh.body.querySelector("[data-pt-again]").onclick = () => runFlash(sel);
         sh.body.querySelector("[data-pt-back]").onclick = () => home();
       };
@@ -162,7 +162,7 @@
         const q = qs[k];
         sh.set(`<div class="vr-pt-run"><p class="vr-mono">Salto ${k + 1}/${qs.length} · ${esc(PC.RAM_T[q.type])} · ${esc(q.p.name)}</p>
           <div class="vr-pt-card"><b data-pt-q>${esc(q.prompt)}</b>${rev ? `<div class="vr-pt-back" data-pt-a>${esc(q.answer)}</div><small class="vr-mono">${(times[k] / 1000).toFixed(1).replace(".", ",")} s</small>` : ""}</div>
-          ${rev ? `<div class="vr-pt-grade"><button class="vr-btn danger" data-pt-g="0">Errei</button><button class="vr-btn" data-pt-g="2">Acertei</button></div>` : `<button class="vr-btn block" data-pt-rev>Revelar</button>`}
+          ${rev ? `<div class="vr-pt-grade"><button class="vr-btn danger" data-pt-g="0">Errei</button><button class="vr-btn" data-pt-g="2">Acertei</button></div>` : `<button class="vr-btn wide" data-pt-rev>Revelar</button>`}
           <button class="vr-btn ghost sm" data-pt-stop>Parar</button></div>`);
         if (!rev) t0 = performance.now();
         const r = sh.body.querySelector("[data-pt-rev]"); if (r) r.onclick = () => { times[k] = Math.round(performance.now() - t0); show(true); };
@@ -180,7 +180,7 @@
         VR.reward({ area: "mente", kind: "saltos-ram", txt: `Saltos RAM: ${ok}/${n}`, xp, units: { questions: n, correct: ok } });
         VR.save();
         sh.set(`<div class="vr-pt-run"><h3 class="vr-h3">Saltos RAM</h3><p class="vr-big"><b>${ok}</b>/${n} · mediana ${(m / 1000).toFixed(1).replace(".", ",")} s</p><p class="vr-hint">+${xp} XP. Abaixo de 3 s por salto, o palácio está pronto para listas de prova.</p>
-          <button class="vr-btn block" data-pt-again>De novo</button><button class="vr-btn ghost block" data-pt-back>Voltar</button></div>`);
+          <button class="vr-btn wide" data-pt-again>De novo</button><button class="vr-btn ghost wide" data-pt-back>Voltar</button></div>`);
         sh.body.querySelector("[data-pt-again]").onclick = () => runRam(sel);
         sh.body.querySelector("[data-pt-back]").onclick = () => home();
       };
@@ -195,7 +195,7 @@
         sh.set(`<div class="vr-pt-run"><p class="vr-mono">Cena ${k + 1}/${list.length} · ${esc(x.palName)}</p>
           <div class="vr-pt-card"><small>Que dígitos estavam em</small><b>${esc(x.locus)}</b></div>
           <input class="vr-in mono vr-pt-in" data-pt-in inputmode="numeric" autocomplete="off" placeholder="${x.digits.length} dígitos">
-          <button class="vr-btn block" data-pt-ok>Conferir</button></div>`);
+          <button class="vr-btn wide" data-pt-ok>Conferir</button></div>`);
         const inp = sh.body.querySelector("[data-pt-in]");
         const go = () => { const s = VR.NumsCore ? VR.NumsCore.digitsScore(x.digits, inp.value) : { ok: +(inp.value === x.digits), total: 1 }; res.push(s); k++; if (k >= list.length) end(); else show(); };
         sh.body.querySelector("[data-pt-ok]").onclick = go;
@@ -211,7 +211,7 @@
         sh.set(`<div class="vr-pt-run"><h3 class="vr-h3">Prova Real</h3><p class="vr-big"><b>${pct}%</b> agora · ${fp}% na primeira vez</p>
           <div class="vr-list">${list.map((x, i) => `<div class="vr-li"><span>${esc(x.locus)}</span><b class="vr-mono">${res[i].ok}/${res[i].total}</b></div>`).join("")}</div>
           <p class="vr-hint">+${xp} XP. ${pct >= fp ? "A cena aguentou o tempo: imagem boa." : "Caiu desde a primeira vez: refaça a cena desses lóci com mais exagero."}</p>
-          <button class="vr-btn ghost block" data-pt-back>Voltar</button></div>`);
+          <button class="vr-btn ghost wide" data-pt-back>Voltar</button></div>`);
         sh.body.querySelector("[data-pt-back]").onclick = () => home();
       };
       show();

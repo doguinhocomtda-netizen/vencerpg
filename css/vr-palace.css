@@ -193,3 +193,5 @@ body.has-sheet .vr-pal-walk { opacity: .35; pointer-events: none; }
 .vr-pt-row small.warn { color: #facc15; } .vr-pt-row small.ok { color: #4ade80; }
 .vr-pt-in { font-size: 24px; text-align: center; letter-spacing: 3px; }
 .vr-big { font-size: 18px; }
+
+.vr-pt .vr-tabs.wrap, .vr-pt .vr-tabs { flex-wrap: wrap; overflow: visible; }

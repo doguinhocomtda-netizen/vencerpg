@@ -599,10 +599,12 @@
         sh.view(`${meter()}${tabs()}${sleepNote()}
           ${nP < 4 ? `<p class="vr-hint mid">Forje pelo menos 4 números (com pessoa) para destravar os treinos. Agora: ${nP}.</p>` : ""}
           <div class="vr-mind-drills">${D.map(([id, n, desc, best]) => `<button class="vr-mind-drill" data-act="drill" data-d="${id}" ${nP < 4 ? "disabled" : ""}><b>${n}</b><small>${desc}</small><span class="vr-pill gold">recorde ${best || 0}</span></button>`).join("")}</div>
+          ${VR.Nums ? `<button class="vr-btn wide" data-act="nums">Reflexo 00–99, Mapa de calor, Flash e Cirurgia PAO</button>` : ""}
           <div class="vr-f"><span>Campo do treino “Número →”</span><div class="vr-tabs">${[["p", "Pessoa"], ["a", "Ação"], ["o", "Objeto"], ["x", "Misto"]].map(([k, n]) => `<button class="vr-tab ${(st().prefs.drillField || "p") === k ? "on" : ""}" data-act="fld" data-f="${k}">${n}</button>`).join("")}</div></div>`,
           Object.assign({}, common, {
             fld: b => { st().prefs.drillField = b.dataset.f; VR.save(); home(); },
-            drill: b => DRILLS[b.dataset.d]()
+            drill: b => DRILLS[b.dataset.d](),
+            nums: () => VR.openPanel("numeros")
           }));
       } else {
         sh.view(`${meter()}${tabs()}
