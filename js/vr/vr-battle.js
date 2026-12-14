@@ -12,7 +12,8 @@
   /* cartas do Anki: HTML já sanitizado (vr-anki-core) + imagens do IndexedDB */
   let blobUrls = [];
   const plain = h => String(h || "").replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-  const show = (card, k) => card.html ? card[k] : U.esc(card[k]);
+  /* sanitiza também na hora de mostrar: cartas podem vir de backup editado à mão */
+  const show = (card, k) => card.html && VR.AnkiCore ? VR.AnkiCore.sanitize(String(card[k] || "")) : U.esc(card[k]);
   function fillImgs(el) {
     if (!VR.AnkiStore) return;
     el.querySelectorAll("img[src]").forEach(im => {

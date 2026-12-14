@@ -53,3 +53,16 @@ test("exportAll / importAll", async () => {
   assert.equal((await S.all("A")).length, 2);
   assert.equal((await S.media("x.png")).size, 2);
 });
+
+test("importAll sanitiza backup hostil", async () => {
+  await S._reset();
+  await S.importAll({ kind: "vencerpg-anki", v: 1, media: [], cards: [
+    { ankiId: "h1", deck: "X", html: true, q: '<img src=x onerror="alert(1)"><b>ok</b>', a: '<svg onload=alert(1)>', imgs: ["../a.png", "b.png", "http://x/y.png"], stage: 2, due: 5, hits: 1, miss: 0, last: 0, evil: "z" }
+  ] });
+  const [c] = await S.all();
+  assert.ok(!/onerror|onload|svg/i.test(c.q + c.a), c.q + " | " + c.a);
+  assert.ok(c.q.includes("<b>ok</b>"));
+  assert.deepStrictEqual(c.imgs, ["b.png"]);
+  assert.strictEqual(c.evil, undefined);
+  assert.strictEqual(c.stage, 2);
+});

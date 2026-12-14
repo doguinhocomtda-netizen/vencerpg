@@ -88,9 +88,18 @@
   }
   async function importAll(obj) {
     if (!obj || !Array.isArray(obj.cards)) throw new Error("anki-backup-invalido");
-    { const { tx, os } = await store("anki_cards", "readwrite"); obj.cards.forEach(c => os.put(c)); await done(tx); }
-    { const { tx, os } = await store("anki_media", "readwrite"); (obj.media || []).forEach(m => os.put({ name: m.name, data: fromB64(m.b64) })); await done(tx); }
-    return obj.cards.length;
+    const Core = typeof module === "object" && module.exports ? require("./vr-anki-core.js") : root.VR.AnkiCore;
+    const okImg = n => typeof n === "string" && n && !/[:\\/&]|\.\./.test(n);
+    const num = v => (typeof v === "number" && isFinite(v) ? v : 0);
+    const clean = c => ({ /* backup pode ter sido editado: só campos conhecidos, HTML passado no sanitizador */
+      ankiId: String(c.ankiId), deck: String(c.deck || "Anki"), tag: String(c.tag || ""), src: "anki", html: true,
+      q: Core.sanitize(String(c.q || "")), a: Core.sanitize(String(c.a || "")), imgs: (Array.isArray(c.imgs) ? c.imgs : []).filter(okImg),
+      stage: Math.max(0, Math.min(6, num(c.stage))), due: num(c.due), hits: num(c.hits), miss: num(c.miss), last: num(c.last), created: num(c.created)
+    });
+    const cards = obj.cards.filter(c => c && c.ankiId != null).map(clean);
+    { const { tx, os } = await store("anki_cards", "readwrite"); cards.forEach(c => os.put(c)); await done(tx); }
+    { const { tx, os } = await store("anki_media", "readwrite"); (obj.media || []).filter(m => m && okImg(m.name) && typeof m.b64 === "string").forEach(m => os.put({ name: m.name, data: fromB64(m.b64) })); await done(tx); }
+    return cards.length;
   }
   async function decksSummary(now) {
     const out = {};

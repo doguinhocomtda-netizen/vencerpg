@@ -14,13 +14,13 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /** Lembretes: o app web monta a agenda (JSON) e o Android dispara mesmo com o app fechado.
- *  Duas origens com slots separados: "dojo" (Dojo embutido, slots 0-11) e "vr" (Vencerpg, slots 12-47). */
+ *  Duas origens com slots separados: "dojo" (Dojo embutido, slots 0-39: o v9-notify manda até 40) e "vr" (Vencerpg, slots 40-75). */
 final class Notif {
     static final String CHANNEL = "dojo_lembretes";
     static final String CHANNEL_VR = "vr_lembretes";
     static final String ACTION = "com.dojomemoria.app.LEMBRETE";
-    static final int MAX = 48;
-    static final int DOJO_FROM = 0, DOJO_N = 12, VR_FROM = 12, VR_N = 36;
+    static final int MAX = 76;
+    static final int DOJO_FROM = 0, DOJO_N = 40, VR_FROM = 40, VR_N = 36;
 
     private Notif() {}
 
