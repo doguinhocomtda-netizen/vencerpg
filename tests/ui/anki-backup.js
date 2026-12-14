@@ -1,0 +1,18 @@
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const f = document.getElementById("__f").files[0];
+const p = VR.Anki.importFile(f); await sleep(2500);
+document.querySelector(".vr-anki-imp [data-ok]").click(); await p; VR.closeAll();
+VR.openPanel("ajustes"); await sleep(400);
+const box = document.querySelector("[data-expanki]");
+const out = { checkbox: !!box };
+const dump = await VR.AnkiStore.exportAll();
+out.dumpCards = dump.cards.length; out.dumpMedia = dump.media.length;
+await VR.AnkiStore.deleteDeck("Teste::Sub");
+out.afterDelete = (await VR.AnkiStore.all()).length;
+const file = new File([JSON.stringify(dump)], "vencerpg-anki-x.json", { type: "application/json" });
+const dt = new DataTransfer(); dt.items.add(file);
+const inp = document.querySelector("[data-imp]"); inp.files = dt.files; inp.dispatchEvent(new Event("change"));
+await sleep(800);
+out.afterRestore = (await VR.AnkiStore.all()).length;
+out.img = !!(await VR.AnkiStore.media("bandeira.png"));
+return out;

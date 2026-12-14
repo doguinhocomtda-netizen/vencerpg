@@ -427,6 +427,7 @@
           <h3 class="vr-h3">Backup</h3>
           <p class="vr-p">Salve um arquivo com todo o seu progresso (e os dados do Dojo). Guarde no Drive ou mande para você mesmo.</p>
           <p class="vr-hint">Fotos, áudios e PDFs da biblioteca ficam no aparelho e não vão no arquivo.${t.lastBackup ? " Último backup: " + U.fmtDate(t.lastBackup) + "." : ""}</p>
+          ${VR.S.anki && VR.S.anki.decks.length ? `<label class="vr-check"><input type="checkbox" data-expanki checked> Incluir baralhos do Anki (arquivo separado: vencerpg-anki-….json)</label>` : ""}
           <div class="vr-row wrap"><button class="vr-btn sm" data-exp>Exportar backup</button><label class="vr-btn sm ghost">Importar backup<input type="file" accept=".json,application/json" data-imp hidden></label><button class="vr-btn sm ghost" data-imparts>Importar PAO, palácios, textos</button></div>
           <h3 class="vr-h3">Outros</h3>
           <div class="vr-row wrap"><button class="vr-btn sm ghost" data-intro>Ver abertura</button><button class="vr-btn sm ghost" data-old>Ficha antiga</button><button class="vr-btn sm ghost danger-t" data-reset>Recomeçar do zero</button></div>
@@ -442,7 +443,7 @@
         $("[data-wf]").onchange = e => { S.streak.weekendsFree = e.target.checked; saved(); };
         sh.body.querySelectorAll("[data-set]").forEach(i => i.onchange = () => { S.settings[i.dataset.set] = i.checked; saved(); });
         $("[data-dpad]").onchange = e => { S.settings.dpad = e.target.value; saved(); applyDpad(); };
-        $("[data-exp]").onclick = () => { exportBackup(); draw(); };
+        $("[data-exp]").onclick = async () => { const ea = $("[data-expanki]"); await exportBackup(!!(ea && ea.checked)); draw(); };
         $("[data-imp]").onchange = e => importBackup(e.target.files[0]);
         $("[data-imparts]").onclick = () => { if (VR.Import) VR.Import.open(); };
         $("[data-intro]").onclick = () => { sh.close(true); if (VR.intro) VR.intro(true); };
@@ -460,22 +461,44 @@
     let state = null; try { state = JSON.parse(localStorage.getItem(VR.KEY)); } catch (e) {}
     return { app: "vencerpg", v: 2, ts: Date.now(), note: "Mídia da biblioteca (IndexedDB) não incluída.", vencerpg: state || JSON.parse(JSON.stringify(VR.S)), dojo: VR.Dojo.raw() };
   }
-  function exportBackup() {
-    st().lastBackup = Date.now();
-    const data = backupData(), txt = JSON.stringify(data), name = `vencerpg-backup-${U.dk()}.json`;
+  function saveText(name, txt) {
     if (window.DojoNative && DojoNative.saveFile) { try { DojoNative.saveFile(name, txt); } catch (e) {} }
     else {
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }
+  }
+  async function exportBackup(withAnki) {
+    st().lastBackup = Date.now();
+    const data = backupData(), txt = JSON.stringify(data), name = `vencerpg-backup-${U.dk()}.json`;
+    saveText(name, txt);
     VR.toast("Backup exportado: <b>" + esc(name) + "</b>.", "ok");
     VR.emit("town:backup", { name, bytes: txt.length });
+    if (withAnki && VR.AnkiStore) {
+      try {
+        const an = `vencerpg-anki-${U.dk()}.json`, dump = await VR.AnkiStore.exportAll();
+        saveText(an, JSON.stringify(dump));
+        VR.toast(`Baralhos do Anki: <b>${esc(an)}</b> (${dump.cards.length} cartas).`, "ok");
+      } catch (e) { VR.toast("Não consegui exportar os baralhos do Anki.", "warn"); }
+    }
   }
+  async function importAnkiBackup(d) {
+    const n = await VR.AnkiStore.importAll(d);
+    const A = VR.ns("anki", () => ({ decks: [], fight: null }));
+    (await VR.AnkiStore.decksSummary(Date.now())).forEach(x => {
+      const old = A.decks.find(k => k.name === x.name);
+      if (old) old.count = x.count; else A.decks.push({ name: x.name, count: x.count, map: -1, at: Date.now() });
+    });
+    VR.save(); VR.emit("anki:changed");
+    VR.toast(`${n} cartas do Anki restauradas.`, "ok");
+  }
+  VR.Backup = { importAnki: d => importAnkiBackup(d) };
   function importBackup(f) {
     if (!f) return;
     f.text().then(async t => {
       let d = null; try { d = JSON.parse(t); } catch (er) { d = VR.Import && VR.Import.parseLoose ? VR.Import.parseLoose(t) : null; }
       if (!d) { VR.toast("Não consegui ler esse arquivo. Use Menu › Importar › Arquivo de backup para ver o motivo.", "warn"); return; }
+      if (d.kind === "vencerpg-anki" && VR.AnkiStore) { try { await importAnkiBackup(d); } catch (e) { VR.toast("Backup do Anki inválido.", "warn"); } return; }
       if (d && d.app !== "vencerpg" && VR.Import && VR.Import.fromJSON) {
         const src = VR.Import.fromJSON(d, f.name);
         if (src) { VR.Import.picker(src); return; }
