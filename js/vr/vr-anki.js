@@ -141,5 +141,119 @@
     inp.click();
   }
 
-  VR.Anki = { loadLibs, importFile, importBytes, renderDecks, pickApkg, decks: () => st().decks, st };
+  /* ---------- personagens-carta no caminho ---------- */
+  const LOOKS = ["constante", "executor", "estrategista", "mentor", "cronista"];
+  const LINES = ["Ei, viajante. Lembra desta?", "Antes de passar, me responde uma.", "Eu guardo uma carta sua. Tenta.", "Sem olhar, hein.", "Essa caiu na prova de alguém.", "Uma rápida e eu saio do caminho."];
+  const npcCache = {}; // idx -> [{ id, card, x, y, look }]
+  async function npcCards(idx, n = 3) {
+    const decks = st().decks.filter(d => d.map === idx || d.map === -1).map(d => d.name);
+    if (!decks.length) return [];
+    const now = Date.now(), pool = [];
+    for (const d of decks) pool.push(...await Store.due(d, now, n));
+    pool.sort((a, b) => a.due - b.due);
+    if (pool.length < n) for (const d of decks) { if (pool.length >= n) break; pool.push(...(await Store.fresh(d, n)).filter(c => !pool.some(p => p.ankiId === c.ankiId))); }
+    return pool.slice(0, n);
+  }
+  async function loadNpcs(idx) {
+    if (idx == null || idx < 0) return;
+    let cards = [];
+    try { cards = await npcCards(idx, 3); } catch (e) { cards = []; }
+    const cur = VR.S.cur || {};
+    npcCache[idx] = cards.map(card => {
+      const p = VR.randomFloor(idx, cur.map === idx ? [cur.x, cur.y] : null, 8);
+      return { id: "anki-" + card.ankiId, card, x: p[0], y: p[1], look: LOOKS[U.hash(card.deck) % LOOKS.length] };
+    });
+    if (VR.World && VR.World.idx === idx && VR.World.rebuild) VR.World.rebuild();
+  }
+  VR.addEnts(idx => (npcCache[idx] || []).map(n => ({ t: "ankinpc", id: n.id, x: n.x, y: n.y, n })));
+  VR.onDraw("ankinpc", (ctx, e, dx, dy, T, t, W) => {
+    const cx = dx + T / 2;
+    ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(cx, dy + T * 0.9, T * 0.3, T * 0.1, 0, 0, 6.283); ctx.fill();
+    VR.drawLPC(ctx, e.n.look, 0, 0, cx, dy + T * 0.95, T);
+    // marca de carta acima da cabeça
+    ctx.fillStyle = "#F3C969"; ctx.fillRect(cx - T * 0.12, dy - T * 0.42, T * 0.24, T * 0.3);
+    ctx.fillStyle = "#101725"; ctx.fillRect(cx - T * 0.07, dy - T * 0.36, T * 0.14, T * 0.04); ctx.fillRect(cx - T * 0.07, dy - T * 0.28, T * 0.1, T * 0.04);
+    if (Math.abs(e.x - W.hx) + Math.abs(e.y - W.hy) < 6) {
+      const txt = e.n.card.deck.split("::").pop().slice(0, 22);
+      ctx.font = `600 ${Math.max(10, Math.round(T * 0.3))}px "Red Hat Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      const w = ctx.measureText(txt).width + 8;
+      ctx.fillStyle = "rgba(16,23,37,.85)"; ctx.fillRect(cx - w / 2, dy - T * 0.48 - T * 0.36, w, T * 0.36);
+      ctx.fillStyle = "#F3C969"; ctx.fillText(txt, cx, dy - T * 0.48 - 2);
+    }
+  });
+  const XP = { 3: 12, 2: 12, 1: 7, 0: 3 };
+  function answerNpc(e) {
+    const n = e.n, card = n.card;
+    const sh = VR.sheet({ title: esc(card.deck.split("::").pop()), eyebrow: "Carta do Anki · " + esc(card.deck), cls: "npc vr-anki-npc" });
+    sh.set(`<p class="vr-say">“${esc(LINES[U.hash(card.ankiId) % LINES.length])}”</p><div data-stage></div>`);
+    VR.recall(sh.body.querySelector("[data-stage]"), card).then(async r => {
+      const g = r.easy ? 3 : r.g;
+      VR.gradeCard(card, g, Date.now());
+      try { await Store.put(card); } catch (err) { console.error(err); }
+      const list = npcCache[VR.World.idx] || [];
+      npcCache[VR.World.idx] = list.filter(x => x !== n);
+      VR.World.rebuild();
+      const res = VR.reward({ area: "estudo", kind: "runa", txt: "Carta do Anki: " + card.deck, xp: XP[g], units: { questions: 1, correct: g >= 2 ? 1 : 0 }, silent: true });
+      VR.sfx(g >= 2 ? "brilho" : "click");
+      sh.set(`<div class="vr-result ${g >= 2 ? "ok" : "miss"}"><div class="vr-res-ic">${g >= 2 ? "✦" : "!"}</div><h3>${g >= 2 ? "Lembrou." : g === 1 ? "Quase." : "Volta em minutos."}</h3><p>${res && res.xp ? "+" + res.xp + " XP" : "Sem XP desta vez."}</p><button class="vr-btn wide" data-close>Seguir</button></div>`);
+      VR.save();
+    });
+  }
+  VR.onInteract("ankinpc", answerNpc);
+  VR.on("enter", idx => loadNpcs(idx));
+  VR.on("anki:changed", () => { if (VR.World && VR.World.idx != null) loadNpcs(VR.World.idx); });
+
+  /* ---------- Chefe do baralho ---------- */
+  async function bossFight(deck, opt = {}) {
+    const S = st();
+    const cards = await Store.all(deck);
+    if (!cards.length) return VR.toast("Esse baralho está vazio.", "warn");
+    const byId = new Map(cards.map(c => [c.ankiId, c]));
+    if (opt.resume && S.fight && S.fight.deck === deck && S.fight.ids.some(id => byId.has(id))) return runFight(S.fight, byId);
+    const now = Date.now();
+    const due = cards.filter(c => c.due <= now).sort((a, b) => a.due - b.due);
+    const fresh = cards.filter(c => !c.hits && !c.miss);
+    const today = due.length ? due : fresh.slice(0, 20);
+    const sh = VR.sheet({ title: "Chefe do baralho", eyebrow: esc(deck), cls: "small vr-anki-boss" });
+    sh.set(`<p class="vr-p">${due.length} para hoje · ${fresh.length} novas · ${cards.length} no total.</p>
+      <p class="vr-hint">Cada carta lembrada tira vida do chefe. “De novo” manda a carta para o fim da fila, como no Anki. Pode pausar e continuar depois.</p>
+      <div class="vr-row end wrap"><button class="vr-btn ghost" data-all>O baralho inteiro (${cards.length})</button>${today.length ? `<button class="vr-btn" data-go>Enfrentar (${today.length})</button>` : ""}</div>`);
+    const start = list => { sh.close(true); const f = S.fight = { deck, ids: list.map(c => c.ankiId), pos: 0, max: list.length, hits: 0, seen: 0, started: Date.now() }; VR.save(); runFight(f, byId); };
+    const go = sh.body.querySelector("[data-go]"); if (go) go.onclick = () => start(today);
+    sh.body.querySelector("[data-all]").onclick = () => start(due.concat(cards.filter(c => c.due > now).sort((a, b) => a.due - b.due)));
+  }
+  function runFight(f, byId) {
+    const S = st();
+    const sh = VR.sheet({ title: "Chefe do baralho", eyebrow: esc(f.deck), cls: "full vr-anki-boss", sticky: true });
+    const left = () => f.ids.length - f.pos;
+    const next = () => {
+      f.ids = f.ids.filter(id => byId.has(id)); if (f.pos > f.ids.length) f.pos = f.ids.length;
+      if (left() <= 0) return win();
+      const card = byId.get(f.ids[f.pos]);
+      const hp = Math.max(0, Math.round(100 * left() / Math.max(1, f.max, f.ids.length)));
+      sh.set(`<div class="vr-anki-bossh"><b>${esc(f.deck.split("::").pop())}</b><div class="vr-bar foe"><i style="width:${hp}%"></i><span>${left()} cartas</span></div></div>
+        <div data-stage></div><div class="vr-row end"><button class="vr-btn sm ghost" data-pause>Pausar</button></div>`);
+      sh.body.querySelector("[data-pause]").onclick = () => { VR.save(); sh.close(true); VR.toast("Chefe pausado. Continue pela Biblioteca → Baralhos.", "ok"); };
+      VR.recall(sh.body.querySelector("[data-stage]"), card).then(async r => {
+        const g = r.easy ? 3 : r.g;
+        VR.gradeCard(card, g, Date.now());
+        try { await Store.put(card); } catch (e) { console.error(e); }
+        f.seen++;
+        if (g === 0) f.ids.push(card.ankiId); else f.hits += g >= 2 ? 1 : 0.5;
+        f.pos++; VR.sfx(g >= 2 ? "golpe" : g === 1 ? "click" : "erro"); VR.save();
+        next();
+      });
+    };
+    const win = () => {
+      const n = new Set(f.ids).size;
+      S.fight = null;
+      const res = VR.reward({ area: "estudo", kind: "chefe-baralho", txt: "Chefe do baralho: " + f.deck, xp: 20 + 3 * n, units: { questions: f.seen, correct: Math.round(f.hits) }, silent: true });
+      VR.save(); VR.emit("anki:changed");
+      sh.set(`<div class="vr-result ok"><div class="vr-res-ic">✦</div><h3>Chefe derrotado</h3><p>${n} cartas · ${f.seen} respostas${res && res.xp ? ` · +${res.xp} XP` : ""}</p><button class="vr-btn wide" data-close>Voltar</button></div>`);
+      try { if (window.confetti && !VR.S.settings.reduce) confetti({ particleCount: 60, spread: 70, origin: { y: 0.4 } }); } catch (e) {}
+    };
+    next();
+  }
+
+  VR.Anki = { loadLibs, importFile, importBytes, renderDecks, pickApkg, npcCards, loadNpcs, answerNpc, bossFight, decks: () => st().decks, st, _npcs: npcCache };
 })(window.VR);

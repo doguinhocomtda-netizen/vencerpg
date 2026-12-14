@@ -172,3 +172,5 @@
 .vr-anki-prow { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line); }
 .vr-anki-prow small { color: var(--mute); }
 .vr-anki-prow select { width: 100%; }
+.vr-anki-bossh { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.vr-anki-bossh .vr-bar { height: 14px; }
