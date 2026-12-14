@@ -19,7 +19,7 @@ uploads = sys.argv[3:]
 errs = []
 with sync_playwright() as p:
     b = p.chromium.launch()
-    pg = b.new_page(viewport={"width": 412, "height": 860}, device_scale_factor=2)
+    pg = b.new_page(viewport={"width": int(os.environ.get("VW", 412)), "height": 860}, device_scale_factor=2)
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.add_init_script("try{if(!localStorage.getItem('__seeded')){localStorage.clear();localStorage.setItem('__seeded','1')}}catch(e){}")
