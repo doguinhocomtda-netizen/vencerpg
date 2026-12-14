@@ -1,0 +1,13 @@
+const f = document.getElementById("__f").files[0];
+const p = VR.Anki.importFile(f); await new Promise(r => setTimeout(r, 2500));
+document.querySelector(".vr-anki-imp [data-ok]").click(); await p; VR.closeAll();
+const card = (await VR.AnkiStore.all("Teste::Sub")).find(c => c.imgs.length);
+const box = document.createElement("div"); document.body.appendChild(box);
+VR.recall(box, card, { noFocus: true });
+await new Promise(r => setTimeout(r, 500));
+const img = box.querySelector(".vr-q img");
+const evil = { html: true, src: "anki", q: VR.AnkiCore.sanitize('<script>window.__x=1</script>oi<img src="z.png" onerror="window.__y=1"><b>negrito</b>'), a: "ok" };
+const box2 = document.createElement("div"); document.body.appendChild(box2);
+VR.recall(box2, evil, { noFocus: true }); await new Promise(r => setTimeout(r, 500));
+box2.querySelector("[data-rev]").click();
+return { src: img && img.src.slice(0, 5), w: img && img.naturalWidth, tag: box.querySelector(".vr-card-tag").innerText, x: window.__x, y: window.__y, bold: !!box2.querySelector(".vr-q b"), ans: box2.querySelector(".vr-a").innerText };

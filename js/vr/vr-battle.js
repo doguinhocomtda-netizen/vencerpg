@@ -9,36 +9,51 @@
 
   /* ---------------- cartão de recordação ---------------- */
   /* resolve {g: 0|1|2, easy, typed, sim, ms} — Fácil = g 2 + easy (gravar com VR.Cards.grade(c, r.easy ? 3 : r.g)) */
+  /* cartas do Anki: HTML já sanitizado (vr-anki-core) + imagens do IndexedDB */
+  let blobUrls = [];
+  const plain = h => String(h || "").replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const show = (card, k) => card.html ? card[k] : U.esc(card[k]);
+  function fillImgs(el) {
+    if (!VR.AnkiStore) return;
+    el.querySelectorAll("img[src]").forEach(im => {
+      const name = im.getAttribute("src"); if (/^(blob|data|https?):/.test(name)) return;
+      im.removeAttribute("src"); im.classList.add("vr-card-img");
+      VR.AnkiStore.media(name).then(b => { if (!b) return im.remove(); const u = URL.createObjectURL(b); blobUrls.push(u); im.src = u; }).catch(() => im.remove());
+    });
+  }
   VR.recall = function (box, card, opt = {}) {
+    blobUrls.forEach(u => URL.revokeObjectURL(u)); blobUrls = [];
     return new Promise(res => {
       const t0 = Date.now();
       const typed = VR.S.settings.typed !== false;
       box.innerHTML = `
         <div class="vr-card ${card.explain ? "explain" : ""}">
-          <div class="vr-card-tag"><span>${U.esc(card.tag || "Geral")}</span>${card.src === "dojo" ? "<span>do Dojo</span>" : card.src === "edital" ? "<span>edital</span>" : card.src === "pao" ? "<span>PAO</span>" : ""}${card.stage ? `<span>nível ${card.stage}</span>` : ""}</div>
-          <p class="vr-q">${U.esc(card.q)}</p>
+          <div class="vr-card-tag"><span>${U.esc(card.tag || "Geral")}</span>${card.src === "dojo" ? "<span>do Dojo</span>" : card.src === "edital" ? "<span>edital</span>" : card.src === "pao" ? "<span>PAO</span>" : card.src === "anki" ? "<span>Anki</span>" : ""}${card.stage ? `<span>nível ${card.stage}</span>` : ""}</div>
+          <div class="vr-q">${show(card, "q")}</div>
           ${typed ? `<textarea class="vr-in" rows="${card.explain ? 4 : 2}" placeholder="${card.explain ? "Explique com suas palavras (ou fale em voz alta e só toque em Revelar)" : "Digite o que lembrar, sem consultar"}"></textarea>` : ""}
           <div class="vr-row"><button class="vr-btn wide" data-rev>Revelar resposta</button></div>
           <div class="vr-ans" hidden></div>
         </div>`;
       const ta = box.querySelector(".vr-in"), ans = box.querySelector(".vr-ans");
+      if (card.html) fillImgs(box.querySelector(".vr-q"));
       if (ta && !opt.noFocus) setTimeout(() => { try { ta.focus({ preventScroll: true }); } catch (e) {} }, 120);
       if (ta) ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || !card.explain) && !e.shiftKey) { e.preventDefault(); reveal(); } });
       const reveal = () => {
         if (!ans.hidden) return;
         const ms = Date.now() - t0, txt = ta ? ta.value.trim() : "";
-        const sim = txt && card.a ? U.similar(txt, card.a) : null;
+        const sim = txt && card.a ? U.similar(txt, card.html ? plain(card.a) : card.a) : null;
         box.querySelector("[data-rev]").parentElement.remove();
         if (ta) ta.readOnly = true;
         const hint = sim == null ? "" : sim >= 0.75 ? `<p class="vr-hint ok">Parece certo (${Math.round(sim * 100)}% das palavras-chave).</p>` : sim >= 0.4 ? `<p class="vr-hint mid">Em parte (${Math.round(sim * 100)}% das palavras-chave).</p>` : `<p class="vr-hint bad">Pouco em comum com a resposta. Confira com calma.</p>`;
         ans.hidden = false;
-        ans.innerHTML = `<div class="vr-a-lbl">Resposta</div><div class="vr-a">${U.esc(card.a || "(sem resposta cadastrada: avalie você mesmo)")}</div>${hint}
+        ans.innerHTML = `<div class="vr-a-lbl">Resposta</div><div class="vr-a">${card.a ? show(card, "a") : "(sem resposta cadastrada: avalie você mesmo)"}</div>${hint}
           <div class="vr-grade">
             <button class="vr-g bad" data-g="0"><b>De novo</b><small>volta em minutos</small></button>
             <button class="vr-g mid" data-g="1"><b>Difícil</b><small>meio golpe</small></button>
             <button class="vr-g ok" data-g="2"><b>Bom</b><small>golpe cheio</small></button>
             <button class="vr-g easy" data-g="3"><b>Fácil</b><small>golpe cheio, volta bem depois</small></button>
           </div>`;
+        if (card.html) fillImgs(ans.querySelector(".vr-a"));
         const sug = sim == null ? null : sim >= 0.75 ? 2 : sim >= 0.4 ? 1 : 0;
         if (sug != null) ans.querySelector(`[data-g="${sug}"]`).classList.add("sug");
         ans.querySelectorAll("[data-g]").forEach(b => b.onclick = () => res({ g: Math.min(2, +b.dataset.g), easy: b.dataset.g === "3", typed: txt, sim, ms }));

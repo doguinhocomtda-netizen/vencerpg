@@ -158,6 +158,8 @@ body.touch .hud-keys { display: none; }
 .vr-card-tag span { font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(88, 220, 203, .3); padding: 4px 6px; }
 .vr-q { font: 600 19px/1.4 var(--sans); padding: 14px; background: rgba(5, 8, 15, .45); border: 1px solid var(--line); border-left: 3px solid var(--cyan); }
 .vr-card.explain .vr-q { border-left-color: var(--gold); font-size: 16px; }
+.vr-card-img { display: block; max-width: 100%; max-height: 40vh; margin: 8px auto; image-rendering: auto; }
+.vr-q img, .vr-a img { max-width: 100%; }
 .vr-ans { animation: tin .2s; }
 .vr-a-lbl { font: 600 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
 .vr-a { font-size: 16px; line-height: 1.5; padding: 12px 14px; background: rgba(243, 201, 105, .07); border: 1px solid rgba(243, 201, 105, .25); white-space: pre-wrap; max-height: 34vh; overflow: auto; }
