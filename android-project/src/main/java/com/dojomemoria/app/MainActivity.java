@@ -18,10 +18,14 @@ public class MainActivity extends Activity {
     static final int SAVE_REQ = 1003;
     private String pendingSaveText;
     android.webkit.PermissionRequest pendingMic;
+    private static String pendingGo = "";
+    static synchronized String takePendingGo() { String g = pendingGo; pendingGo = ""; return g == null ? "" : g; }
+    private static synchronized void setPendingGo(String g) { pendingGo = g == null ? "" : g; }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (getIntent() != null) setPendingGo(getIntent().getStringExtra("go"));
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#F7F8FA"));
 
@@ -41,6 +45,17 @@ public class MainActivity extends Activity {
 
         webView.loadUrl("https://appassets.androidplatform.net/index.html");
         setContentView(webView);
+    }
+
+    /** Aviso tocado com o app já aberto: vai direto ao destino. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String go = intent == null ? null : intent.getStringExtra("go");
+        if (go == null || go.isEmpty() || webView == null) return;
+        String js = "window.VR&&VR.go&&VR.go(" + org.json.JSONObject.quote(go) + ")";
+        webView.evaluateJavascript(js, null);
     }
 
     /** Chamado pela ponte JS: abre o seletor "Salvar como" (Downloads, Drive...) sem pedir permissão. */

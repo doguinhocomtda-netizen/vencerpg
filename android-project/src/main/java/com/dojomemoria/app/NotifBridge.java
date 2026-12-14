@@ -12,7 +12,15 @@ public class NotifBridge {
     NotifBridge(Activity a) { act = a; }
 
     @JavascriptInterface
-    public void schedule(String json) { Notif.saveAndSchedule(act.getApplicationContext(), json); }
+    public void schedule(String json) { Notif.saveAndSchedule(act.getApplicationContext(), "dojo", json); }
+
+    /** Agenda do Vencerpg (slots próprios: não apaga a do Dojo embutido). Itens {at,title,text,go}. */
+    @JavascriptInterface
+    public void scheduleVr(String json) { Notif.saveAndSchedule(act.getApplicationContext(), "vr", json); }
+
+    /** Destino do aviso tocado com o app fechado (lido uma vez pelo app web ao abrir). */
+    @JavascriptInterface
+    public String takeGo() { return MainActivity.takePendingGo(); }
 
     @JavascriptInterface
     public boolean permitted() {
@@ -44,5 +52,5 @@ public class NotifBridge {
     public boolean canSave() { return true; }
 
     @JavascriptInterface
-    public void test(String title, String text) { Notif.show(act.getApplicationContext(), 99, title, text); }
+    public void test(String title, String text) { Notif.show(act.getApplicationContext(), 99, title, text, "", true); }
 }

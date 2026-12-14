@@ -10,11 +10,11 @@ public class NotifReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent i) {
         String a = i.getAction();
         if (Intent.ACTION_BOOT_COMPLETED.equals(a) || "android.intent.action.MY_PACKAGE_REPLACED".equals(a)) {
-            Notif.schedule(c, Notif.prefs(c).getString("plan", "[]"));
+            Notif.rescheduleAll(c);
             return;
         }
         if (Notif.ACTION.equals(a)) {
-            Notif.show(c, i.getIntExtra("id", 100), i.getStringExtra("title"), i.getStringExtra("text"));
+            Notif.show(c, i.getIntExtra("id", 100), i.getStringExtra("title"), i.getStringExtra("text"), i.getStringExtra("go"), i.getBooleanExtra("vr", false));
         }
     }
 }
