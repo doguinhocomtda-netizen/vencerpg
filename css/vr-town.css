@@ -192,3 +192,7 @@
 .vr-imp-src em { font-style: normal; opacity: .6; font-size: 20px; }
 .vr-imp-row { display: grid !important; grid-template-columns: auto 32px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); background: rgba(5, 8, 15, .35); }
 .vr-imp textarea { width: 100%; box-sizing: border-box; font-family: "Red Hat Mono", monospace; font-size: 14px; }
+
+/* Avisos */
+.vr-notify-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
+.vr-notify-row input[type=time] { width: 110px; }

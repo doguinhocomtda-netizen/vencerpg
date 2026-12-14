@@ -9,6 +9,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 H.extensions_map[".wasm"] = "application/wasm"
+socketserver.TCPServer.handle_error = lambda *a: None
 srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(H, directory=ROOT))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{srv.server_address[1]}/index.html"

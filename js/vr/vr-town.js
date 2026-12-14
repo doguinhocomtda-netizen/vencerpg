@@ -424,6 +424,7 @@
           <label class="vr-check"><input type="checkbox" data-set="reduce" ${S.settings.reduce ? "checked" : ""}> Menos animação</label>
           <label class="vr-check"><input type="checkbox" data-set="typed" ${S.settings.typed !== false ? "checked" : ""}> Campo para digitar a resposta</label>
           <label class="vr-f"><span>Direcional na tela</span><select data-dpad>${opt([["auto", "Automático (só no toque)"], ["sempre", "Sempre mostrar"], ["nunca", "Nunca mostrar"]], S.settings.dpad || "auto")}</select></label>
+          ${VR.Notify ? notifyHtml() : ""}
           <h3 class="vr-h3">Backup</h3>
           <p class="vr-p">Salve um arquivo com todo o seu progresso (e os dados do Dojo). Guarde no Drive ou mande para você mesmo.</p>
           <p class="vr-hint">Fotos, áudios e PDFs da biblioteca ficam no aparelho e não vão no arquivo.${t.lastBackup ? " Último backup: " + U.fmtDate(t.lastBackup) + "." : ""}</p>
@@ -443,6 +444,7 @@
         $("[data-wf]").onchange = e => { S.streak.weekendsFree = e.target.checked; saved(); };
         sh.body.querySelectorAll("[data-set]").forEach(i => i.onchange = () => { S.settings[i.dataset.set] = i.checked; saved(); });
         $("[data-dpad]").onchange = e => { S.settings.dpad = e.target.value; saved(); applyDpad(); };
+        if (VR.Notify) bindNotify(sh, draw);
         $("[data-exp]").onclick = async () => { const ea = $("[data-expanki]"); await exportBackup(!!(ea && ea.checked)); draw(); };
         $("[data-imp]").onchange = e => importBackup(e.target.files[0]);
         $("[data-imparts]").onclick = () => { if (VR.Import) VR.Import.open(); };
@@ -455,6 +457,29 @@
       };
       draw();
     } });
+  }
+  /* ---------- avisos (check-ins) ---------- */
+  function notifyHtml() {
+    const N = VR.Notify, P = N.prefs(), ok = N.permitted();
+    const status = !P.on ? "Desligados." : !ok ? "Ligados, mas falta permitir as notificações no aparelho." : N.native() ? "Ligados: chegam mesmo com o app fechado." : "Ligados: no navegador só aparecem com o app aberto.";
+    const row = (k, label, time) => `<div class="vr-notify-row"><label class="vr-check"><input type="checkbox" data-nk="${k}" ${P[k].on ? "checked" : ""} ${P.on ? "" : "disabled"}> ${label}</label>${time ? `<input type="time" data-nt="${k}" value="${esc(P[k].hm)}" ${P.on ? "" : "disabled"}>` : ""}</div>`;
+    return `<h3 class="vr-h3">Avisos</h3>
+      <label class="vr-check"><input type="checkbox" data-non ${P.on ? "checked" : ""}> Receber avisos no celular</label>
+      <p class="vr-hint" data-nstatus>${status}</p>
+      ${row("duties", "Deveres com horário (30 min antes)")}
+      ${row("villains", "Vilões: quando aparecem e na véspera de fugir")}
+      ${row("cards", "Cartas vencidas", true)}
+      ${row("memo", "Treino de memória", true)}
+      ${row("reflexo", "Check-in do Reflexo", true)}
+      <p class="vr-hint">No máximo 6 por dia e nada depois do seu horário de dormir. Dever com horário = âncora com hora (ex.: 13:30). Se os avisos atrasarem, tire o Vencerpg da otimização de bateria do Android.</p>
+      <div class="vr-row wrap"><button class="vr-btn sm ghost" data-ntest>Testar aviso</button></div>`;
+  }
+  function bindNotify(sh, draw) {
+    const N = VR.Notify, P = N.prefs(), q = s => sh.body.querySelector(s);
+    q("[data-non]").onchange = async e => { await N.enable(e.target.checked); draw(); };
+    sh.body.querySelectorAll("[data-nk]").forEach(i => i.onchange = () => { P[i.dataset.nk].on = i.checked; VR.save(); N.reschedule(); });
+    sh.body.querySelectorAll("[data-nt]").forEach(i => i.onchange = () => { if (/^\d{2}:\d{2}$/.test(i.value)) { P[i.dataset.nt].hm = i.value; VR.save(); N.reschedule(); } });
+    q("[data-ntest]").onclick = async () => { if (!N.permitted()) await N.enable(true); N.test(); if (!N.permitted()) VR.toast("Permita as notificações no aparelho para receber os avisos.", "warn"); };
   }
   function backupData() {
     VR.save(true);

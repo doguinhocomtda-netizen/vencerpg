@@ -57,6 +57,8 @@ const ASSETS = [
   "./js/vr/vr-anki-core.js",
   "./js/vr/vr-anki-store.js",
   "./js/vr/vr-anki.js",
+  "./js/vr/vr-notify-plan.js",
+  "./js/vr/vr-notify.js",
   "./js/vr/vr-main.js",
   "./js/vr/vr-maps.js",
   "./js/vr/vr-ui.js",
