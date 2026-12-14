@@ -214,7 +214,7 @@
   function fromFile(pre) {
     pickFile(".json,application/json,text/plain,*/*", (txt, f, bytes) => {
       if (!bytes.length) return showFail(f, bytes, "O arquivo chegou vazio. Isso acontece quando ele está só na nuvem (Drive). Salve o backup em <b>Downloads</b>, no aparelho, e escolha por lá.");
-      if (bytes[0] === 0x50 && bytes[1] === 0x4b) return showFail(f, bytes, "Esse arquivo é um .zip. Extraia o .json de dentro dele e importe o .json.");
+      if (bytes[0] === 0x50 && bytes[1] === 0x4b) { if (/\.apkg$/i.test(f.name || "") && VR.Anki) return VR.Anki.importBytes(bytes, f.name); return showFail(f, bytes, "Esse arquivo é um .zip. Extraia o .json de dentro dele e importe o .json. Se for baralho do Anki, use a opção <b>Baralho do Anki (.apkg)</b>."); }
       const o = parseLoose(txt);
       if (!o) return showFail(f, bytes, "O conteúdo não é um JSON. Confira se escolheu o arquivo <b>dojo-memoria-backup-….json</b> exportado pelo Dojo.");
       const src = fromJSON(o, f.name);
@@ -273,17 +273,18 @@
     sh.set(`<p class="vr-p">Traga sua lista PAO, seus palácios e seus textos. Soma ao que já existe, sem apagar nada.</p>
       <div class="vr-imp-srcs">
         ${row("file", "chest_madeira", "Arquivo de backup (.json)", "Do Dojo da Memória (qualquer versão) ou de outro Vencerpg")}
+        ${row("anki", "book", "Baralho do Anki (.apkg)", "Vira personagens no caminho e um chefe · com imagens")}
         ${hasDev ? row("dev", "key", "Dojo neste aparelho", "Escolha PAO, palácios, textos, erros") : ""}
         ${row("pao", "bolt", "Colar lista PAO", "Texto, Excel ou Google Sheets · 00 a 99")}
         ${row("pal", "map", "Colar palácios", "Nome, cômodos e lóci em texto · vários de uma vez")}
       </div>`);
     sh.body.querySelectorAll("[data-src]").forEach(b => b.onclick = () => {
       sh.close(true);
-      ({ file: () => fromFile(pre), dev: () => fromDevice(pre), pao: pastePao, pal: pastePalaces })[b.dataset.src]();
+      ({ file: () => fromFile(pre), dev: () => fromDevice(pre), pao: pastePao, pal: pastePalaces, anki: () => VR.Anki && VR.Anki.pickApkg() })[b.dataset.src]();
     });
     return sh;
   }
 
   VR.Import = { open, picker, parseLoose, parsePao, parsePalaces, apply, fromJSON, pastePao, pastePalaces };
-  VR.registerPanel("importar", { title: "Importar", desc: "Lista PAO, palácios e textos do Dojo ou colados", icon: "chest_madeira", group: "cidade", open: a => open(a) });
+  VR.registerPanel("importar", { title: "Importar", desc: "Lista PAO, palácios, textos e baralhos do Anki", icon: "chest_madeira", group: "cidade", open: a => open(a) });
 })(window.VR);

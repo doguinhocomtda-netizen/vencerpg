@@ -1,4 +1,4 @@
-const CACHE_NAME = "vencerpg-v2-1-3-cache";
+const CACHE_NAME = "vencerpg-v2-2-0-cache";
 const ASSETS = [
   "./",
   "./index.html",
@@ -53,6 +53,10 @@ const ASSETS = [
   "./js/vr/vr-reflexo.js",
   "./js/vr/vr-town.js",
   "./js/vr/vr-import.js",
+  "./js/vr/vr-srs.js",
+  "./js/vr/vr-anki-core.js",
+  "./js/vr/vr-anki-store.js",
+  "./js/vr/vr-anki.js",
   "./js/vr/vr-main.js",
   "./js/vr/vr-maps.js",
   "./js/vr/vr-ui.js",
@@ -61,6 +65,10 @@ const ASSETS = [
   "./vendor/lucide-lite.js",
   "./vendor/pdf.min.js",
   "./vendor/pdf.worker.min.js",
+  "./vendor/fflate.min.js",
+  "./vendor/fzstd.min.js",
+  "./vendor/sql-wasm.js",
+  "./vendor/sql-wasm.wasm",
   "./vendor/fonts/Fredoka-var.woff2",
   "./vendor/fonts/JetBrainsMono-0.woff2",
   "./vendor/fonts/PixelifySans.woff2",

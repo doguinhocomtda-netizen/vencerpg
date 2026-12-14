@@ -332,7 +332,7 @@
   /* =====================================================================
      Painel principal
      ===================================================================== */
-  const TABS = [["livros", "Livros"], ["pergaminhos", "Pergaminhos"], ["visoes", "Visões"], ["vitrais", "Vitrais"], ["decorar", "Decorar"]];
+  const TABS = [["livros", "Livros"], ["pergaminhos", "Pergaminhos"], ["visoes", "Visões"], ["vitrais", "Vitrais"], ["decorar", "Decorar"], ["baralhos", "Baralhos"]];
   let MAIN = null;
   const refresh = () => { if (MAIN && MAIN.sh.el.isConnected) MAIN.draw(); };
   function openLibrary(arg) {
@@ -342,7 +342,7 @@
     const sh = VR.sheet({ title: "Biblioteca", eyebrow: "Torres, pergaminhos e visões", cls: "full vr-lib", onClose: () => { MAIN = null; } });
     const draw = () => {
       if (!sh.el.isConnected) return;
-      const cnt = { livros: activeBooks().length + "/2", pergaminhos: L.scrolls.length || "", visoes: L.visions.length || "", vitrais: L.vitrais.length || "", decorar: L.poems.length || "" };
+      const cnt = { livros: activeBooks().length + "/2", pergaminhos: L.scrolls.length || "", visoes: L.visions.length || "", vitrais: L.vitrais.length || "", decorar: L.poems.length || "", baralhos: (VR.S.anki && VR.S.anki.decks.length) || "" };
       sh.set(`<div class="vr-tabs wide vr-lib-tabs">${TABS.map(([k, n]) => `<button class="vr-tab ${tab === k ? "on" : ""}" data-t="${k}">${n} <small>${cnt[k]}</small></button>`).join("")}</div>
         <div class="vr-lib-pane" data-pane></div><p class="vr-mono vr-lib-store" data-store></p>`);
       sh.body.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; L.tab = tab; save(); sfx("click"); draw(); });
@@ -1274,7 +1274,7 @@
   /* =====================================================================
      Registros
      ===================================================================== */
-  const RENDER = { livros: renderBooks, pergaminhos: renderScrolls, visoes: renderVisions, vitrais: renderVitrais, decorar: renderPoems };
+  const RENDER = { livros: renderBooks, pergaminhos: renderScrolls, visoes: renderVisions, vitrais: renderVitrais, decorar: renderPoems, baralhos: pane => VR.Anki ? VR.Anki.renderDecks(pane, refresh) : (pane.innerHTML = "") };
   VR.Library = {
     open: tab => VR.openPanel("biblioteca", tab),
     activeBooks: () => activeBooks().slice(),

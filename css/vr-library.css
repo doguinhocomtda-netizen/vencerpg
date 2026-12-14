@@ -164,3 +164,11 @@
 .vr-lib-miss { color: var(--coral); text-decoration: underline wavy rgba(233, 120, 120, .6); text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) { .vr-lib-scene-tap { animation: none; } }
+
+/* Baralhos do Anki */
+.vr-anki-deck { display: flex; flex-direction: column; gap: 8px; }
+.vr-anki-deck small { display: block; color: var(--mute); margin-top: 3px; }
+.vr-anki-pick { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; max-height: 50vh; overflow: auto; }
+.vr-anki-prow { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--line); }
+.vr-anki-prow small { color: var(--mute); }
+.vr-anki-prow select { width: 100%; }

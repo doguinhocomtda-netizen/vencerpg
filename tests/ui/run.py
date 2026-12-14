@@ -1,3 +1,4 @@
+import sys as _s; _s.stdout.reconfigure(encoding="utf-8")
 """Checagem de UI com Playwright.
 Uso: python tests/ui/run.py <cenario.js> [saida.png] [arquivo_para_input ...]
 O cenário é JS assíncrono executado na página (recebe `files` = nomes enviados ao input #__f).
