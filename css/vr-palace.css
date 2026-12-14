@@ -174,3 +174,22 @@ body.has-sheet .vr-pal-walk { opacity: .35; pointer-events: none; }
 .vr-pal-also { margin-top: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) { .vr-pal-arrow > span { transition: none; } }
+
+/* treinos dos palácios */
+.vr-pt-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; margin: 0 4px; background: #3a4458; }
+.vr-pt-dot.good { background: #4ade80; } .vr-pt-dot.mid { background: #facc15; } .vr-pt-dot.bad { background: #f87171; }
+.vr-pt-l { margin: 12px 0 6px; font-size: 13px; opacity: .85; }
+.vr-pt-stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0; font-size: 13px; }
+.vr-pt-stats .good b { color: #4ade80; } .vr-pt-stats .bad b { color: #f87171; } .vr-pt-stats .none b { color: #94a3b8; }
+.vr-pt-run { display: flex; flex-direction: column; gap: 12px; }
+.vr-pt-card { background: #141b2a; border: 2px solid var(--line); border-radius: 10px; padding: 22px 16px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.vr-pt-card > b { font-size: 24px; line-height: 1.25; }
+.vr-pt-card small { opacity: .75; }
+.vr-pt-back { font-size: 20px; color: var(--gold, #E8C26A); border-top: 1px dashed var(--line); padding-top: 10px; }
+.vr-pt-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.vr-pt-grade .vr-btn { min-height: 48px; padding-left: 6px; padding-right: 6px; white-space: normal; }
+.vr-pt-row { align-items: center; gap: 10px; }
+.vr-pt-row small { display: block; opacity: .8; }
+.vr-pt-row small.warn { color: #facc15; } .vr-pt-row small.ok { color: #4ade80; }
+.vr-pt-in { font-size: 24px; text-align: center; letter-spacing: 3px; }
+.vr-big { font-size: 18px; }

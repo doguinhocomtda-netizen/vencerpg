@@ -367,9 +367,11 @@
         <button data-import><img src="${icon("chest_madeira")}" alt=""><b>Importar palácios</b><small>do Dojo (backup) ou colados · vários de uma vez</small></button>
         <button data-tpl="facul"><img src="${icon("book")}" alt=""><b>Modelo: Faculdade</b><small>20 lóci · 4 lugares</small></button>
       </div>
+      ${VR.PalaceTrain && L.some(p => p.loci.length) ? `<button class="vr-btn block" data-train>Treinos: Flash de lóci, Saltos RAM, Rodízio e Prova Real</button>` : ""}
       <h3 class="vr-h3">Meus palácios <small class="vr-mono">${L.length}</small></h3>
       ${L.length ? `<div class="vr-pal-list">${L.slice().sort((a, b) => (isDue(b) - isDue(a)) || (b.created - a.created)).map(p => palCard(p)).join("")}</div>` : `<p class="vr-empty">Nenhum palácio ainda. Comece pelo salão onde você está.</p>`}`);
     const b = sh.body;
+    const tr = b.querySelector("[data-train]"); if (tr) tr.onclick = () => VR.openPanel("treino-palacios");
     b.querySelector("[data-build]").onclick = () => {
       const p = buildHere();
       if (!p) { VR.toast("Aqui não cabe um palácio. Vá para um salão mais aberto e tente de novo.", "warn"); return; }
@@ -426,11 +428,12 @@
         ${p.map && filled(p) ? `<button class="vr-btn" data-walk>Revisar andando</button>` : ""}
         ${p.map ? `<button class="vr-btn ghost" data-go>Ir até o palácio</button>` : ""}
         ${filled(p) ? `<button class="vr-btn ghost" data-enc>Codificar de novo</button>` : ""}
+        ${VR.PalaceTrain && p.loci.length ? `<button class="vr-btn ghost" data-train>Treinar lóci</button>` : ""}
       </div>
       <h3 class="vr-h3">Caminho</h3>
       <div class="vr-pal-loci">${p.loci.map((l, i) => {
         const head = l.room && l.room !== room ? `<div class="vr-pal-room">${esc(l.room)}</div>` : ""; room = l.room;
-        return `${head}<div class="vr-pal-lo ${(i + 1) % 5 === 0 ? "fifth" : ""}"><span class="n">${i + 1}</span><input class="vr-in" data-ln="${i}" value="${esc(l.name)}" aria-label="Lócus ${i + 1}"><input class="vr-in it" data-li="${i}" value="${esc(l.item)}" placeholder="item…" aria-label="Item do lócus ${i + 1}"><button class="vr-pal-sc ${l.scene ? "on" : ""}" data-sc="${i}" title="${l.scene ? "Ver cena" : "Criar cena no Teatro"}"><img src="${icon("eye")}" alt=""></button></div>`;
+        return `${head}<div class="vr-pal-lo ${(i + 1) % 5 === 0 ? "fifth" : ""}"><span class="n">${i + 1}</span>${VR.PalaceTrain ? VR.PalaceTrain.dot(VR.PalaceTrain.force(p, l)) : ""}<input class="vr-in" data-ln="${i}" value="${esc(l.name)}" aria-label="Lócus ${i + 1}"><input class="vr-in it" data-li="${i}" value="${esc(l.item)}" placeholder="item…" aria-label="Item do lócus ${i + 1}"><button class="vr-pal-sc ${l.scene ? "on" : ""}" data-sc="${i}" title="${l.scene ? "Ver cena" : "Criar cena no Teatro"}"><img src="${icon("eye")}" alt=""></button></div>`;
       }).join("")}</div>
       ${p.map ? "" : `<div class="vr-row"><button class="vr-btn ghost sm" data-add>+ lócus</button></div>`}
       <div class="vr-row between" style="margin-top:22px"><button class="vr-btn ghost sm danger-t" data-del>Apagar palácio</button><span class="vr-mono">${p.src === "dojo" ? "veio do Dojo" : p.src === "mapa" ? esc((VR.REINOS[p.map.idx] || {}).name || "") : ""}</span></div>`);
@@ -440,6 +443,7 @@
     b.querySelector("[data-store]").onclick = () => nav.store(p.id);
     const rv = b.querySelector("[data-review]"); if (rv) rv.onclick = () => nav.review(p.id);
     const wk = b.querySelector("[data-walk]"); if (wk) wk.onclick = () => startWalk(p.id);
+    const trn = b.querySelector("[data-train]"); if (trn) trn.onclick = () => VR.openPanel("treino-palacios", "flash");
     const en = b.querySelector("[data-enc]"); if (en) en.onclick = () => nav.encode(p.id);
     const go = b.querySelector("[data-go]"); if (go) go.onclick = () => goTo(p);
     const ad = b.querySelector("[data-add]"); if (ad) ad.onclick = () => { p.loci.push({ name: "Lócus " + (p.loci.length + 1), room: p.loci.length ? p.loci[p.loci.length - 1].room : "", item: "", scene: "" }); VR.save(); nav.pal(p.id); };

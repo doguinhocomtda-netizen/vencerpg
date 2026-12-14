@@ -1,4 +1,4 @@
-const CACHE_NAME = "vencerpg-v2-2-0-cache";
+const CACHE_NAME = "vencerpg-v2-3-0-cache";
 const ASSETS = [
   "./",
   "./index.html",
@@ -49,7 +49,10 @@ const ASSETS = [
   "./js/vr/vr-econ.js",
   "./js/vr/vr-library.js",
   "./js/vr/vr-mind.js",
+  "./js/vr/vr-palace-core.js",
+  "./js/vr/vr-nums-core.js",
   "./js/vr/vr-palace.js",
+  "./js/vr/vr-palace-train.js",
   "./js/vr/vr-reflexo.js",
   "./js/vr/vr-town.js",
   "./js/vr/vr-import.js",
