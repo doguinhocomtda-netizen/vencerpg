@@ -491,9 +491,11 @@
         <div class="vr-f"><span>Tempo de memorização</span><div class="vr-tabs">${timeChip(1)}${timeChip(5)}<button class="vr-tab ${custom ? "on" : ""}" data-act="custom">${custom ? min + " min" : "Outro"}</button></div></div>
         <div class="vr-2">${extra}</div>
         <button class="vr-btn big wide" data-act="start">Entrar na arena</button>
+        ${VR.Arena2 ? (() => { const nd = VR.Arena2.due().length; return `<button class="vr-btn ghost wide" data-act="arena2">Treino com tempo: nomes, rostos, textos e números${nd ? ` <span class="vr-pill gold">${nd} retenç${nd === 1 ? "ão" : "ões"}</span>` : ""}</button>`; })() : ""}
         ${recent.length ? `<h3 class="vr-h3">Últimas corridas</h3><div class="vr-list">${recent.map(r => `<div class="vr-li vr-mind-hli"><span>${U.fmtDate(r.ts)}</span><span class="vr-mono">${r.min} min</span><b>${r.score} ${UNIT[d]}</b></div>`).join("")}</div>` : ""}`,
         {
           disc: b => { disc = b.dataset.d; st().prefs.last = disc; VR.save(); home(); },
+          arena2: () => VR.openPanel("arena2"),
           min: b => { const m = +b.dataset.m; Object.assign(prefs(disc), { min: m }, suggest(disc, m)); VR.save(); home(); },
           custom: async () => { const v = await askNumber("Tempo de memorização", "Minutos (1 a 60). Ex.: 22 para encarar o recorde histórico.", min); if (v) { const m = U.clamp(Math.round(v), 1, 60); Object.assign(prefs(disc), { min: m }, suggest(disc, m)); VR.save(); home(); } },
           grp: b => { prefs(disc).g = +b.dataset.g; VR.save(); home(); },

@@ -38,3 +38,26 @@
 .vr-li.bad { border-color: #f87171; }
 
 .vr-nums .vr-tabs.wrap { flex-wrap: wrap; overflow: visible; }
+
+/* Coliseu · Treino com tempo (vr-arena.js) */
+.vr-arena2 .vr-tabs.wrap, .vr-arena2 .vr-tabs { flex-wrap: wrap; overflow: visible; }
+.vr-a-run { display: flex; flex-direction: column; gap: 12px; }
+.vr-a-clock { font: 700 22px var(--mono, monospace); color: var(--gold, #E8C26A); }
+.vr-a-item { background: #141b2a; border: 2px solid var(--line); border-radius: 10px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px 12px; text-align: center; }
+.vr-a-num { font: 700 clamp(56px, 18vw, 104px)/1 var(--mono, monospace); letter-spacing: 6px; }
+.vr-a-name { font-size: 28px; line-height: 1.2; } .vr-a-name b { color: var(--gold, #E8C26A); }
+.vr-a-txt { font-size: 20px; line-height: 1.5; }
+.vr-a-face { width: 56px; height: 56px; image-rendering: pixelated; background: #232c3f; border-radius: 6px; }
+.vr-a-face.big { width: 140px; height: 140px; }
+.vr-a-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vr-a-nav .vr-btn { min-height: 52px; font-size: 20px; }
+.vr-a-dw { text-align: center; margin: 0; }
+.vr-a-rec { display: flex; flex-direction: column; gap: 6px; }
+.vr-a-ri { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; }
+.vr-a-rec:not(.rostos) .vr-a-ri { grid-template-columns: 44px 1fr; }
+.vr-a-ri .n { font: 600 14px var(--mono, monospace); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.vr-a-ri .n small { font: 400 10px var(--font, sans-serif); opacity: .75; }
+.vr-a-ri .vr-in { min-width: 0; width: 100%; }
+.vr-a-resume, .vr-a-due { background: #141b2a; border: 2px solid var(--gold, #E8C26A); border-radius: 10px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+.vr-a-retb { text-align: left; display: flex; flex-direction: column; width: 100%; }
+.vr-a-det summary { cursor: pointer; opacity: .85; margin: 6px 0; }

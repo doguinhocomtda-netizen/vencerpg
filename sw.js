@@ -55,6 +55,8 @@ const ASSETS = [
   "./js/vr/vr-palace.js",
   "./js/vr/vr-palace-train.js",
   "./js/vr/vr-nums.js",
+  "./js/vr/vr-arena-core.js",
+  "./js/vr/vr-arena.js",
   "./js/vr/vr-reflexo.js",
   "./js/vr/vr-town.js",
   "./js/vr/vr-import.js",

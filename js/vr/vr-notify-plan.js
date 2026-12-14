@@ -33,7 +33,7 @@
       for (let d = 0; d <= 7; d++) push(atDay(now, d, hm[0], hm[1]), kind, title, typeof text === "function" ? text(d) : text, kind);
     };
     if (on(p.cards) && input.dueCards > 0) daily(p.cards, "cartas", "Cartas esperando", d => d === 0 ? `${input.dueCards} carta${input.dueCards === 1 ? "" : "s"} para revisar. Uma runa e já conta.` : "Hora das cartas. Revise as que venceram hoje.");
-    if (on(p.memo)) daily(p.memo, "mente", "Treino de memória", "Palácios, PAO ou Coliseu: 10 minutos e o reino acende.");
+    if (on(p.memo)) daily(p.memo, "mente", "Treino de memória", input.arenaDue > 0 ? `Prova de retenção do Coliseu pendente (${input.arenaDue}). Sem rever: só recordar.` : "Palácios, PAO ou Coliseu: 10 minutos e o reino acende.");
     if (on(p.reflexo)) daily(p.reflexo, "reflexo", "Check-in do Reflexo", "O Reflexo apostou contra você hoje. Venha conferir.");
     if (on(p.duties)) (input.duties || []).forEach(d => { if (d && d.at) push(d.at - 30 * MIN, "dever", "Dever em 30 min", d.title || "Dever", "dever:" + d.id); });
     if (on(p.villains)) (input.villains || []).forEach(v => {

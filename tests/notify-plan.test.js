@@ -51,3 +51,9 @@ test("só futuro, até 7 dias, ordenado, máx 36", () => {
   const r = build(base({ duties, dueCards: 1 }), now);
   assert.ok(r.length <= 36); assert.ok(r.every((x, i) => x.at > now && x.at <= now + 7 * 86400000 && (i === 0 || r[i - 1].at <= x.at)));
 });
+test("retenção do Coliseu pendente muda o texto do aviso de memória", () => {
+  const r = build(base({ arenaDue: 2, prefs: prefs({ cards: OFF, reflexo: OFF }) }), now).filter(x => x.go === "mente");
+  assert.equal(r.length, 7); assert.match(r[0].text, /retenção/); assert.match(r[0].text, /\(2\)/);
+  const n = build(base({ prefs: prefs({ cards: OFF, reflexo: OFF }) }), now).filter(x => x.go === "mente");
+  assert.doesNotMatch(n[0].text, /retenção/);
+});

@@ -56,6 +56,7 @@
       prefs: prefs(),
       sleepCut: (VR.S.settings.sleepHour || 23) + (ec.sleepMin || 0) / 60,
       dueCards: VR.Cards.due(now).length + anki,
+      arenaDue: VR.Arena2 ? VR.Arena2.due().length : 0,
       duties: dutyTimes(now),
       villains: (VR.S.villains || []).map(v => ({ id: v.id, name: v.name, start: v.start, end: v.end, status: v.status === "derrotado" ? "derrotado" : now > v.end ? "fugiu" : "ativo" }))
     };
