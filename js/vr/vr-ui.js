@@ -247,7 +247,7 @@
     const card = VR.S.cards.find(c => c.id === mk.card) || { q: mk.q, a: "", tag: mk.tag, virtual: true };
     const sh = VR.sheet({ title: "Volte a esse lugar.", eyebrow: "Ponto de retorno", cls: "rune" });
     VR.recall(sh.body, card).then(r => {
-      if (!card.virtual) VR.Cards.grade(card, r.g);
+      if (!card.virtual) VR.Cards.grade(card, r.easy ? 3 : r.g);
       if (r.g > 0) { mk.done = Date.now(); VR.S.stats.ok++; VR.today().ok++; W.lightTrail(mk.x, mk.y); VR.gain(10, "Ponto de retorno superado", "retorno"); sh.set(`<div class="vr-result ok"><div class="vr-res-ic">✦</div><h3>Esse ponto virou caminho.</h3><button class="vr-btn wide" data-close>Seguir</button></div>`); }
       else { mk.due = Date.now() + VR.DAY - VR.HOUR; sh.set(`<div class="vr-result miss"><div class="vr-res-ic">!</div><h3>Ainda não. Amanhã de novo.</h3><p>Dica: crie uma imagem absurda para essa resposta e guarde num lócus.</p><button class="vr-btn wide" data-close>Ok</button></div>`); }
       VR.save(); hud();
@@ -450,7 +450,7 @@
     const next = () => {
       if (k >= list.length) { const xp = ok ? VR.gain(ok * 4, "Revisão do grimório", "revisao") : 0; sh.set(`<div class="vr-result ok"><div class="vr-res-ic">✦</div><h3>${ok}/${list.length} lembradas.</h3><p>${xp ? "+" + xp + " XP. " : ""}As erradas voltam em 20 minutos e amanhã.</p><button class="vr-btn wide" data-close>Fechar</button></div>`); hud(); return; }
       const c = list[k++];
-      VR.recall(sh.body, c).then(r => { VR.Cards.grade(c, r.g); VR.S.stats.recalls++; if (r.g > 0) { ok++; VR.S.stats.ok++; VR.today().ok++; } else { VR.S.stats.miss++; VR.today().miss++; } VR.save(); next(); });
+      VR.recall(sh.body, c).then(r => { VR.Cards.grade(c, r.easy ? 3 : r.g); VR.S.stats.recalls++; if (r.g > 0) { ok++; VR.S.stats.ok++; VR.today().ok++; } else { VR.S.stats.miss++; VR.today().miss++; } VR.save(); next(); });
     };
     next();
   }

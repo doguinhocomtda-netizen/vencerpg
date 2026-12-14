@@ -8,7 +8,7 @@
   const U = VR.U;
 
   /* ---------------- cartão de recordação ---------------- */
-  /* resolve {g: 0|1|2, typed, sim, ms} */
+  /* resolve {g: 0|1|2, easy, typed, sim, ms} — Fácil = g 2 + easy (gravar com VR.Cards.grade(c, r.easy ? 3 : r.g)) */
   VR.recall = function (box, card, opt = {}) {
     return new Promise(res => {
       const t0 = Date.now();
@@ -34,13 +34,14 @@
         ans.hidden = false;
         ans.innerHTML = `<div class="vr-a-lbl">Resposta</div><div class="vr-a">${U.esc(card.a || "(sem resposta cadastrada: avalie você mesmo)")}</div>${hint}
           <div class="vr-grade">
-            <button class="vr-g bad" data-g="0"><b>Errei</b><small>volta amanhã</small></button>
-            <button class="vr-g mid" data-g="1"><b>Quase</b><small>meio golpe</small></button>
-            <button class="vr-g ok" data-g="2"><b>Acertei</b><small>golpe cheio</small></button>
+            <button class="vr-g bad" data-g="0"><b>De novo</b><small>volta em minutos</small></button>
+            <button class="vr-g mid" data-g="1"><b>Difícil</b><small>meio golpe</small></button>
+            <button class="vr-g ok" data-g="2"><b>Bom</b><small>golpe cheio</small></button>
+            <button class="vr-g easy" data-g="3"><b>Fácil</b><small>golpe cheio, volta bem depois</small></button>
           </div>`;
         const sug = sim == null ? null : sim >= 0.75 ? 2 : sim >= 0.4 ? 1 : 0;
         if (sug != null) ans.querySelector(`[data-g="${sug}"]`).classList.add("sug");
-        ans.querySelectorAll("[data-g]").forEach(b => b.onclick = () => res({ g: +b.dataset.g, typed: txt, sim, ms }));
+        ans.querySelectorAll("[data-g]").forEach(b => b.onclick = () => res({ g: Math.min(2, +b.dataset.g), easy: b.dataset.g === "3", typed: txt, sim, ms }));
         if (opt.onReveal) opt.onReveal();
       };
       box.querySelector("[data-rev]").onclick = reveal;
@@ -94,7 +95,7 @@
       const S = VR.S; S.stats.recalls++;
       let real = card;
       if (r.g > 0) {
-        if (!card.virtual) VR.Cards.grade(card, r.g);
+        if (!card.virtual) VR.Cards.grade(card, r.easy ? 3 : r.g);
         S.stats.ok++; VR.today().ok++;
         const n = W.lightTrail(e.x, e.y);
         const xp = VR.reward({ area: "estudo", kind: "runa", txt: "Runa acesa em " + W.m.reino.name, xp: (r.g === 2 ? 12 : 7) + (r.sim >= 0.75 ? 4 : 0) + Math.min(10, Math.floor(n / 6)), units: { questions: 1, correct: 1 }, silent: true }).xp;
@@ -259,7 +260,7 @@
         if (B.done) return;
         B.rounds++;
         if (r.g > 0) {
-          if (!card.virtual) VR.Cards.grade(card, r.g);
+          if (!card.virtual) VR.Cards.grade(card, r.easy ? 3 : r.g);
           B.hits++; B.combo++; B.comboMax = Math.max(B.comboMax, B.combo);
           S.stats.ok++; VR.today().ok++;
           const fast = r.ms < 12000 && r.typed ? 1.15 : 1;

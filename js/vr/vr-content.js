@@ -6,8 +6,7 @@
 (function (VR) {
   "use strict";
   const U = VR.U, DAY = VR.DAY, HOUR = VR.HOUR;
-  const SRS = [0, 1, 3, 7, 16, 30, 60]; // dias: 24 h → 3 d → 7 d → ~2 sem → 30 d …
-  VR.SRS = SRS;
+  const SRS = VR.SRS; // dias, de vr-srs.js: 24 h → 3 d → 7 d → ~2 sem → 30 d …
 
   /* ================= CARTAS ================= */
   VR.Cards = {
@@ -19,14 +18,8 @@
     },
     tags() { const s = new Set(VR.S.cards.map(c => c.tag)); (window.EDITAL ? VR.disciplinas() : []).forEach(d => s.add(d)); return [...s].filter(Boolean).sort((a, b) => a.localeCompare(b, "pt")); },
     due: (now = Date.now()) => VR.S.cards.filter(c => c.due <= now),
-    /* resultado: 2 acertei · 1 quase · 0 errei */
-    grade(c, g) {
-      c.last = Date.now();
-      if (g === 2) { c.hits++; c.stage = Math.min(SRS.length - 1, c.stage + 1); c.due = Date.now() + SRS[c.stage] * DAY - HOUR; }
-      else if (g === 1) { c.hits++; c.due = Date.now() + Math.max(1, SRS[Math.max(1, c.stage)] / 2) * DAY - HOUR; }
-      else { c.miss++; c.stage = 0; c.due = Date.now() + 20 * 60000; }
-      VR.save();
-    },
+    /* 0 De novo · 1 Difícil · 2 Bom · 3 Fácil (regra em vr-srs.js) */
+    grade(c, g) { VR.gradeCard(c, g, Date.now()); VR.save(); },
     /* baralho para um vilão / runa: vencidas primeiro, depois novas, depois aleatórias */
     deck(filter, n = 8) {
       let pool = VR.S.cards.filter(filter || (() => true));
