@@ -30,24 +30,80 @@
     return Object.assign(d, { kind: "dojo", label, raw: o });
   }
   function fromDojo(o) {
-    if (!o || typeof o !== "object" || !(o.palaces || o.pao || o.library || o.quest)) return null;
+    if (!o || typeof o !== "object" || !(o.palaces || o.pao || o.library || o.quest || o.codeStats || o.locStats)) return null;
     const pao = {};
     Object.keys(o.pao || {}).forEach(k => { const e = o.pao[k], kk = String(k).replace(/\D/g, ""); if (e && kk && kk.length <= 2 && (e.p || e.a || e.o)) pao[KEY2(kk)] = { p: e.p || "", a: e.a || "", o: e.o || "" }; });
     const palaces = (o.palaces || []).filter(p => p && Array.isArray(p.loci) && p.loci.length)
       .map(p => ({ name: p.name || "Palácio do Dojo", dojoId: p.id || "", loci: p.loci.map(l => ({ name: (l && (l.name || l.n)) || "Lócus", room: (l && l.room) || "" })) }));
     const library = (o.library || []).filter(t => t && typeof t.rawText === "string" && t.rawText.trim().length > 10);
     const errors = ((o.quest && o.quest.errors) || []).filter(e => e && !e.absorbed && e.q);
-    return { pao, palaces, library, errors, raw: o };
+    return { pao, palaces, library, errors, treinos: treinosOf(o), raw: o };
+  }
+  /* tempos dos números (codeStats/flags) e força dos lóci (locStats) do Dojo, já higienizados */
+  function treinosOf(o) {
+    const num = (v, a, b) => { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : a; };
+    const codeStats = {}, flags = {}, locStats = {};
+    Object.keys(o.codeStats || {}).forEach(k => {
+      const c = o.codeStats[k]; if (!/^\d\d$/.test(k) || !c || typeof c !== "object") return;
+      const sl = (Array.isArray(c.s) ? c.s : []).map(Number).filter(x => Number.isFinite(x) && x > 0 && x <= 60000).map(Math.round).slice(-40);
+      codeStats[k] = { hit: Math.round(num(c.hit, 0, 1e6)), err: Math.round(num(c.err, 0, 1e6)), last: num(c.last, 0, 9e15), s: sl };
+    });
+    Object.keys(o.flags || {}).forEach(k => { if (/^\d\d$/.test(k) && o.flags[k]) flags[k] = true; });
+    Object.keys(o.locStats || {}).forEach(k => {
+      const x = o.locStats[k], parts = String(k).split("|"); if (parts.length !== 3 || !x || typeof x !== "object") return;
+      const n = Math.round(num(x.n, 0, 1e6)); if (!n) return;
+      locStats[k] = { n, ok: Math.min(n, Math.round(num(x.ok, 0, 1e6))), mid: Math.min(n, Math.round(num(x.mid, 0, 1e6))), last: num(x.last, 0, 9e15) };
+    });
+    const st = o.settings || {};
+    const targetMs = Number(st.targetMs) >= 500 && Number(st.targetMs) <= 10000 ? Math.round(st.targetMs) : null;
+    const restHours = Number(st.restHours) >= 12 && Number(st.restHours) <= 240 ? Math.round(st.restHours) : null;
+    return { codeStats, flags, locStats, targetMs, restHours };
   }
   function summary(src) {
-    return { pao: Object.keys(src.pao || {}).length, palaces: (src.palaces || []).length, library: (src.library || []).length, errors: (src.errors || []).length };
+    const t = src.treinos || {};
+    return { pao: Object.keys(src.pao || {}).length, palaces: (src.palaces || []).length, library: (src.library || []).length, errors: (src.errors || []).length,
+      treinos: Object.keys(t.codeStats || {}).length + Object.keys(t.locStats || {}).length };
   }
   const PARTS = [
     ["pao", "Lista PAO", "bolt", n => `${n} número(s) preenchido(s) · vão para a Forja dos Números`],
     ["palaces", "Palácios da memória", "map", n => `${n} palácio(s) · vão para o Santuário dos Palácios`],
     ["library", "Textos e poemas", "book", n => `${n} texto(s) · viram Pergaminhos ou textos para Decorar`],
-    ["errors", "Diário de erros", "mirror", n => `${n} erro(s) · viram cartas do Reflexo`]
+    ["errors", "Diário de erros", "mirror", n => `${n} erro(s) · viram cartas do Reflexo`],
+    ["treinos", "Tempos dos números e força dos lóci", "bolt", n => `${n} registro(s) · vão para o Mapa de calor e os Treinos dos Palácios`]
   ];
+  /* soma sem apagar: listas de tempo juntas (corte em 40), acertos/erros somados, último treino = o mais recente;
+     força dos lóci só para palácios do Vencerpg com o mesmo nome (e lócus com o mesmo nome) */
+  function applyTreinos(t) {
+    if (!t) return 0;
+    let n = 0;
+    if (VR.Nums) {
+      const N = VR.Nums.st();
+      Object.keys(t.codeStats).forEach(k => {
+        const x = t.codeStats[k], cur = N.codeStats[k];
+        if (!cur) N.codeStats[k] = { hit: x.hit, err: x.err, last: x.last, s: x.s.slice(-40) };
+        else { cur.hit = (cur.hit || 0) + x.hit; cur.err = (cur.err || 0) + x.err; cur.last = Math.max(cur.last || 0, x.last); cur.s = x.s.concat(cur.s || []).slice(-40); }
+        n++;
+      });
+      Object.keys(t.flags).forEach(k => { N.flags[k] = true; });
+      if (t.targetMs && N.settings.targetMs === 1500) N.settings.targetMs = t.targetMs;
+      if (t.restHours && N.settings.restHours === 72) N.settings.restHours = t.restHours;
+    }
+    if (VR.Palace && VR.PalaceCore) {
+      const P = VR.ns("palace", {}); if (!P.locStats) P.locStats = {};
+      if (t.restHours && (!P.restHours || P.restHours === 72)) P.restHours = t.restHours;
+      const list = VR.Palace.list();
+      Object.keys(t.locStats).forEach(k => {
+        const [pn, room, ln] = k.split("|"), p = list.find(x => norm(x.name) === norm(pn)); if (!p) return;
+        const cands = p.loci.filter(l => norm(l.name) === norm(ln)), l = cands.find(c => norm(c.room || "Geral") === norm(room || "Geral")) || cands[0];
+        if (!l) return;
+        const key = VR.PalaceCore.lkey(p, l), x = t.locStats[k], cur = P.locStats[key];
+        if (!cur) P.locStats[key] = Object.assign({}, x);
+        else { cur.n += x.n; cur.ok += x.ok; cur.mid += x.mid; cur.last = Math.max(cur.last || 0, x.last); }
+        n++;
+      });
+    }
+    return n;
+  }
 
   /* ---------------- aplicação (soma, sem apagar) ---------------- */
   function applyPao(pao, mode) {
@@ -87,6 +143,7 @@
     if (pick.palaces) out.push(`${applyPalaces(src.palaces)} palácio(s)`);
     if (pick.library && src.raw && VR.Library) { withRaw(src.raw, () => VR.Library.importDojo()); out.push("textos (chegam em instantes)"); }
     if (pick.errors && src.raw) out.push(`${withRaw(src.raw, () => VR.Cards.syncDojo())} carta(s) de erro`);
+    if (pick.treinos) out.push(`${applyTreinos(src.treinos)} registro(s) de treino`);
     VR.save(); VR.emit("hud"); VR.emit("import", { pick });
     return out;
   }
@@ -143,7 +200,7 @@
   }
 
   function picker(src, pre) {
-    const sm = summary(src), avail = PARTS.filter(([k]) => sm[k] > 0 && (k === "pao" || k === "palaces" || src.raw));
+    const sm = summary(src), avail = PARTS.filter(([k]) => sm[k] > 0 && (k === "pao" || k === "palaces" || k === "treinos" || src.raw));
     if (!avail.length) return VR.toast("Não achei PAO, palácios nem textos nessa fonte.", "warn");
     const sh = VR.sheet({ title: "Importar por partes", eyebrow: src.label, cls: "vr-imp" });
     let mode = "empty";
