@@ -83,7 +83,7 @@
   }
   function markUsed(rest, palId, now) { const r = rest[palId] || (rest[palId] = { last: 0, off: false }); r.last = now; return r; }
   function nextFree(pals, rest, hours, now) {
-    const ps = (pals || []).filter(p => p && p.loci && p.loci.length);
+    const ps = (pals || []).filter(p => p && p.loci && p.loci.length && !(rest && rest[p.id] && rest[p.id].off));
     if (!ps.length) return null;
     const free = ps.filter(p => restLeft(p, rest, hours, now) === 0);
     if (free.length) return free.sort((a, b) => ((rest[a.id] || {}).last || 0) - ((rest[b.id] || {}).last || 0))[0];

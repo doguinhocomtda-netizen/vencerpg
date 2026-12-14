@@ -43,8 +43,9 @@
   function shuffle(a, rng) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   function queue(st, o, rng, now) {
-    const n = Math.max(1, +o.n || 20), dec = o.decade || "all";
+    const n = Math.max(1, +o.n || 20), dec = o.decade == null || o.decade === "" ? "all" : String(o.decade);
     const pool = dec === "all" ? CODES : CODES.filter(c => c[0] === dec);
+    if (!pool.length) return [];
     if (o.mode === "varredura") {
       const out = [];
       while (out.length < n) {

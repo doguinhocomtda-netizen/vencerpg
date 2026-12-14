@@ -5,7 +5,7 @@
 (function (VR) {
   "use strict";
   const U = VR.U, esc = U.esc, NC = VR.NumsCore;
-  const DEF = { targetMs: 1500, restHours: 72, latN: 20, latMode: "peso", latDec: "all", flashMs: 1200, flashG: 2, flashN: 10, flashAdaptive: true, flashPal: true };
+  const DEF = { targetMs: 1500, restHours: 72, latN: 20, latMode: "peso", latDec: "all", flashMs: 1200, flashG: 2, flashN: 10, flashAdaptive: true, flashPalId: "auto" };
   function st() {
     const s = VR.ns("nums", { codeStats: {}, flags: {}, settings: {}, hist: [], best80: null });
     if (!s.codeStats) s.codeStats = {};
@@ -41,7 +41,7 @@
       sh.body.querySelectorAll("[data-n-tab]").forEach(b => b.onclick = () => { tab = b.dataset.nTab; home(); });
       sh.body.querySelectorAll("[data-g]").forEach(g => g.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
         const k = g.dataset.g, v = b.dataset.v;
-        if (k === "metric") metric = v; else { st().settings[k] = /^\d+$/.test(v) ? +v : v === "true" ? true : v === "false" ? false : v; VR.save(); }
+        if (k === "metric") metric = v; else { st().settings[k] = k !== "flashPalId" && /^\d+$/.test(v) ? +v : v === "true" ? true : v === "false" ? false : v; VR.save(); }
         home();
       }));
     };
@@ -78,9 +78,10 @@
           <h4 class="vr-n-l">Grupos</h4>${chips("flashN", [[5, "5"], [10, "10"], [20, "20"]], S.flashN)}
           <h4 class="vr-n-l">Tempo por grupo</h4>${chips("flashMs", [[600, "0,6 s"], [900, "0,9 s"], [1200, "1,2 s"], [2000, "2 s"], [3000, "3 s"]], S.flashMs)}
           ${chips("flashAdaptive", [[true, "Adaptativo"], [false, "Fixo"]], S.flashAdaptive)}
-          ${pal ? `<h4 class="vr-n-l">Palácio</h4>${chips("flashPal", [[true, "Guardar em " + pal.name], [false, "Sem palácio"]], S.flashPal)}<p class="vr-hint">Cada grupo vai para um lócus. As cenas voltam na Prova Real depois de 1 hora.</p>` : ""}
+          ${pal ? `<h4 class="vr-n-l">Palácio</h4>${chips("flashPalId", [["auto", "Sugerido: " + pal.name]].concat(VR.Palace.list().filter(p => p.loci.length).map(p => [p.id, p.name + (VR.PalaceTrain.restLeft(p) > 0 ? " (descansando)" : "")])).concat([["", "Sem palácio"]]), S.flashPalId)}<p class="vr-hint">Cada grupo vai para um lócus. As cenas voltam na Prova Real depois de 1 hora.</p>` : ""}
           <button class="vr-btn wide" data-n-start>Começar</button>`);
-        bind(); on("[data-n-start]", () => runFlash(S.flashPal && pal ? pal : null));
+        const chosen = !pal || !S.flashPalId ? null : S.flashPalId === "auto" ? pal : (VR.Palace.get(S.flashPalId) || pal);
+        bind(); on("[data-n-start]", () => runFlash(chosen && chosen.loci.length ? chosen : null));
       } else if (tab === "80d") {
         const b = s.best80;
         sh.set(`${head()}

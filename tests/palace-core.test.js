@@ -47,3 +47,9 @@ test("rodízio: restLeft, off, nextFree", () => {
   P.markUsed(r2, "b", now); assert.equal(P.nextFree(ps, r2, 72, now).id, "a");
   assert.equal(P.nextFree([pal("e", 0), pal("f", 2)], {}, 72, now).id, "f");
 });
+test("nextFree ignora palácio fora do rodízio", () => {
+  const r = {}; P.markUsed(r, "a", now - 100 * H); r.a.off = true; P.markUsed(r, "b", now - 80 * H);
+  assert.equal(P.nextFree([pal("a", 3), pal("b", 3)], r, 72, now).id, "b");
+  const r2 = { a: { last: 0, off: true } };
+  assert.equal(P.nextFree([pal("a", 3)], r2, 72, now), null);
+});

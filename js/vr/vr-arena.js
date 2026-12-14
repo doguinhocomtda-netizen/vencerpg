@@ -51,7 +51,8 @@
     if (live) live.close(true);
     let disc = AC.DISC[arg] ? arg : (st().prefs.last && AC.DISC[st().prefs.last] ? st().prefs.last : "numeros");
     let ticker = 0, mark = 0;
-    const onVis = () => { if (document.hidden) snap(); };
+    /* fora da tela não conta como memorização: ao esconder fecha a conta; ao voltar recomeça do zero */
+    const onVis = () => { if (document.hidden) { snap(); mark = 0; } else if (R() && R().phase === "mem") mark = Date.now(); };
     const stop = () => { clearInterval(ticker); ticker = 0; document.removeEventListener("visibilitychange", onVis); };
     const sh = VR.sheet({ title: "Treino com tempo", eyebrow: "Coliseu · Arena", full: true, cls: "vr-arena2" });
     const close0 = sh.close;
@@ -77,6 +78,7 @@
       }
       if (r && r.retOf) { st().run = null; }
       const c = cfgOf(disc), lim = AC.limitOf(c), dueL = due(), pal = (disc === "numeros" || disc === "nomes") && VR.PalaceTrain ? VR.PalaceTrain.suggest() : null;
+      const palOpts = !pal ? [] : [[pal.id, "Usar " + pal.name + (VR.PalaceTrain.restLeft(pal) > 0 ? " (descansando)" : " (sugerido)")]].concat((VR.Palace ? VR.Palace.list() : []).filter(p => p.loci.length && p.id !== pal.id).map(p => [p.id, p.name + (VR.PalaceTrain.restLeft(p) > 0 ? " (descansando)" : "")]));
       const nOpts = { numeros: [[20, "20"], [40, "40"], [80, "80"], [200, "200"], [500, "500"]], nomes: [[5, "5"], [10, "10"], [15, "15"], [20, "20"], [30, "30"]], rostos: [[5, "5"], [8, "8"], [15, "15"], [30, "30"]], textos: [[0, "Inteiro"], [30, "30 palavras"], [60, "60"], [120, "120"]] }[disc];
       const recent = s.hist.filter(h => h.disc === disc).slice(-5).reverse();
       sh.set(`${dueL.length ? `<div class="vr-a-due"><h3 class="vr-h3">Provas de retenção <span class="vr-pill gold">${dueL.length}</span></h3><p class="vr-hint">Sem rever: só recordar o que você memorizou ${dueL.length === 1 ? "naquela prova" : "naquelas provas"}.</p>
@@ -90,13 +92,13 @@
         ${c.mode !== "livre" ? `<h4 class="vr-n-l">Tempo de memorização</h4>${chips("t", [[1, "1 min"], [2, "2 min"], [5, "5 min"], [10, "10 min"], [15, "15 min"], [30, "30 min"], [60, "60 min"]], c.t)}` : ""}
         ${disc === "numeros" ? `<h4 class="vr-n-l">Dígitos por item</h4>${chips("g", [[2, "2"], [3, "3"], [4, "4"], [6, "6 · PAO"]], c.g)}` : ""}
         ${disc === "textos" ? `<h4 class="vr-n-l">Texto</h4>${chips("src", texts().map(x => [x.id, x.t]), c.src)}<h4 class="vr-n-l">Trechos</h4>${chips("chunk", [["linha", "Por linha"], [5, "5 palavras"], [10, "10 palavras"]], c.chunk)}` : ""}
-        ${pal ? `<h4 class="vr-n-l">Palácio</h4>${chips("pal", [[pal.id, "Usar " + pal.name], ["", "Sem palácio"]], c.pal === pal.id ? pal.id : "")}` : ""}
+        ${palOpts.length ? `<h4 class="vr-n-l">Palácio</h4>${chips("pal", palOpts.concat([["", "Sem palácio"]]), palOpts.some(o => o[0] === c.pal) ? c.pal : "")}` : ""}
         <p class="vr-hint ok">${c.mode === "livre" ? "Sem limite: o jogo mede quanto tempo você passa em cada item." : c.mode === "tempo" ? `${c.t} min para memorizar o máximo que conseguir.` : `${disc === "textos" && !+c.n ? "Texto inteiro" : c.n + " " + AC.DISC[disc].unit} em ${c.t} min.`}${lim.ms && lim.ms >= 15 * 60000 ? " Sessão longa: se o app fechar, ela continua de onde parou." : ""}</p>
         <button class="vr-btn big wide" data-a-start>Começar</button>
         ${recent.length ? `<h3 class="vr-h3">Últimas</h3><div class="vr-list">${recent.map(h => `<div class="vr-li"><span>${new Date(h.at).toLocaleDateString("pt-BR")} · ${esc(AC.MODES[h.mode].n)}</span><span class="vr-mono">${h.ok}/${h.total} · ${Math.round(h.acc * 100)}%${h.ret && h.ret[1] ? ` · d1 ${Math.round(h.ret[1].acc * 100)}%` : ""}${h.ret && h.ret[7] ? ` · d7 ${Math.round(h.ret[7].acc * 100)}%` : ""}</span></div>`).join("")}</div>` : ""}`);
       sh.body.querySelectorAll("[data-a-disc]").forEach(b => b.onclick = () => { disc = b.dataset.aDisc; st().prefs.last = disc; VR.save(); home(); });
       sh.body.querySelectorAll("[data-a-preset]").forEach(b => b.onclick = () => { const p = AC.PRESETS[disc][+b.dataset.aPreset]; Object.assign(cfgOf(disc), { mode: p.mode, t: p.t }, p.n != null ? { n: p.n } : {}); VR.save(); home(); });
-      sh.body.querySelectorAll("[data-g]").forEach(g => g.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const k = g.dataset.g, v = b.dataset.v; cfgOf(disc)[k] = /^\d+$/.test(v) ? +v : v; VR.save(); home(); }));
+      sh.body.querySelectorAll("[data-g]").forEach(g => g.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const k = g.dataset.g, v = b.dataset.v; cfgOf(disc)[k] = k !== "pal" && k !== "src" && /^\d+$/.test(v) ? +v : v; VR.save(); home(); }));
       sh.body.querySelectorAll("[data-a-ret]").forEach(b => b.onclick = () => { const [id, day] = b.dataset.aRet.split(":"); startRet(id, +day); });
       on("[data-a-start]", start);
     }
@@ -156,7 +158,7 @@
         const more = AC.gen(r.disc, Object.assign({}, r.cfg, { mode: "tempo" }), Math.random, { randomLook, used: r.items });
         r.items.push(...more); r.times.push(...more.map(() => 0));
       }
-      r.pos = np; r.maxSeen = Math.max(r.maxSeen, np); draw();
+      r.pos = np; r.maxSeen = Math.max(r.maxSeen, np); VR.save(); draw();
     }
     sh.el.addEventListener("keydown", e => {
       const r = R(); if (!r || r.phase !== "mem" || e.target.tagName === "INPUT") return;

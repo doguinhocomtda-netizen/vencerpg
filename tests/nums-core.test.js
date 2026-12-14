@@ -54,3 +54,11 @@ test("digitsScore e stressCombos", () => {
   assert.deepEqual(N.digitsScore("12", "123"), { ok: 2, total: 2 });
   const c = N.stressCombos(5, rng); assert.equal(c.length, 5); assert.ok(c.every(x => /^\d{6}$/.test(x)));
 });
+test("dezena numérica (vem do chip) filtra e não trava", () => {
+  const R = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(5), st2 = { codeStats: {}, flags: {}, settings: { targetMs: 1500, restHours: 72 } };
+  const v = N.queue(st2, { mode: "varredura", n: 12, decade: 3 }, R, 1765700000000);
+  assert.equal(v.length, 12); assert.ok(v.every(c => c[0] === "3"));
+  const z = N.queue(st2, { mode: "peso", n: 5, decade: 0 }, R, 1765700000000);
+  assert.ok(z.length === 5 && z.every(c => c && c[0] === "0"));
+  assert.deepEqual(N.queue(st2, { mode: "varredura", n: 5, decade: "x" }, R, 1765700000000), []);
+});
