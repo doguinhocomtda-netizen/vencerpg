@@ -1,0 +1,17376 @@
+[
+{
+"id": "body_0",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"light"
+]
+]
+},
+{
+"id": "head_0",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_0",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_0_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_0_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_0_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_0_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_0",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_0_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_0_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_0_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_0_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_0",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_0_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_0_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_0_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_0_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_0",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_0_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_0_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_0_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_0_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_0",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_0_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_0_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_0_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_0_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_0",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_0_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_0_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_0_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_0_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_1",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"amber"
+]
+]
+},
+{
+"id": "head_1",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_1_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_1_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_1_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_1_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_1_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_1_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_1_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_1_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_1_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_1_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_1_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_1_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_1_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_1_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_1_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_1_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_1_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_1_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_1_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_1_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_1_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_1_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_1_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_1_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_2",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"olive"
+]
+]
+},
+{
+"id": "head_2",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_2_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_2_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_2_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_2_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_2_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_2_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_2_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_2_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_2_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_2_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_2_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_2_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_2_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_2_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_2_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_2_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_2_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_2_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_2_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_2_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_2_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_2_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_2_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_2_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_3",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+]
+]
+},
+{
+"id": "head_3",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_3_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_3_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_3_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_3_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_3_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_3_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_3_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_3_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_3_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_3_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_3_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_3_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_3_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_3_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_3_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_3_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_3_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_3_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_3_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_3_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_3_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_3_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_3_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_3_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_4",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"brown"
+]
+]
+},
+{
+"id": "head_4",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_4_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_4_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_4_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_4_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_4_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_4_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_4_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_4_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_4_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_4_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_4_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_4_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_4_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_4_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_4_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_4_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_4_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_4_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_4_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_4_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_4_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_4_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_4_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_4_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_5",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"black"
+]
+]
+},
+{
+"id": "head_5",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_5",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_5_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_5_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_5_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_5_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_5",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_5_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_5_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_5_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_5_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_5",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_5_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_5_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_5_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_5_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_5",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_5_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_5_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_5_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_5_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_5",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_5_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_5_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_5_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_5_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_5",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_5_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_5_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_5_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_5_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_6",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+]
+]
+},
+{
+"id": "head_6",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_6",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_6_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_6_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_6_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_6_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_6",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_6_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_6_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_6_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_6_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_6",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_6_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_6_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_6_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_6_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_6",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_6_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_6_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_6_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_6_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_6",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_6_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_6_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_6_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_6_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_6",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_6_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_6_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_6_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_6_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_7",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+]
+]
+},
+{
+"id": "head_7",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_7",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_7_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_7_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_7_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_7_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_7",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_7_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_7_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_7_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_7_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_7",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_7_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_7_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_7_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_7_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_7",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_7_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_7_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_7_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_7_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_7",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_7_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_7_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_7_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_7_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_7",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_7_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_7_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_7_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_7_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_8",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"blue"
+]
+]
+},
+{
+"id": "head_8",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_8",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_8_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_8_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_8_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_8_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_8",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_8_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_8_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_8_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_8_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_8",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_8_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_8_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_8_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_8_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_8",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_8_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_8_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_8_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_8_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_8",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_8_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_8_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_8_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_8_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_8",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_8_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_8_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_8_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_8_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "body_9",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"green"
+]
+]
+},
+{
+"id": "head_9",
+"parts": [
+"head/heads/human/heads_human_male.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_9",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_normal_9_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_normal_9_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_normal_9_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_normal_9_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_determinado_9",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_determinado_9_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_determinado_9_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_determinado_9_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_determinado_9_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_feliz_9",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_feliz_9_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_feliz_9_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_feliz_9_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_feliz_9_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_sereno_9",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_sereno_9_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_sereno_9_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_sereno_9_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_sereno_9_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_surpreso_9",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_surpreso_9_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_surpreso_9_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_surpreso_9_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_surpreso_9_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "face_corado_9",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+]
+},
+{
+"id": "face_corado_9_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+]
+},
+{
+"id": "face_corado_9_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+]
+},
+{
+"id": "face_corado_9_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+]
+},
+{
+"id": "face_corado_9_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+]
+},
+{
+"id": "o_camisa_0",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"blue"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "o_moletom_0",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"blue"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+},
+{
+"id": "o_regata_0",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"blue"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "o_camisa_1",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"teal"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "o_moletom_1",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"teal"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+},
+{
+"id": "o_regata_1",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"teal"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "o_camisa_2",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"orange"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "o_moletom_2",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"orange"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+},
+{
+"id": "o_regata_2",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"orange"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "o_camisa_3",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"purple"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "o_moletom_3",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"purple"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+},
+{
+"id": "o_regata_3",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"purple"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "o_camisa_4",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "o_moletom_4",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+},
+{
+"id": "o_regata_4",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "o_camisa_5",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"slate"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "o_moletom_5",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"slate"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+},
+{
+"id": "o_regata_5",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"slate"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "o_camisa_6",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"green"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "o_moletom_6",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"green"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+},
+{
+"id": "o_regata_6",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"green"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "o_camisa_7",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "o_moletom_7",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+},
+{
+"id": "o_regata_7",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "a_oculos",
+"parts": [
+{
+"p": "headwear/accessories/glasses/facial_glasses.json",
+"variant": "black"
+}
+]
+},
+{
+"id": "a_redondo",
+"parts": [
+{
+"p": "headwear/accessories/glasses/facial_glasses_round.json",
+"variant": "gold"
+}
+]
+},
+{
+"id": "a_sol",
+"parts": [
+{
+"p": "headwear/accessories/glasses/facial_glasses_sunglasses.json",
+"variant": "sunglasses"
+}
+]
+},
+{
+"id": "a_brincos",
+"parts": [
+{
+"p": "headwear/accessories/earrings/facial_earrings_stud.json",
+"variant": "gold"
+}
+]
+},
+{
+"id": "a_tapa_olho",
+"parts": [
+{
+"p": "headwear/accessories/eyepatch/facial_eyepatch_left.json",
+"variant": "black"
+}
+]
+},
+{
+"id": "a_monoculo",
+"parts": [
+{
+"p": "headwear/accessories/monocle/facial_monocle_right.json",
+"variant": "gold"
+}
+]
+},
+{
+"id": "f_body_0",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"light"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_0",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_0",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_0_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_0_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_0_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_0_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_0",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_0_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_0_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_0_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_0_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_0",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_0_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_0_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_0_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_0_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_0",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_0_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_0_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_0_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_0_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_0",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_0_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_0_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_0_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_0_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_0",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_0_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_0_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_0_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_0_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"light"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_1",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"amber"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_1",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_1_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_1_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_1_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_1_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_1_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_1_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_1_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_1_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_1_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_1_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_1_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_1_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_1_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_1_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_1_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_1_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_1_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_1_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_1_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_1_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_1_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_1_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_1_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_1_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"amber"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_2",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"olive"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_2",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_2_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_2_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_2_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_2_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_2_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_2_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_2_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_2_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_2_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_2_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_2_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_2_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_2_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_2_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_2_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_2_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_2_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_2_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_2_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_2_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_2_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_2_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_2_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_2_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"olive"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_3",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_3",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_3_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_3_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_3_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_3_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_3_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_3_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_3_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_3_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_3_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_3_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_3_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_3_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_3_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_3_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_3_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_3_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_3_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_3_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_3_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_3_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_3_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_3_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_3_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_3_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"bronze"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_4",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_4",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_4_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_4_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_4_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_4_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_4_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_4_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_4_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_4_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_4_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_4_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_4_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_4_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_4_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_4_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_4_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_4_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_4_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_4_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_4_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_4_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_4_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_4_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_4_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_4_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"brown"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_5",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"black"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_5",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_5",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_5_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_5_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_5_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_5_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_5",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_5_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_5_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_5_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_5_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_5",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_5_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_5_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_5_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_5_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_5",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_5_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_5_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_5_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_5_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_5",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_5_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_5_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_5_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_5_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_5",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_5_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_5_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_5_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_5_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"black"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_6",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_6",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_6",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_6_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_6_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_6_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_6_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_6",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_6_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_6_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_6_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_6_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_6",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_6_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_6_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_6_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_6_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_6",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_6_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_6_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_6_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_6_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_6",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_6_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_6_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_6_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_6_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_6",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_6_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_6_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_6_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_6_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"taupe"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_7",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_7",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_7",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_7_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_7_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_7_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_7_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_7",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_7_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_7_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_7_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_7_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_7",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_7_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_7_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_7_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_7_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_7",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_7_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_7_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_7_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_7_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_7",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_7_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_7_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_7_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_7_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_7",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_7_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_7_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_7_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_7_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"lavender"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_8",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_8",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_8",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_8_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_8_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_8_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_8_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_8",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_8_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_8_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_8_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_8_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_8",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_8_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_8_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_8_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_8_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_8",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_8_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_8_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_8_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_8_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_8",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_8_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_8_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_8_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_8_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_8",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_8_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_8_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_8_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_8_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"blue"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_body_9",
+"parts": [
+"body/body.json"
+],
+"maps": [
+[
+"body",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_head_9",
+"parts": [
+"head/heads/human/heads_human_female.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_9",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_9_e1",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_9_e2",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_9_e3",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_normal_9_e4",
+"parts": [
+"head/faces/face_neutral.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_9",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_9_e1",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_9_e2",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_9_e3",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_determinado_9_e4",
+"parts": [
+"head/faces/face_angry.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_9",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_9_e1",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_9_e2",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_9_e3",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_feliz_9_e4",
+"parts": [
+"head/faces/face_happy.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_9",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_9_e1",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_9_e2",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_9_e3",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_sereno_9_e4",
+"parts": [
+"head/faces/face_closed.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_9",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_9_e1",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_9_e2",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_9_e3",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_surpreso_9_e4",
+"parts": [
+"head/faces/face_shock.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_9",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"brown"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_9_e1",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"blue"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_9_e2",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"green"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_9_e3",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"gray"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_face_corado_9_e4",
+"parts": [
+"head/faces/face_blush.json"
+],
+"maps": [
+[
+"body",
+"green"
+],
+[
+"eye",
+"orange"
+]
+],
+"bt": "female"
+},
+{
+"id": "f_o_camisa_0",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"blue"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_moletom_0",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"blue"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_regata_0",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"blue"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_camisa_1",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"teal"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_moletom_1",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"teal"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_regata_1",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"teal"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_camisa_2",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"orange"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_moletom_2",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"orange"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_regata_2",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"orange"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_camisa_3",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"purple"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_moletom_3",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"purple"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_regata_3",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"purple"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_camisa_4",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_moletom_4",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_regata_4",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_camisa_5",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"slate"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_moletom_5",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"slate"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_regata_5",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"slate"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_camisa_6",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"green"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_moletom_6",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"green"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_regata_6",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"green"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_camisa_7",
+"parts": [
+{
+"p": "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_moletom_7",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_regata_7",
+"parts": [
+{
+"p": "torso/shirts/sleeveless/torso_clothes_sleeveless2.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "legs/pants/legs_cuffed.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_a_oculos",
+"parts": [
+{
+"p": "headwear/accessories/glasses/facial_glasses.json",
+"variant": "black"
+}
+],
+"bt": "female"
+},
+{
+"id": "f_a_redondo",
+"parts": [
+{
+"p": "headwear/accessories/glasses/facial_glasses_round.json",
+"variant": "gold"
+}
+],
+"bt": "female"
+},
+{
+"id": "f_a_sol",
+"parts": [
+{
+"p": "headwear/accessories/glasses/facial_glasses_sunglasses.json",
+"variant": "sunglasses"
+}
+],
+"bt": "female"
+},
+{
+"id": "f_a_brincos",
+"parts": [
+{
+"p": "headwear/accessories/earrings/facial_earrings_stud.json",
+"variant": "gold"
+}
+],
+"bt": "female"
+},
+{
+"id": "f_a_tapa_olho",
+"parts": [
+{
+"p": "headwear/accessories/eyepatch/facial_eyepatch_left.json",
+"variant": "black"
+}
+],
+"bt": "female"
+},
+{
+"id": "f_a_monoculo",
+"parts": [
+{
+"p": "headwear/accessories/monocle/facial_monocle_right.json",
+"variant": "gold"
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_vestido_0",
+"parts": [
+{
+"p": "torso/dresses/dress_sash.json",
+"variant": "blue"
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_saia_0",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_blouse.json",
+"variant": "blue"
+},
+{
+"p": "legs/skirts/legs_skirts_plain.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_vestido_1",
+"parts": [
+{
+"p": "torso/dresses/dress_sash.json",
+"variant": "teal"
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_saia_1",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_blouse.json",
+"variant": "teal"
+},
+{
+"p": "legs/skirts/legs_skirts_plain.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_vestido_2",
+"parts": [
+{
+"p": "torso/dresses/dress_sash.json",
+"variant": "orange"
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_saia_2",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_blouse.json",
+"variant": "orange"
+},
+{
+"p": "legs/skirts/legs_skirts_plain.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_vestido_3",
+"parts": [
+{
+"p": "torso/dresses/dress_sash.json",
+"variant": "purple"
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_saia_3",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_blouse.json",
+"variant": "purple"
+},
+{
+"p": "legs/skirts/legs_skirts_plain.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_vestido_4",
+"parts": [
+{
+"p": "torso/dresses/dress_sash.json",
+"variant": "red"
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_saia_4",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_blouse.json",
+"variant": "red"
+},
+{
+"p": "legs/skirts/legs_skirts_plain.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_vestido_5",
+"parts": [
+{
+"p": "torso/dresses/dress_sash.json",
+"variant": "slate"
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_saia_5",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_blouse.json",
+"variant": "gray"
+},
+{
+"p": "legs/skirts/legs_skirts_plain.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_vestido_6",
+"parts": [
+{
+"p": "torso/dresses/dress_sash.json",
+"variant": "green"
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_saia_6",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_blouse.json",
+"variant": "green"
+},
+{
+"p": "legs/skirts/legs_skirts_plain.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_vestido_7",
+"parts": [
+{
+"p": "torso/dresses/dress_sash.json",
+"variant": "white"
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "f_o_saia_7",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_blouse.json",
+"variant": "white"
+},
+{
+"p": "legs/skirts/legs_skirts_plain.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "hair_curto_0",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_curto_1",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_curto_2",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_curto_3",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_curto_4",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_curto_5",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_curto_6",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_curto_7",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_curto_8",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_curto_9",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_curto_10",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_curto_11",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_curto_12",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_curto_13",
+"parts": [
+"hair/short/hair_plain.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_topete_0",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_topete_1",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_topete_2",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_topete_3",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_topete_4",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_topete_5",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_topete_6",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_topete_7",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_topete_8",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_topete_9",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_topete_10",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_topete_11",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_topete_12",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_topete_13",
+"parts": [
+"hair/short/hair_swoop.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_raspado_0",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_raspado_1",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_raspado_2",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_raspado_3",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_raspado_4",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_raspado_5",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_raspado_6",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_raspado_7",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_raspado_8",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_raspado_9",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_raspado_10",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_raspado_11",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_raspado_12",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_raspado_13",
+"parts": [
+"hair/bald/hair_buzzcut.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_cacheado_0",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_cacheado_1",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_cacheado_2",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_cacheado_3",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_cacheado_4",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_cacheado_5",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_cacheado_6",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_cacheado_7",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_cacheado_8",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_cacheado_9",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_cacheado_10",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_cacheado_11",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_cacheado_12",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_cacheado_13",
+"parts": [
+"hair/curly/hair_curly_short.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_moicano_0",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_moicano_1",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_moicano_2",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_moicano_3",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_moicano_4",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_moicano_5",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_moicano_6",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_moicano_7",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_moicano_8",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_moicano_9",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_moicano_10",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_moicano_11",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_moicano_12",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_moicano_13",
+"parts": [
+"hair/bald/hair_shorthawk.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_longo_0",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_longo_1",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_longo_2",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_longo_3",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_longo_4",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_longo_5",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_longo_6",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_longo_7",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_longo_8",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_longo_9",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_longo_10",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_longo_11",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_longo_12",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_longo_13",
+"parts": [
+"hair/long/hair_long.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_coque_0",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_coque_1",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_coque_2",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_coque_3",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_coque_4",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_coque_5",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_coque_6",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_coque_7",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_coque_8",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_coque_9",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_coque_10",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_coque_11",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_coque_12",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_coque_13",
+"parts": [
+"hair/braids/hair_bangs_bun.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_rabo_0",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_rabo_1",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_rabo_2",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_rabo_3",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_rabo_4",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_rabo_5",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_rabo_6",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_rabo_7",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_rabo_8",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_rabo_9",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_rabo_10",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_rabo_11",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_rabo_12",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_rabo_13",
+"parts": [
+"hair/braids/hair_ponytail.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_afro_0",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_afro_1",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_afro_2",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_afro_3",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_afro_4",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_afro_5",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_afro_6",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_afro_7",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_afro_8",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_afro_9",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_afro_10",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_afro_11",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_afro_12",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_afro_13",
+"parts": [
+"hair/afro/hair_afro.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_trancas_0",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_trancas_1",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_trancas_2",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_trancas_3",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_trancas_4",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_trancas_5",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_trancas_6",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_trancas_7",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_trancas_8",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_trancas_9",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_trancas_10",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_trancas_11",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_trancas_12",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_trancas_13",
+"parts": [
+"hair/braids/hair_braid.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_chanel_0",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_chanel_1",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_chanel_2",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_chanel_3",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_chanel_4",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_chanel_5",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_chanel_6",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_chanel_7",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_chanel_8",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_chanel_9",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_chanel_10",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_chanel_11",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_chanel_12",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_chanel_13",
+"parts": [
+"hair/bob/hair_bob.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_chiquinhas_0",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_chiquinhas_1",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_chiquinhas_2",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_chiquinhas_3",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_chiquinhas_4",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_chiquinhas_5",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_chiquinhas_6",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_chiquinhas_7",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_chiquinhas_8",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_chiquinhas_9",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_chiquinhas_10",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_chiquinhas_11",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_chiquinhas_12",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_chiquinhas_13",
+"parts": [
+"hair/pigtails/hair_pigtails.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_dread_0",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_dread_1",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_dread_2",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_dread_3",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_dread_4",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_dread_5",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_dread_6",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_dread_7",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_dread_8",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_dread_9",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_dread_10",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_dread_11",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_dread_12",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_dread_13",
+"parts": [
+"hair/afro/hair_dreadlocks_long.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_espetado_0",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_espetado_1",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_espetado_2",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_espetado_3",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_espetado_4",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_espetado_5",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_espetado_6",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_espetado_7",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_espetado_8",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_espetado_9",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_espetado_10",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_espetado_11",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_espetado_12",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_espetado_13",
+"parts": [
+"hair/spiky/hair_spiked.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_ondulado_0",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_ondulado_1",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_ondulado_2",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_ondulado_3",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_ondulado_4",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_ondulado_5",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_ondulado_6",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_ondulado_7",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_ondulado_8",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_ondulado_9",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_ondulado_10",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_ondulado_11",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_ondulado_12",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_ondulado_13",
+"parts": [
+"hair/long/hair_wavy.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_pixie_0",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_pixie_1",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_pixie_2",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_pixie_3",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_pixie_4",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_pixie_5",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_pixie_6",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_pixie_7",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_pixie_8",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_pixie_9",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_pixie_10",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_pixie_11",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_pixie_12",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_pixie_13",
+"parts": [
+"hair/short/hair_pixie.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_princesa_0",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_princesa_1",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_princesa_2",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_princesa_3",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_princesa_4",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_princesa_5",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_princesa_6",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_princesa_7",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_princesa_8",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_princesa_9",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_princesa_10",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_princesa_11",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_princesa_12",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_princesa_13",
+"parts": [
+"hair/xlong/hair_princess.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_franja_0",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_franja_1",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_franja_2",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_franja_3",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_franja_4",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_franja_5",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_franja_6",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_franja_7",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_franja_8",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_franja_9",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_franja_10",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_franja_11",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_franja_12",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_franja_13",
+"parts": [
+"hair/short/hair_bangs.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_cachos_0",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_cachos_1",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_cachos_2",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_cachos_3",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_cachos_4",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_cachos_5",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_cachos_6",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_cachos_7",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_cachos_8",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_cachos_9",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_cachos_10",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_cachos_11",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_cachos_12",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_cachos_13",
+"parts": [
+"hair/curly/hair_curly_long.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_coque_alto_0",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_coque_alto_1",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_coque_alto_2",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_coque_alto_3",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_coque_alto_4",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_coque_alto_5",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_coque_alto_6",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_coque_alto_7",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_coque_alto_8",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_coque_alto_9",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_coque_alto_10",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_coque_alto_11",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_coque_alto_12",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_coque_alto_13",
+"parts": [
+"hair/braids/hair_topknot_short.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "hair_twist_0",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "hair_twist_1",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "hair_twist_2",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "hair_twist_3",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "hair_twist_4",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "hair_twist_5",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "hair_twist_6",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "hair_twist_7",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "hair_twist_8",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "hair_twist_9",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "hair_twist_10",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "hair_twist_11",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "hair_twist_12",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "hair_twist_13",
+"parts": [
+"hair/afro/hair_twists_straight.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "beard_cavanhaque_0",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "beard_cavanhaque_1",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "beard_cavanhaque_2",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "beard_cavanhaque_3",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "beard_cavanhaque_4",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "beard_cavanhaque_5",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "beard_cavanhaque_6",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "beard_cavanhaque_7",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "beard_cavanhaque_8",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "beard_cavanhaque_9",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "beard_cavanhaque_10",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "beard_cavanhaque_11",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "beard_cavanhaque_12",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "beard_cavanhaque_13",
+"parts": [
+"hair/beards/beards_trimmed.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "beard_bigode_0",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "beard_bigode_1",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "beard_bigode_2",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "beard_bigode_3",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "beard_bigode_4",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "beard_bigode_5",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "beard_bigode_6",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "beard_bigode_7",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "beard_bigode_8",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "beard_bigode_9",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "beard_bigode_10",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "beard_bigode_11",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "beard_bigode_12",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "beard_bigode_13",
+"parts": [
+"hair/mustaches/beards_mustache.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "beard_cheia_0",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"black"
+]
+]
+},
+{
+"id": "beard_cheia_1",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"dark_brown"
+]
+]
+},
+{
+"id": "beard_cheia_2",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"chestnut"
+]
+]
+},
+{
+"id": "beard_cheia_3",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"ginger"
+]
+]
+},
+{
+"id": "beard_cheia_4",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"blonde"
+]
+]
+},
+{
+"id": "beard_cheia_5",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"white"
+]
+]
+},
+{
+"id": "beard_cheia_6",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"red"
+]
+]
+},
+{
+"id": "beard_cheia_7",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"blue"
+]
+]
+},
+{
+"id": "beard_cheia_8",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"platinum"
+]
+]
+},
+{
+"id": "beard_cheia_9",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"gray"
+]
+]
+},
+{
+"id": "beard_cheia_10",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"pink"
+]
+]
+},
+{
+"id": "beard_cheia_11",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"purple"
+]
+]
+},
+{
+"id": "beard_cheia_12",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"green"
+]
+]
+},
+{
+"id": "beard_cheia_13",
+"parts": [
+"hair/beards/beards_beard.json"
+],
+"maps": [
+[
+"hair",
+"light_brown"
+]
+]
+},
+{
+"id": "o_kimono",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2_vneck.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "feet/feet_sandals.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "f_o_kimono",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2_vneck.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "feet/feet_sandals.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "o_terno",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "torso/jacket/torso_jacket_collared.json",
+"variant": "black"
+},
+{
+"p": "legs/pants/legs_formal.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "f_o_terno",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2_cardigan.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+},
+{
+"p": "legs/pants/legs_formal.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "o_ninja",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/boots/feet_boots_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "f_o_ninja",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "feet/boots/feet_boots_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "o_manto_mago",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2.json",
+"maps": [
+[
+"cloth",
+"purple"
+]
+]
+},
+{
+"p": "torso/jacket/torso_jacket_collared.json",
+"variant": "purple"
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/boots/feet_boots_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+]
+},
+{
+"id": "f_o_manto_mago",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_robe.json",
+"variant": "purple"
+},
+{
+"p": "feet/boots/feet_boots_basic.json",
+"maps": [
+[
+"cloth",
+"brown"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "o_armadura",
+"parts": [
+{
+"p": "torso/armour/torso_armour_plate.json"
+},
+{
+"p": "arms/arms_armour.json"
+},
+{
+"p": "legs/legs_armour.json"
+},
+{
+"p": "feet/feet_armour.json"
+}
+]
+},
+{
+"id": "f_o_armadura",
+"parts": [
+{
+"p": "torso/armour/torso_armour_plate.json"
+},
+{
+"p": "arms/arms_armour.json"
+},
+{
+"p": "legs/legs_armour.json"
+},
+{
+"p": "feet/feet_armour.json"
+}
+],
+"bt": "female"
+},
+{
+"id": "o_farda",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+"maps": [
+[
+"cloth",
+"bluegray"
+]
+]
+},
+{
+"p": "arms/shoulders/shoulders_epaulets.json",
+"maps": [
+[
+"cloth",
+"yellow"
+]
+]
+},
+{
+"p": "legs/pants/legs_formal.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/boots/feet_boots_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "f_o_farda",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+"maps": [
+[
+"cloth",
+"bluegray"
+]
+]
+},
+{
+"p": "arms/shoulders/shoulders_epaulets.json",
+"maps": [
+[
+"cloth",
+"yellow"
+]
+]
+},
+{
+"p": "legs/pants/legs_formal.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+},
+{
+"p": "feet/boots/feet_boots_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "o_bombeiro",
+"parts": [
+{
+"p": "torso/jacket/torso_jacket_collared.json",
+"variant": "red"
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"tan"
+]
+]
+},
+{
+"p": "feet/boots/feet_boots_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "f_o_bombeiro",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+},
+{
+"p": "legs/pants/legs_pants2.json",
+"maps": [
+[
+"cloth",
+"tan"
+]
+]
+},
+{
+"p": "feet/boots/feet_boots_basic.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "o_toga",
+"parts": [
+{
+"p": "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+},
+{
+"p": "torso/jacket/torso_jacket_iverness.json",
+"variant": "black"
+},
+{
+"p": "legs/pants/legs_formal.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+]
+},
+{
+"id": "f_o_toga",
+"parts": [
+{
+"p": "torso/shirts/torso_clothes_robe.json",
+"variant": "black"
+},
+{
+"p": "feet/shoes/feet_shoes_revised.json",
+"maps": [
+[
+"cloth",
+"black"
+]
+]
+}
+],
+"bt": "female"
+},
+{
+"id": "h_bone",
+"parts": [
+{
+"p": "headwear/hats/caps/hat_cap_leather.json",
+"variant": "blue"
+}
+]
+},
+{
+"id": "h_fones",
+"parts": [
+{
+"p": "headwear/coverings/bandana/hat_bandana.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+}
+]
+},
+{
+"id": "h_faixa_ninja",
+"parts": [
+{
+"p": "headwear/coverings/bandana/hat_bandana.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+}
+]
+},
+{
+"id": "h_chapeu_mago",
+"parts": [
+{
+"p": "headwear/hats/magic/hat_magic_wizard.json",
+"variant": "purple"
+}
+]
+},
+{
+"id": "h_elmo",
+"parts": [
+{
+"p": "headwear/helmets/helmets/hat_helmet_armet.json"
+}
+]
+},
+{
+"id": "h_coroa",
+"parts": [
+{
+"p": "headwear/hats/formal/hat_formal_crown.json",
+"variant": "crown_gold"
+}
+]
+},
+{
+"id": "h_quepe_pm",
+"parts": [
+{
+"p": "headwear/hats/formal/hat_formal_bowler.json",
+"variant": "navy"
+}
+]
+},
+{
+"id": "h_capacete_bombeiro",
+"parts": [
+{
+"p": "headwear/helmets/helmets/hat_helmet_morion.json",
+"maps": [
+[
+"metal",
+"brass"
+]
+]
+}
+]
+},
+{
+"id": "h_capelo",
+"parts": [
+{
+"p": "headwear/hats/formal/hat_formal_tophat.json",
+"variant": "black"
+}
+]
+},
+{
+"id": "h_louros",
+"parts": [
+{
+"p": "headwear/hats/formal/hat_formal_tiara.json",
+"variant": "tiara_gold"
+}
+]
+},
+{
+"id": "w_livro",
+"parts": [
+{
+"p": "weapons/sword/weapon_sword_dagger.json",
+"variant": "dagger"
+}
+]
+},
+{
+"id": "w_caneta",
+"parts": [
+{
+"p": "weapons/polearm/weapon_polearm_spear.json",
+"variant": "steel"
+}
+]
+},
+{
+"id": "w_malhete",
+"parts": [
+{
+"p": "weapons/blunt/weapon_blunt_mace.json",
+"variant": "mace"
+}
+]
+},
+{
+"id": "w_espada",
+"parts": [
+{
+"p": "weapons/sword/weapon_sword_longsword.json"
+}
+]
+},
+{
+"id": "w_cajado",
+"parts": [
+{
+"p": "weapons/magic/weapon_magic_gnarled.json"
+}
+]
+},
+{
+"id": "s_halteres",
+"parts": [
+{
+"p": "weapons/shields/heater/shield_heater_revised_wood.json"
+},
+{
+"p": "weapons/shields/heater/shield_heater_revised_paint.json",
+"maps": [
+[
+"cloth",
+"charcoal"
+]
+]
+},
+{
+"p": "weapons/shields/heater/shield_heater_revised_trim.json",
+"maps": [
+[
+"metal",
+"iron"
+]
+]
+}
+]
+},
+{
+"id": "s_vade_mecum",
+"parts": [
+{
+"p": "weapons/shields/heater/shield_heater_revised_wood.json"
+},
+{
+"p": "weapons/shields/heater/shield_heater_revised_paint.json",
+"maps": [
+[
+"cloth",
+"maroon"
+]
+]
+},
+{
+"p": "weapons/shields/heater/shield_heater_revised_trim.json",
+"maps": [
+[
+"metal",
+"gold"
+]
+]
+}
+]
+},
+{
+"id": "s_lanterna",
+"parts": [
+{
+"p": "weapons/shields/heater/shield_heater_revised_wood.json"
+},
+{
+"p": "weapons/shields/heater/shield_heater_revised_paint.json",
+"maps": [
+[
+"cloth",
+"yellow"
+]
+]
+},
+{
+"p": "weapons/shields/heater/shield_heater_revised_trim.json",
+"maps": [
+[
+"metal",
+"brass"
+]
+]
+}
+]
+},
+{
+"id": "s_escudo",
+"parts": [
+{
+"p": "weapons/shields/heater/shield_heater_revised_wood.json"
+},
+{
+"p": "weapons/shields/heater/shield_heater_revised_paint.json",
+"maps": [
+[
+"cloth",
+"blue"
+]
+]
+},
+{
+"p": "weapons/shields/heater/shield_heater_revised_trim.json",
+"maps": [
+[
+"metal",
+"steel"
+]
+]
+}
+]
+},
+{
+"id": "c_capa_vermelha",
+"parts": [
+{
+"p": "torso/cape/cape_solid.json",
+"maps": [
+[
+"cloth",
+"red"
+]
+]
+}
+]
+},
+{
+"id": "c_capa_azul",
+"parts": [
+{
+"p": "torso/cape/cape_solid.json",
+"maps": [
+[
+"cloth",
+"navy"
+]
+]
+}
+]
+},
+{
+"id": "c_capa_estrelas",
+"parts": [
+{
+"p": "torso/cape/cape_solid.json",
+"maps": [
+[
+"cloth",
+"purple"
+]
+]
+},
+{
+"p": "torso/cape/cape_trim.json",
+"maps": [
+[
+"cloth",
+"yellow"
+]
+]
+}
+]
+},
+{
+"id": "c_capa_ouro",
+"parts": [
+{
+"p": "torso/cape/cape_solid.json",
+"maps": [
+[
+"cloth",
+"yellow"
+]
+]
+},
+{
+"p": "torso/cape/cape_trim.json",
+"maps": [
+[
+"cloth",
+"white"
+]
+]
+}
+]
+}
+]

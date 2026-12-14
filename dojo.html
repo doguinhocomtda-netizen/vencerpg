@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Dojo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<title>Dojo · Dojo da Memória</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="css/app-v3.css?v=5">
+<link rel="stylesheet" href="css/v7-game.css?v=7">
+<link rel="stylesheet" href="css/v7-insta.css?v=7">
+<link rel="stylesheet" href="css/v8-zones.css?v=8">
+<link rel="stylesheet" href="css/v9-feed.css?v=9">
+<link rel="stylesheet" href="css/v10.css?v=10">
+<link rel="stylesheet" href="css/v11-concurso.css?v=11">
+<link rel="stylesheet" href="css/v11-palacios.css?v=11">
+<link rel="stylesheet" href="css/v11-mobile.css?v=11">
+<link rel="stylesheet" href="css/v12-arena.css?v=12">
+</head>
+<body>
+
+<header id="mobileHeader">
+  <b class="ig-logo">Dojo da Memória</b>
+  <div class="ig-top-actions">
+    <button class="z-top-chip" id="zTopCoins" aria-label="Moedas — abrir a loja"></button>
+    <button class="z-top-chip" id="zTopFire" aria-label="Ofensiva — ver progresso"></button>
+    <button class="icon-btn" id="mobThemeBtn" aria-label="Alternar tema"><i data-lucide="sun-moon"></i></button>
+    <button class="icon-btn" id="mobMenuOpen" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
+  </div>
+</header>
+
+<div id="drawerOverlay" hidden></div>
+
+<aside id="sidebar" aria-label="Navegação principal">
+  <div class="brand">
+    <div class="brand-text">
+      <b class="ig-logo">Dojo da Memória</b>
+      <span>Treino + Arena + Jornada + Concurso</span>
+    </div>
+  </div>
+
+  <button class="nav-item active" data-v="home"><i data-lucide="house"></i> Início</button>
+  <button class="nav-item" data-v="concurso"><i data-lucide="target"></i> Concurso PMAL/CBMAL</button>
+  <button class="nav-item" data-v="quest"><i data-lucide="swords"></i> Jornada Ômega <span class="nav-badge" data-qbadge hidden>0</span></button>
+  <button class="nav-item" data-v="academy"><i data-lucide="graduation-cap"></i> Academia</button>
+  <button class="nav-item" data-v="arena"><i data-lucide="hourglass"></i> Arena de Memorização</button>
+  <button class="nav-item" data-v="numbers"><i data-lucide="timer"></i> Números &amp; Flash</button>
+  <button class="nav-item" data-v="reading"><i data-lucide="book-open"></i> Livros, PDF &amp; Poemas</button>
+  <button class="nav-item" data-v="palaces"><i data-lucide="compass"></i> Meus Palácios</button>
+  <button class="nav-item" data-v="director"><i data-lucide="clapperboard"></i> Diretor de Cena</button>
+  <button class="nav-item" data-v="pao"><i data-lucide="wrench"></i> Cirurgia &amp; PAO <span class="nav-badge" id="surgBadge" hidden>0</span></button>
+  <button class="nav-item" data-v="words"><i data-lucide="list-ordered"></i> Palavras Aleatórias</button>
+  <button class="nav-item" data-v="progress"><i data-lucide="trending-up"></i> Meu Progresso</button>
+  <button class="nav-item" data-v="install"><i data-lucide="settings"></i> Ajustes &amp; Backup</button>
+  <button class="nav-item ig-side-prof" id="sideProfile"><span class="ig-av"></span> Perfil do herói</button>
+
+  <div class="sidebar-footer">
+    <button class="btn btn-ghost" id="themeToggle" style="width:100%;justify-content:flex-start">
+      <i data-lucide="sun-moon"></i> <span id="themeLabel">Modo escuro</span>
+    </button>
+  </div>
+</aside>
+
+<main id="viewport"></main>
+
+<nav id="mobileNav" aria-label="Acesso rápido no celular">
+  <button class="mnav-btn active" data-v="home" aria-label="Início"><i data-lucide="house"></i><span>Início</span></button>
+  <button class="mnav-btn" data-v="quest" aria-label="Jornada"><i data-lucide="swords"></i><span>Jornada</span><b class="ig-dot" data-qbadge hidden></b></button>
+  <button class="mnav-btn" data-v="concurso" aria-label="Concurso"><i data-lucide="target"></i><span>Concurso</span></button>
+  <button class="mnav-btn" data-v="numbers" aria-label="Números"><i data-lucide="timer"></i><span>Números</span></button>
+  <button class="mnav-btn" data-v="palaces" aria-label="Palácios"><i data-lucide="compass"></i><span>Palácios</span></button>
+  <button class="mnav-btn" id="mobProfile" aria-label="Perfil do herói"><span class="ig-av"></span><span>Perfil</span></button>
+  <button id="mobMoreBtn" hidden aria-hidden="true"></button>
+</nav>
+
+<div id="toastBox"></div>
+
+<script src="vendor/lucide-lite.js?v=7"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+</script>
+<script src="js/v3-core.js?v=3"></script>
+<script src="js/v3-numbers-pao.js?v=3"></script>
+<script src="js/v3-palaces-director.js?v=3"></script>
+<script src="js/v3-reading.js?v=3"></script>
+<script src="js/v3-install.js?v=3"></script>
+<script src="js/v4-extras.js?v=4"></script>
+<script src="vendor/confetti.browser.js"></script>
+<script src="js/v7-art.js?v=7"></script>
+<script src="js/v7-quest.js?v=7"></script>
+<script src="js/v7-shell.js?v=7"></script>
+<script src="js/v8-zones.js?v=8"></script>
+<script src="js/v8-import.js?v=8"></script>
+<script src="js/v9-feed.js?v=9"></script>
+<script src="js/v9-notify.js?v=9"></script>
+<script src="js/v9-ios.js?v=9"></script>
+<script src="js/v10-academy.js?v=10"></script>
+<script src="js/v10-feed.js?v=10"></script>
+<script src="js/v10-onboard.js?v=10"></script>
+<script src="js/v11-edital.js?v=11"></script>
+<script src="js/v11-concurso.js?v=11"></script>
+<script src="js/v11-palacios.js?v=11"></script>
+<script src="js/v12-arena.js?v=12"></script>
+<script>/* Vencerpg: modo embutido (?embed=1&view=arena). Pula a abertura do Dojo e usa o herói do Vencerpg. */
+(function(){var q=new URLSearchParams(location.search);
+ if(!q.get("embed"))return;
+ document.documentElement.classList.add("vr-embed");
+ try{var Q=Quest.Q(),vr={};try{vr=JSON.parse(localStorage.getItem("vencerpg-v1")||"{}")}catch(e){}
+  if(!Q.hero.name){Q.hero.name=(vr.hero&&vr.hero.name)||"Herói";}
+  Q.settings.onboarded=true;Store.s.settings.v10seen=true;Store.save();}catch(e){console.warn("vr-embed",e)}
+ window.__onb=false;
+})();</script>
+<script>App.boot();</script>
+<script>(function(){var v=new URLSearchParams(location.search).get("view");if(v&&window.Views&&Views[v]){setTimeout(function(){try{App.go(v,{})}catch(e){}},60);}})();</script>
+</body>
+</html>

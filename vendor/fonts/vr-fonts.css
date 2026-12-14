@@ -1,0 +1,8 @@
+/* Fontes locais do Vencerpg (SIL OFL 1.1) */
+@font-face { font-family: "Pixelify Sans"; font-weight: 400 700; font-display: swap; src: url(PixelifySans.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url(instrument-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; font-display: swap; src: url(instrument-sans-600.woff2) format("woff2"); }
+@font-face { font-family: "Red Hat Mono"; font-weight: 500; font-display: swap; src: url(red-hat-mono-500.woff2) format("woff2"); }
+@font-face { font-family: "Red Hat Mono"; font-weight: 600; font-display: swap; src: url(red-hat-mono-600.woff2) format("woff2"); }
+/* dígitos legíveis dentro da fonte pixel (Pixelify confunde 2/8 e 5/S) */
+@font-face { font-family: "Pixel Digits"; font-weight: 400 800; font-display: swap; src: url(red-hat-mono-600.woff2) format("woff2"); unicode-range: U+0030-0039; }

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Dojo v11 — celular: nenhuma barra de opções sai da tela.
+   No celular as barras de abas quebram em linhas (chips) em vez de rolar
+   escondidas para a direita. Carregado por último.
+   ========================================================================== */
+.cc-tabs, #viewport .tabs, .g-nav { max-width: 100%; }
+.cc-tabs { display: flex; }
+
+@media (max-width: 720px) {
+  /* abas das telas (Palácios, Números, Leitura, Diretor…) */
+  #viewport .tabs {
+    flex-wrap: wrap !important; overflow: visible !important; gap: 6px; border-bottom: 0; margin-bottom: 14px;
+  }
+  #viewport .tab-btn {
+    flex: 1 1 auto !important; min-width: 0; justify-content: center; gap: 5px;
+    padding: 8px 10px; margin: 0; border: 1px solid var(--border) !important; border-radius: 999px;
+    text-transform: none; letter-spacing: 0; font-size: 13px; white-space: normal; text-align: center; line-height: 1.2;
+  }
+  #viewport .tab-btn svg { width: 15px; height: 15px; flex: none; }
+  #viewport .tab-btn.active { background: var(--text) !important; color: var(--bg); border-color: var(--text) !important; }
+
+  /* abas da Jornada: grade 3 colunas */
+  .g-nav {
+    display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow: visible !important;
+    border-bottom: 0; padding: 0; margin: 8px 0 12px;
+  }
+  .g-nav-b {
+    width: auto !important; min-width: 0 !important; justify-content: center; padding: 8px 4px !important; margin: 0 !important;
+    border: 1px solid var(--border) !important; border-radius: 12px !important;
+  }
+  .g-nav-b small { font-size: 11.5px !important; letter-spacing: .2px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-nav-b > span svg { width: 17px; height: 17px; }
+  .g-nav-b.active { background: var(--text); color: var(--bg) !important; border-color: var(--text) !important; }
+
+  /* abas do Concurso: chips que quebram linha, fixas no topo */
+  .cc-tabs { flex-wrap: wrap !important; overflow: visible !important; gap: 5px; padding: 6px 0; }
+  .cc-tabs button { flex: 1 1 auto !important; padding: 7px 9px; font-size: 13px; text-align: center; }
+
+  /* pílulas em geral quebram linha */
+  .pills { flex-wrap: wrap; max-width: 100%; }
+
+  /* tabelas e grades largas rolam dentro do cartão, nunca a página */
+  .card, .cc-card { min-width: 0; max-width: 100%; }
+  #viewport table { max-width: 100%; }
+  .page-head { flex-wrap: wrap; gap: 10px; }
+  .page-head > .btn, .page-head > div:last-child:not(:first-child) { max-width: 100%; }
+  .between { flex-wrap: wrap; gap: 8px; }
+  .locus-row { flex-wrap: wrap; }
+  .locus-row > .row { width: 100%; justify-content: flex-end; }
+}
+@media (max-width: 720px) { .cc-tabs { position: static !important; } }

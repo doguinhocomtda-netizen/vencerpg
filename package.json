@@ -1,0 +1,14 @@
+{
+  "name": "vencerpg",
+  "private": true,
+  "version": "2.2.0",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "fflate": "^0.8.4",
+    "fzstd": "^0.1.1",
+    "sql.js": "^1.17.0"
+  }
+}

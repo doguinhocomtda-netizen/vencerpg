@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#101725">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vencerpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+<title>Vencerpg · Caminho da Lembrança</title>
+<link rel="stylesheet" href="vendor/fonts/vr-fonts.css">
+<link rel="stylesheet" href="css/vr.css">
+<link rel="stylesheet" href="css/vr-duties.css">
+<link rel="stylesheet" href="css/vr-reflexo.css">
+<link rel="stylesheet" href="css/vr-library.css">
+<link rel="stylesheet" href="css/vr-mind.css">
+<link rel="stylesheet" href="css/vr-palace.css">
+<link rel="stylesheet" href="css/vr-town.css">
+</head>
+<body>
+<canvas id="world" aria-label="Calabouço"></canvas>
+<div id="hurtFx"></div>
+
+<div id="hud">
+  <div class="hud-tl">
+    <div class="hud-id" data-panel="heroi" role="button" title="Herói"><b id="hName">Herói</b><small id="hLvl">Nv 1</small></div>
+    <div class="hud-bars">
+      <div class="vr-bar me" title="Vida"><i id="hHp"></i><span id="hHpT"></span></div>
+      <div class="vr-bar oil" title="Lanterna"><i id="hOil"></i></div>
+      <div class="vr-bar xp" title="XP"><i id="hXp"></i></div>
+    </div>
+  </div>
+  <div class="hud-tr">
+    <span class="hud-chip fire" title="Sequência de dias"><img src="assets/px/icons/fire.webp" alt=""><b id="hStreak">0</b></span>
+    <span class="hud-chip" title="Ouro"><img src="assets/px/icons/coin.webp" alt=""><b id="hGold">0</b></span>
+    <span class="hud-chip mono" id="hCount"></span>
+  </div>
+  <canvas id="mini" width="136" height="136" title="Mapa (M)"></canvas>
+  <button id="hDue" class="hud-due" hidden title="Cartas para revisar">0</button>
+  <button id="hArrow" class="hud-arrow" hidden><span>➤</span><b></b><small></small></button>
+  <div class="hud-tip"><span class="vr-eyebrow"><i></i><span id="hReino"></span></span><p id="hTip"></p></div>
+
+  <nav class="hud-nav">
+    <button data-panel="deveres"><img src="assets/px/icons/sword.webp" alt=""><span>Deveres</span></button>
+    <button data-panel="mapa"><img src="assets/px/icons/map.webp" alt=""><span>Mapa</span></button>
+    <button data-panel="mente"><img src="assets/px/icons/crystal.webp" alt=""><span>Mente</span></button>
+    <button data-panel="biblioteca"><img src="assets/px/icons/book.webp" alt=""><span>Livros</span></button>
+    <button data-panel="reflexo"><img src="assets/px/icons/mirror.webp" alt=""><span>Reflexo</span></button>
+    <button data-panel="cidade"><img src="assets/px/icons/helm.webp" alt=""><span>Menu</span></button>
+  </nav>
+
+  <div class="dpad" aria-label="Direcional">
+    <button data-d="3" class="u" aria-label="Cima">▲</button>
+    <button data-d="1" class="l" aria-label="Esquerda">◀</button>
+    <button data-act class="c" aria-label="Interagir">✦</button>
+    <button data-d="2" class="r" aria-label="Direita">▶</button>
+    <button data-d="0" class="d" aria-label="Baixo">▼</button>
+  </div>
+  <div class="hud-keys">WASD/setas andar · E interagir · M mapa · toque/clique para ir</div>
+</div>
+<div id="banner"></div>
+
+<script src="vendor/confetti.browser.js"></script>
+<script src="assets/vr/tiles.js"></script>
+<script src="js/v7-art.js"></script>
+<script src="js/v11-edital.js"></script>
+<script src="js/vr/vr-core.js"></script>
+<script src="js/vr/vr-maps.js"></script>
+<script src="js/vr/vr-content.js"></script>
+<script src="js/vr/vr-econ.js"></script>
+<script src="js/vr/vr-world.js"></script>
+<script src="js/vr/vr-battle.js"></script>
+<script src="js/vr/vr-ui.js"></script>
+<script src="js/vr/vr-duties.js"></script>
+<script src="js/vr/vr-reflexo.js"></script>
+<script src="js/vr/vr-library.js"></script>
+<script src="js/vr/vr-mind.js"></script>
+<script src="js/vr/vr-palace.js"></script>
+<script src="js/vr/vr-town.js"></script>
+<script src="js/vr/vr-import.js"></script>
+<script src="js/vr/vr-main.js"></script>
+</body>
+</html>

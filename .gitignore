@@ -1,0 +1,8 @@
+downloads/
+node_modules/
+android-project/build/
+*.apk
+*.keystore
+*.jks
+tmp*/
+.superpowers/

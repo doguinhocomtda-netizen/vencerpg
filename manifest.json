@@ -1,0 +1,23 @@
+{
+  "name": "Vencerpg · Caminho da Lembrança",
+  "short_name": "Vencerpg",
+  "description": "RPG de calabouço para estudar com recordação ativa e revisão espaçada: runas, vilões que você define, o Reflexo e as ferramentas do Dojo da Memória.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101725",
+  "theme_color": "#101725",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
