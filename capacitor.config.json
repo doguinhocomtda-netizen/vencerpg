@@ -1,0 +1,7 @@
+{
+  "appId": "com.vencerpg.app",
+  "appName": "Vencerpg",
+  "webDir": "www",
+  "backgroundColor": "#101725",
+  "ios": { "contentInset": "never", "backgroundColor": "#101725" }
+}

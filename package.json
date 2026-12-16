@@ -6,6 +6,9 @@
     "test": "node --test tests/"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1",
     "fake-indexeddb": "^6.2.9",
     "fflate": "^0.8.4",
     "fzstd": "^0.1.1",
