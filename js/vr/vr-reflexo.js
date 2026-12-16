@@ -803,6 +803,7 @@
     Q = Q.filter(i => Date.now() - i.ts < 5 * MIN);
     if (!Q.length) return;
     const sheetOpen = !!(VR.sheets && VR.sheets());
+    if (document.querySelector(".vr-sheet-wrap.vr-mini, .vr-sheet-wrap.battle, .vr-intro")) return; // tela cheia de foco: nem fala direta interrompe
     Q.sort((a, b) => (b.prio || 0) - (a.prio || 0));
     const i = Q.findIndex(x => !sheetOpen || x.direct);
     if (i < 0) return; // espera as folhas fecharem (ouvinte "sheets")
@@ -847,7 +848,7 @@
     const a = el.querySelector("[data-act]"); if (a) a.onclick = () => { hideBubble(); try { o.act.fn(); } catch (e) { console.error(e); } };
     requestAnimationFrame(() => el.classList.add("in"));
     VR.sfx("tick");
-    clearTimeout(bubT); bubT = setTimeout(() => hideBubble(), 16000);
+    clearTimeout(bubT); bubT = setTimeout(() => hideBubble(), 11000);
   }
   function hideBubble(now) {
     const el = document.getElementById("vrRfBubble"); if (!el) return;

@@ -345,10 +345,16 @@
 
   /* ---------------- laço principal ---------------- */
   let last = performance.now();
+  /* mapa coberto (tela cheia, abertura, minijogo) ou app em segundo plano: não desenha (bateria) */
+  let covChk = 0, covered = false;
+  const isCovered = now => {
+    if (now - covChk > 300) { covChk = now; covered = document.hidden || !!document.querySelector(".vr-intro, .vr-sheet-wrap.vr-mini" + (window.innerWidth < 700 ? ", .vr-sheet-wrap.full" : "")); }
+    return covered;
+  };
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (W.m && !W.paused) update(dt);
-    if (W.m) draw(now);
+    if (W.m && !isCovered(now)) draw(now);
     requestAnimationFrame(loop);
   }
   function update(dt) {
@@ -440,13 +446,13 @@
       if (!bit.get(seen, i)) { ctx.fillStyle = "#05080f"; ctx.fillRect(dx, dy, T + 1, T + 1); continue; }
       const f = vis.get(i);
       let a;
-      if (f != null) a = Math.min(0.62, f * f * 0.75);
-      else a = bit.get(lit, i) ? 0.36 : 0.6;
+      if (f != null) a = Math.min(0.55, f * f * 0.62);
+      else a = bit.get(lit, i) ? 0.3 : 0.5;
       if (a > 0.01) { ctx.fillStyle = `rgba(5,8,15,${a})`; ctx.fillRect(dx, dy, T + 1, T + 1); }
     }
     ctx.globalCompositeOperation = "lighter";
     const r = W.radius() * T * 1.25, hxp = W.px * T - camX + T / 2, hyp = W.py * T - camY + T / 2;
-    ctx.globalAlpha = 0.35 + Math.sin(t * 7) * 0.03; ctx.drawImage(GLOW_W, hxp - r, hyp - r, r * 2, r * 2);
+    ctx.globalAlpha = 0.22 + Math.sin(t * 7) * 0.02; ctx.drawImage(GLOW_W, hxp - r, hyp - r, r * 2, r * 2);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     // 6) partículas e textos
     W.parts.forEach(p => {

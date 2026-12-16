@@ -174,3 +174,16 @@
 .vr-anki-prow select { width: 100%; }
 .vr-anki-bossh { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 .vr-anki-bossh .vr-bar { height: 14px; }
+/* v2.5: PDF no Decorar */
+.vr-lib-pdfbox { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 8px; border: 1px dashed rgba(88, 220, 203, .45); background: rgba(88, 220, 203, .06); }
+.vr-lib-pdfbox > div { flex: 1; display: grid; gap: 3px; }
+.vr-lib-pdfbox small { font-size: 13px; color: var(--mute); line-height: 1.35; }
+.vr-lib-pick-bar { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; position: sticky; top: 0; z-index: 1; padding: 6px 0; background: var(--dun2); }
+.vr-lib-pick-bar .vr-in { flex: 1; min-width: 180px; min-height: 40px; padding: 0 10px; background: rgba(5, 8, 15, .5); border: 1px solid var(--line); }
+.vr-lib-pick-bar .vr-row { margin: 0; }
+.vr-lib-pick-list { display: grid; gap: 2px; margin: 6px 0 4px; }
+.vr-lib-ln { display: grid; grid-template-columns: 34px 1fr; gap: 8px; text-align: left; padding: 8px 8px; font-size: 15px; line-height: 1.4; border-left: 3px solid transparent; }
+.vr-lib-ln small { font: 500 11px/1.9 var(--mono); color: var(--mute); text-align: right; }
+.vr-lib-ln:active { background: rgba(243, 239, 223, .06); }
+.vr-lib-ln.on { background: rgba(88, 220, 203, .12); border-left-color: var(--cyan); }
+.vr-lib-ln.edge { background: rgba(88, 220, 203, .24); }

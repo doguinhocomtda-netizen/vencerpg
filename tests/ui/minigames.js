@@ -1,8 +1,7 @@
 // Minijogos v2.4: abre o motor em cada modo x cenário, acerta/erra e confere o progresso.
 // Opcional (para prints): defina `const CFG = {mode, scene, stop}` antes do corpo (ver run2 no scratchpad).
 const w = ms => new Promise(r => setTimeout(r, ms)); const q = s => document.querySelector(s); const qa = s => [...document.querySelectorAll(s)];
-q('[data-go]').click(); await w(300); for (let i = 0; i < 3; i++) { q('[data-tap]').click(); await w(200); } q('[data-next]').click(); await w(300);
-if (q('[data-quiz-skip]')) { q('[data-quiz-skip]').click(); await w(300); } if (q('[data-enter]')) q('[data-enter]').click(); await w(2000);
+for (let __i = 0; __i < 60 && document.querySelector('.vr-intro'); __i++) { const __b = ['[data-enter]','[data-skip]','[data-next]','[data-ok]','[data-quiz-skip]','[data-go]'].map(s => document.querySelector('.vr-intro ' + s)).find(Boolean) || document.querySelector('.vr-intro [data-tap]'); if (!__b) break; __b.click(); await new Promise(r => setTimeout(r, 250)); } await new Promise(r => setTimeout(r, 2000));
 const VR = window.__vr; VR.closeAll();
 const cfg = typeof CFG !== "undefined" ? CFG : null;
 const out = { modes: {}, ui: {} };

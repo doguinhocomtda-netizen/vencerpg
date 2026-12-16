@@ -71,6 +71,37 @@ R = [
   ("espada_rubi", "hand", "espada", dict(mode="tint", h=352, s=0.85, vmul=1.0, smax=0.22, shine=0.3)),
   ("cajado_gelo", "hand", "cajado", dict(mode="shift", dh=165, smul=1.0, vmul=1.15)),
   ("escudo_dourado", "offhand", "escudo", dict(mode="shift", dh=-168, smul=1.1, sadd=0.1, vmul=1.1)),
+  # v2.5: mais roupas
+  ("kimono_azul", "body", "kimono", dict(mode="tint", h=215, s=0.75, vmul=0.95, shine=0.15)),
+  ("kimono_verde", "body", "kimono", dict(mode="tint", h=140, s=0.6, vmul=0.9, shine=0.15)),
+  ("kimono_rosa", "body", "kimono", dict(mode="tint", h=330, s=0.55, vmul=1.05, shine=0.15)),
+  ("terno_cinza", "body", "terno", dict(mode="tint", h=215, s=0.08, vmul=2.2, hi=0.55, shine=0)),
+  ("terno_branco", "body", "terno", dict(mode="tint", h=45, s=0.06, vmul=3.4, vadd=0.12, hi=0.7, shine=0)),
+  ("terno_verde", "body", "terno", dict(mode="tint", h=150, s=0.6, vmul=1.9, hi=0.55, shine=0.1)),
+  ("ninja_azul", "body", "ninja", dict(mode="tint", h=220, s=0.75, vmul=2.1, shine=0.1)),
+  ("ninja_roxo", "body", "ninja", dict(mode="tint", h=275, s=0.6, vmul=2.1, shine=0.1)),
+  ("manto_azul", "body", "manto_mago", dict(mode="shift", dh=-55, hc=(280, 70), smul=1.05)),
+  ("manto_negro", "body", "manto_mago", dict(mode="tint", h=260, s=0.2, vmul=0.55, smax=2)),
+  ("manto_dourado", "body", "manto_mago", dict(mode="shift", dh=125, hc=(280, 70), smul=1.1, vmul=1.25)),
+  ("armadura_rubi", "body", "armadura", dict(mode="tint", h=355, s=0.75, gamma=0.8, vmul=1.05, shine=0.45)),
+  ("armadura_esmeralda", "body", "armadura", dict(mode="tint", h=150, s=0.7, gamma=0.8, vmul=1.05, shine=0.45)),
+  ("armadura_gelo", "body", "armadura", dict(mode="tint", h=195, s=0.45, gamma=0.75, vmul=1.2, shine=0.5)),
+  ("elmo_negro", "head", "elmo", dict(mode="tint", h=260, s=0.25, vmul=0.4, shine=0.2)),
+  ("elmo_rubi", "head", "elmo", dict(mode="tint", h=355, s=0.75, gamma=0.8, vmul=1.05, shine=0.45)),
+  ("chapeu_mago_azul", "head", "chapeu_mago", dict(mode="shift", dh=-55, hc=(280, 70))),
+  ("chapeu_mago_negro", "head", "chapeu_mago", dict(mode="tint", h=260, s=0.2, vmul=0.55, smax=2)),
+  ("bone_preto", "head", "bone", dict(mode="tint", h=230, s=0.12, vmul=0.45, smax=2)),
+  ("faixa_vermelha", "head", "faixa_ninja", dict(mode="shift", dh=0, hc=(0, 40), smul=1.2)),
+  ("faixa_dourada", "head", "faixa_ninja", dict(mode="shift", dh=45, hc=(0, 40), smul=1.1, vmul=1.3)),
+  ("capa_rosa", "cape", "capa_vermelha", dict(mode="shift", dh=320, smul=0.7, vmul=1.3)),
+  ("capa_ciano", "cape", "capa_vermelha", dict(mode="shift", dh=180, smul=0.9, vmul=1.2)),
+  ("capa_marinho", "cape", "capa_vermelha", dict(mode="shift", dh=225, smul=0.9, vmul=0.8)),
+  ("espada_negra", "hand", "espada", dict(mode="tint", h=265, s=0.35, vmul=0.55, smax=0.22, shine=0.2)),
+  ("espada_esmeralda", "hand", "espada", dict(mode="tint", h=145, s=0.8, vmul=1.0, smax=0.22, shine=0.3)),
+  ("cajado_fogo", "hand", "cajado", dict(mode="shift", dh=-160, smul=1.1, vmul=1.15)),
+  ("cajado_sombra", "hand", "cajado", dict(mode="tint", h=270, s=0.45, vmul=0.7, shine=0.2)),
+  ("escudo_rubi", "offhand", "escudo", dict(mode="shift", dh=150, smul=1.1, vmul=1.0)),
+  ("escudo_negro", "offhand", "escudo", dict(mode="tint", h=255, s=0.2, vmul=0.5, shine=0.2)),
 ]
 PFX = {"body": ["o_", "f_o_"], "head": ["h_"], "cape": ["c_", "c_%s_b"], "hand": ["w_", "w_%s_b"], "offhand": ["s_", "s_%s_b"]}
 
@@ -95,7 +126,7 @@ def main():
         os.makedirs(prev, exist_ok=True)
         pick = lambda fs: [f for f in fs if os.path.exists(os.path.join(H, f + ".webp"))]
         cols = []
-        for nid, slot, src, p in R:
+        for nid, slot, src, p in (R[26:] if '--new' in sys.argv else R):
             fr = ["body_1", "head_1", "face_normal_1"]
             names = files(slot, nid)
             lay = ([names[1]] if slot in ("cape", "hand", "offhand") and len(names) > 1 else [])

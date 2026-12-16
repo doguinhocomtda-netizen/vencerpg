@@ -413,6 +413,7 @@
         sh.body.querySelectorAll("img[data-me]").forEach(im => lookThumb(t.look || DEF_LOOK(), "body").then(u => { if (u) im.src = u; }));
         sh.body.querySelectorAll("img[data-of]").forEach(im => { const o = t.outfits[+im.dataset.of]; if (o) lookThumb(outfitLook(t, o), "body").then(u => { if (u) im.src = u; }); });
         sh.body.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => { const c = byId(b.dataset.eq) || freeItem(b.dataset.eq); if (c) { equip(c); VR.sfx("click"); draw(); } });
+        sh.body.querySelectorAll("[data-try]").forEach(b => b.onclick = () => { const c = byId(b.dataset.try); if (!c) return; VR.confirm(c.name, `Custa ${c.price} de ouro no Mercador${c.lvl ? " (nível " + c.lvl + ")" : ""}. Você tem ${gold()}.`, "Abrir Mercador", "Depois").then(ok => { if (ok) { sh.close(true); VR.openPanel("loja", "catalogo"); } }); });
         sh.body.querySelectorAll("[data-look]").forEach(el => el.onclick = () => { const L = t.look || (t.look = DEF_LOOK()), k = el.dataset.look, v = el.dataset.v; L[k] = k === "skin" || k === "eye" ? +v : v; VR.sfx("click"); refreshLook(); draw(); const d = sh.body.querySelector(".vr-town-look"); if (d) d.open = true; });
       };
       draw();
@@ -423,7 +424,7 @@
   const FXK = ["aura", "trilha", "luz", "nome", "tema", "mol", "titulo"];
   function wearable(t) {
     const owned = catalog().filter(c => t.owned[c.id] && fits(c) && c.kind !== "pet");
-    const free = A() ? A().ITEMS.filter(i => i.slot === "body" && !i.price && i.rarity === "comum" && !i.req.boss && (!i.req.fem || isFem())).map(i => freeItem("eq:" + i.id)) : [];
+    const free = A() ? A().ITEMS.filter(i => ["body", "head", "hand", "offhand", "cape"].includes(i.slot) && i.rarity === "comum" && (i.slot !== "body" || !i.price || i.price <= 140) && !i.req.boss && !i.req.level && (!i.req.fem || isFem())).map(i => freeItem("eq:" + i.id)) : [];
     return free.concat(owned.filter(c => !free.some(f => f.ref === c.ref && f.slot === c.slot)));
   }
   function snapOutfit(t) {
@@ -457,6 +458,7 @@
       ${outs.length ? `<div class="vr-town-outs">${outs.map((o, i) => `<div class="vr-town-out"><img data-of="${i}" alt=""><b>${esc(o.name)}</b><div class="vr-row"><button class="vr-btn sm" data-oap="${i}">Aplicar</button><button class="vr-btn sm ghost danger-t" data-odel="${i}" aria-label="Apagar ${esc(o.name)}">Apagar</button></div></div>`).join("")}</div>` : ""}
       ${chips(cats.map(([k, n]) => [k, n, all.filter(c => c.slot === k).length]), wcat, "data-wc")}
       <div class="vr-town-ward">${its.map(c => `<button class="vr-town-it ${isOn(c) ? "on" : ""}" data-eq="${esc(c.id)}">${thumb(c)}<b>${esc(c.name)}</b><small>${isOn(c) ? "em uso" : "vestir"}</small></button>`).join("")}</div>
+      ${(() => { const lk = catalog().filter(c => c.slot === wcat && c.kind === "eq" && !t.owned[c.id] && fits(c) && !all.some(o => o.ref === c.ref)); return lk.length ? `<h4 class="vr-town-lk">Para conseguir (${lk.length})</h4><div class="vr-town-ward">${lk.map(c => `<button class="vr-town-it lock" data-try="${esc(c.id)}">${thumb(c)}<b>${esc(c.name)}</b><small>${c.price} ouro${c.lvl ? " · nv " + c.lvl : ""}</small></button>`).join("")}</div>` : ""; })()}
       <p class="vr-hint">Peças novas: no Mercador (Catálogo), na Temporada ou trocando fragmentos de traje. Toque na peça em uso para tirar.</p>`;
   }
   function lookEditor(L) {
@@ -640,6 +642,8 @@
           <label class="vr-check"><input type="checkbox" data-set="sound" ${S.settings.sound ? "checked" : ""}> Sons</label>
           <label class="vr-check"><input type="checkbox" data-set="reduce" ${S.settings.reduce ? "checked" : ""}> Menos animação</label>
           <label class="vr-check"><input type="checkbox" data-set="typed" ${S.settings.typed !== false ? "checked" : ""}> Campo para digitar a resposta</label>
+          <label class="vr-check"><input type="checkbox" data-gauto ${!S.guide || S.guide.auto !== false ? "checked" : ""}> Explicar cada parte do jogo na primeira vez que eu abrir</label>
+          <div class="vr-row wrap"><button class="vr-btn sm ghost" data-guia>Abrir o manual (Como jogar)</button><button class="vr-btn sm ghost" data-greset>Mostrar as explicações de novo</button></div>
           <label class="vr-f"><span>Direcional na tela</span><select data-dpad>${opt([["auto", "Automático (só no toque)"], ["sempre", "Sempre mostrar"], ["nunca", "Nunca mostrar"]], S.settings.dpad || "auto")}</select></label>
           ${VR.Notify ? notifyHtml() : ""}
           <h3 class="vr-h3">Backup</h3>
@@ -663,6 +667,9 @@
         sh.body.querySelectorAll("[data-gn],[data-gd]").forEach(i => i.onchange = saveGoals);
         $("[data-pack]").onchange = e => { S.settings.pack = e.target.checked ? "pmal" : ""; saved(); };
         sh.body.querySelectorAll("[data-set]").forEach(i => i.onchange = () => { S.settings[i.dataset.set] = i.checked; saved(); });
+        $("[data-gauto]").onchange = e => { S.guide = S.guide || { seen: {} }; S.guide.auto = e.target.checked; saved(); };
+        $("[data-guia]").onclick = () => VR.openPanel("guia");
+        $("[data-greset]").onclick = () => { S.guide = { seen: {}, auto: true }; saved(); VR.toast("Pronto: cada parte se explica de novo na próxima vez.", "ok"); draw(); };
         $("[data-dpad]").onchange = e => { S.settings.dpad = e.target.value; saved(); applyDpad(); };
         if (VR.Notify) bindNotify(sh, draw);
         $("[data-exp]").onclick = async () => { const ea = $("[data-expanki]"); await exportBackup(!!(ea && ea.checked)); draw(); };
@@ -766,7 +773,34 @@
     Object.assign(S, JSON.parse(JSON.stringify(next)));
     localStorage.setItem(VR.KEY, JSON.stringify(S));
   }
-  VR.Town = { exportBackup, importBackup, backupData };
+  /* ================= criação do personagem (abertura) ================= */
+  function creator(root) {
+    const t = st(); if (!t.look) t.look = DEF_LOOK();
+    const draw = () => {
+      const L = t.look, Ar = A(); if (!Ar) { root.innerHTML = ""; return; }
+      L.colors = L.colors || {}; L.eq = L.eq || {};
+      const outs = wearable(t).filter(c => c.slot === "body");
+      root.innerHTML = `<div class="vr-hc"><div class="vr-hc-stage"><img class="vr-hc-me" data-me alt="Seu herói"><button class="vr-btn sm ghost" data-rand>Sortear visual</button></div>
+        <div class="vr-hc-opts">${lookEditor(L).replace('<details class="vr-town-look">', '<details class="vr-town-look" open>').replace(/<p class="vr-hint">Grátis e sem XP[^<]*<\/p>/, "")}
+        <h4 class="vr-town-lk">Roupa</h4><div class="vr-town-ward">${outs.map(c => `<button class="vr-town-it ${isOn(c) ? "on" : ""}" data-ceq="${esc(c.id)}">${thumb(c)}<b>${esc(c.name)}</b></button>`).join("")}</div>
+        <h4 class="vr-town-lk">Cor da roupa</h4><div class="vr-town-lsw">${Ar.BODYC.map((c, i) => `<button class="vr-town-sw ${L.colors.body === c ? "on" : ""}" data-col="${esc(c)}" style="background:${esc(c)}" aria-label="Cor ${i + 1}"></button>`).join("")}</div></div></div>`;
+      hydrate(root);
+      root.querySelectorAll("img[data-me]").forEach(im => lookThumb(L, "body").then(u => { if (u) im.src = u; }));
+      const keepScroll = fn => { const o = root.querySelector(".vr-hc-opts"), y = o ? o.scrollTop : 0; fn(); const n = root.querySelector(".vr-hc-opts"); if (n) n.scrollTop = y; };
+      root.querySelectorAll("[data-look]").forEach(el => el.onclick = () => keepScroll(() => { const k = el.dataset.look, v = el.dataset.v; L[k] = k === "skin" || k === "eye" ? +v : v; if (k === "gender") { const bi = Ar.byId[L.eq.body]; if (bi && bi.req.fem && v !== "f") L.eq.body = "camisa"; } VR.sfx("click"); refreshLook(); draw(); }));
+      root.querySelectorAll("[data-ceq]").forEach(el => el.onclick = () => keepScroll(() => { const c = freeItem(el.dataset.ceq) || byId(el.dataset.ceq); if (c) { L.eq.body = c.ref; VR.sfx("click"); refreshLook(); draw(); } }));
+      root.querySelectorAll("[data-col]").forEach(el => el.onclick = () => keepScroll(() => { L.colors.body = el.dataset.col; if (!["camisa", "moletom", "regata", "vestido", "saia"].includes(L.eq.body || "camisa")) L.eq.body = "camisa"; VR.sfx("click"); refreshLook(); draw(); }));
+      root.querySelector("[data-rand]").onclick = () => {
+        const pick = a => a[Math.floor(Math.random() * a.length)];
+        L.gender = pick(Ar.GENDERS)[0]; L.skin = Math.floor(Math.random() * Ar.SKINS.length); L.hair = pick(Ar.HAIRS)[0]; L.hairColor = pick(Ar.HAIRC);
+        L.eyes = pick(Ar.EYES)[0]; L.eye = Math.floor(Math.random() * Ar.EYEC.length); L.beard = L.gender === "f" ? "nenhuma" : pick(Ar.BEARDS)[0];
+        const o = wearable(t).filter(c => c.slot === "body"); if (o.length) L.eq.body = pick(o).ref; L.colors.body = pick(Ar.BODYC);
+        VR.sfx("brilho"); refreshLook(); draw();
+      };
+    };
+    draw();
+  }
+  VR.Town = { exportBackup, importBackup, backupData, creator };
 
   /* ================= painel: Mapa-Múndi (meu progresso) ================= */
   function ring(ws) {

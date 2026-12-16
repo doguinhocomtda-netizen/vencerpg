@@ -20,11 +20,11 @@
   const R = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); };
 
   const MODES = [
-    { id: "escrever", name: "Escrever", desc: "Veja, esconda e escreva de memória." },
-    { id: "ordenar", name: "Ordenar", desc: "Toque nas palavras embaralhadas na ordem certa." },
-    { id: "lacunas", name: "Lacunas", desc: "Escolha a palavra que falta, entre 4 opções." },
-    { id: "iniciais", name: "Iniciais", desc: "Toque a primeira letra de cada palavra. Rápido." },
-    { id: "sumir", name: "Sumir", desc: "O texto some aos poucos. No fim, recite." }
+    { id: "lacunas", name: "Lacunas", desc: "Escolha a palavra que falta, entre 4 opções.", ic: "key", lv: 1 },
+    { id: "iniciais", name: "Iniciais", desc: "Toque a primeira letra de cada palavra. Rápido.", ic: "bolt", lv: 2 },
+    { id: "ordenar", name: "Ordenar", desc: "Toque nas palavras embaralhadas na ordem certa.", ic: "scroll", lv: 2 },
+    { id: "escrever", name: "Escrever", desc: "Veja, esconda e escreva de memória.", ic: "feather", lv: 3 },
+    { id: "sumir", name: "Sumir", desc: "O texto some aos poucos. No fim, recite.", ic: "eye", lv: 3 }
   ];
   const SCENES = [
     { id: "torre", name: "Torre", desc: "O herói sobe um andar por item até o guardião.", up: "Subiu um andar.", down: "Desceu um andar.", bg: "linear-gradient(#0b1120,#27344f)" },
@@ -340,21 +340,24 @@
     /* ---------- tela inicial ---------- */
     function setup() {
       if (E) { E.stop(); E = null; }
+      const pk = "t" + U.hash(o.title || "x"), plays = (S.plays && S.plays[pk]) | 0, sug = ["lacunas", "iniciais", "ordenar", "escrever", "sumir"][Math.min(4, plays)];
+      if (!o.mode && !S.chosen) mode = sug;
       const sub = pos >= N ? "Tudo subido. Falta a recitação final." : `${N} ${o.kind === "carta" ? "cartas" : "versos"}${pos ? ` · você está no ${kindName.toLowerCase()} ${pos + 1}` : ""}. Escolha como treinar.`;
       sh.body.innerHTML = `<div class="vr-mini-setup"><div class="vr-mini-setup-in"><p class="vr-mini-sub">${sub}</p>
-        <div class="vr-mini-h">Modo de jogo</div><div class="vr-mini-opts">${MODES.map(m => `<button class="vr-mini-opt" data-mode="${m.id}" aria-pressed="${m.id === mode}"><b>${m.name}</b><small>${m.desc}</small></button>`).join("")}</div>
-        <div class="vr-mini-h">Cenário</div><div class="vr-mini-opts two">${SCENES.map(m => `<button class="vr-mini-opt" data-scene="${m.id}" aria-pressed="${m.id === scene}"><i style="background:${m.bg}"></i><b>${m.name}</b><small>${m.desc}</small></button>`).join("")}</div></div>
+        <div class="vr-mini-h">Modo de jogo</div><p class="vr-mini-tip">Do mais fácil (reconhecer) ao mais difícil (lembrar sozinho). Lembrar com esforço é o que fixa.</p><div class="vr-mini-opts">${MODES.map(m => `<button class="vr-mini-opt row" data-mode="${m.id}" aria-pressed="${m.id === mode}"><img src="${U.url("assets/px/icons/" + m.ic + ".webp")}" alt=""><span><b>${m.name}${m.id === sug ? ` <em class="vr-mini-sug">sugerido</em>` : ""}</b><small>${m.desc}</small></span><span class="vr-mini-lv" aria-label="Dificuldade ${m.lv} de 3">${"▮".repeat(m.lv)}${"▯".repeat(3 - m.lv)}</span></button>`).join("")}</div>
+        <div class="vr-mini-h">Cenário</div><div class="vr-mini-opts two">${SCENES.map(m => `<button class="vr-mini-opt" data-scene="${m.id}" aria-pressed="${m.id === scene}"><canvas class="vr-mini-prev" data-prev="${m.id}" width="160" height="64"></canvas><b>${m.name}</b><small>${m.desc}</small></button>`).join("")}</div></div>
         <div class="vr-mini-start"><button class="vr-btn big" data-start>Começar</button></div></div>`;
       const pick = (attr, set) => sh.body.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => { set(b.getAttribute(attr)); sh.body.querySelectorAll(`[${attr}]`).forEach(x => x.setAttribute("aria-pressed", String(x === b))); sfx("tick"); });
-      pick("data-mode", v => { mode = v; }); pick("data-scene", v => { scene = v; });
-      sh.body.querySelector("[data-start]").onclick = () => { S.mode = mode; S.scene = scene; VR.save(); build(); };
+      pick("data-mode", v => { mode = v; S.chosen = 1; }); pick("data-scene", v => { scene = v; });
+      sh.body.querySelectorAll("canvas[data-prev]").forEach(cv => { const id = cv.dataset.prev, g = cv.getContext("2d"); g.imageSmoothingEnabled = false; const Fq = Math.max(4, Math.min(N, 10)); try { IMPL[id].draw(g, 160, 64, { F: Fq, seed: o.seed != null ? o.seed : U.hash(o.title || "x"), title: "", boss: o.boss || "orb_eyes", labelPrefix: "", pos: Fq * 0.6, f: 0.6, t: 0, walking: false, frame: 0, done: false }); } catch (e) { g.fillStyle = "#0b1120"; g.fillRect(0, 0, 160, 64); } });
+      sh.body.querySelector("[data-start]").onclick = () => { S.mode = mode; S.scene = scene; S.plays = S.plays || {}; S.plays[pk] = plays + 1; VR.save(); build(); };
     }
 
     /* ---------- motor da cena ---------- */
     function makeEngine(box, cv) {
-      const g = cv.getContext("2d"); let W = 300, H = 300, dpr = 1, vpos = pos, target = pos, walking = false, parts = [], waits = [], last = performance.now(), lastDraw = 0, dirty = true, raf = 0, dead = false;
+      const g = cv.getContext("2d"); let idleT = 0, wake = () => {}, W = 300, H = 300, dpr = 1, vpos = pos, target = pos, walking = false, parts = [], waits = [], last = performance.now(), lastDraw = 0, dirty = true, raf = 0, dead = false;
       const E = {};
-      const resize = () => { const r = box.getBoundingClientRect(); W = Math.max(40, Math.round(r.width)); H = Math.max(40, Math.round(r.height)); dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); dirty = true; };
+      const resize = () => { const r = box.getBoundingClientRect(); W = Math.max(40, Math.round(r.width)); H = Math.max(40, Math.round(r.height)); dpr = Math.min(2, window.devicePixelRatio || 1); const cw = Math.round(W * dpr), ch = Math.round(H * dpr); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; } dirty = true; wake(); };
       const ro = window.ResizeObserver ? new ResizeObserver(resize) : null; if (ro) ro.observe(box); else window.addEventListener("resize", resize);
       resize();
       const state = now => ({ F: N, seed: o.seed != null ? o.seed : U.hash(o.title || "x"), title: o.title || "", boss: o.boss, labelPrefix: o.labelPrefix || "", pos: vpos, f: vpos / N, t: now, walking, frame: Math.floor(now / 90), done: vpos >= N - 0.001 });
@@ -375,18 +378,22 @@
         } else walking = false;
         if (was !== walking) dirty = true;
         parts = parts.filter(p => (p.l -= dt * 1.1) > 0); parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 220 * dt; });
-        if (walking || parts.length || dirty || (!reduce() && now - lastDraw > 70)) { draw(now); lastDraw = now; dirty = false; }
-        raf = requestAnimationFrame(frame);
+        const busy = walking || parts.length || dirty;
+        if (busy || (!reduce() && now - lastDraw > 440)) { draw(now); lastDraw = now; dirty = false; }
+        // ocioso: sem animação a 60 Hz (economiza bateria); acorda rápido quando algo muda
+        if (busy) raf = requestAnimationFrame(frame);
+        else { clearTimeout(idleT); idleT = setTimeout(() => { raf = requestAnimationFrame(frame); }, document.hidden ? 1500 : reduce() ? 900 : 450); }
       }
+      wake = () => { if (dead) return; clearTimeout(idleT); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame); };
       raf = requestAnimationFrame(frame);
-      E.animTo = n => new Promise(res => { target = n; if (reduce() || target === vpos) { vpos = n; dirty = true; res(); } else waits.push(res); });
+      E.animTo = n => new Promise(res => { target = n; if (reduce() || target === vpos) { vpos = n; dirty = true; res(); } else waits.push(res); wake(); });
       E.burst = () => {
         if (reduce()) return;
         const sc = IMPL[scene], st = Object.assign(state(performance.now()), { f: Math.min(1, target / N) }), f = sc.focus ? sc.focus(st, W, H) : { x: W / 2, y: H / 2 }, cols = ["#F3C969", "#58DCCB", "#F3EFDF", "#E97878"];
         for (let i = 0; i < 18; i++) { const a = Math.random() * 6.283, v = 40 + Math.random() * 90; parts.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, l: 1, s: 3 + (i % 2), c: cols[i % 4] }); }
-        dirty = true;
+        dirty = true; wake();
       };
-      E.stop = () => { dead = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); else window.removeEventListener("resize", resize); const w = waits; waits = []; w.forEach(f => f()); };
+      E.stop = () => { dead = true; clearTimeout(idleT); cancelAnimationFrame(raf); if (ro) ro.disconnect(); else window.removeEventListener("resize", resize); const w = waits; waits = []; w.forEach(f => f()); };
       return E;
     }
 
@@ -509,10 +516,17 @@
     cards.forEach(c => { const t = c.tag || ""; tags[t] = (tags[t] || 0) + 1; });
     const used = (S.days && S.days[U.dk()]) || 0;
     sh.set(`<p class="vr-hint">Textos e cartas em tela cheia, com cenário e modos diferentes. Recompensa pequena, até 3 vezes por dia (hoje: ${used}/3).</p>
+      <div class="vr-lib-pdfbox"><div><b>Decorar um trecho de PDF</b><small>Escolha o PDF, toque no começo e no fim do trecho e jogue.</small></div><label class="vr-btn sm">Escolher PDF<input type="file" accept="application/pdf,.pdf" data-pdf hidden></label></div>
       <h3 class="vr-h3">Textos para decorar</h3><div class="vr-mini-src">${poems.map((p, i) => `<button class="vr-li" data-p="${i}"><span>${esc(p.title)}</span><small>${p.lines.length} versos${p.author ? " · " + esc(p.author) : ""}</small></button>`).join("") || `<p class="vr-empty">Adicione um texto em Biblioteca, Decorar.</p>`}</div>
       <h3 class="vr-h3">Cartas do Grimório</h3><div class="vr-mini-src">${cards.length >= 2 ? `<button class="vr-li" data-t=""><span>Todas as cartas</span><small>${cards.length} cartas</small></button>` + Object.keys(tags).filter(t => t && tags[t] >= 2).sort((a, b) => a.localeCompare(b, "pt")).map(t => `<button class="vr-li" data-t="${esc(t)}"><span>${esc(t)}</span><small>${tags[t]} cartas</small></button>`).join("") : `<p class="vr-empty">Crie cartas no Grimório para jogar com elas.</p>`}</div>`);
     sh.body.querySelectorAll("[data-p]").forEach(b => b.onclick = () => startPoem(poems[+b.dataset.p]));
     sh.body.querySelectorAll("[data-t]").forEach(b => b.onclick = () => startCards(b.dataset.t));
+    const pf = sh.body.querySelector("[data-pdf]"); if (pf) pf.onchange = async e => {
+      const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !VR.pdfPick || !LIB().addPoem) return;
+      const pick = await VR.pdfPick(f); if (!pick) return;
+      const p = LIB().addPoem({ title: pick.title, text: pick.text }); if (!p) { VR.toast("Não deu para criar o texto."); return; }
+      sh.close(true); startPoem(p);
+    };
   }
 
   VR.Mini = { play, MODES, SCENES, open: openPanel, startPoem, startCards };

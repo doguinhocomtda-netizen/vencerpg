@@ -252,3 +252,6 @@ body.theme-ouro { --cyan: #F3C969; }
 body.theme-coral { --cyan: #F08A82; }
 body.theme-violeta { --cyan: #B48CFF; }
 body.theme-verde { --cyan: #8FDC7A; }
+.vr-town-it.lock { opacity: .62; border-style: dashed; }
+.vr-town-it.lock img, .vr-town-it.lock canvas { filter: saturate(.55); }
+.vr-town-it.lock small { color: var(--gold, #F3C969); }

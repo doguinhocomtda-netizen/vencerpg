@@ -88,6 +88,19 @@ window.Art = window.Avatar = (() => {
     ["escudo_dourado", "offhand", "Escudo dourado", "epico", 280, { gold: 1 }],
     ["capa_verde", "cape", "Capa da floresta", "raro", 130], ["capa_roxa", "cape", "Capa violeta", "raro", 130], ["capa_preta", "cape", "Capa da noite", "raro", 140],
     ["capa_branca", "cape", "Capa de inverno", "raro", 140], ["capa_laranja", "cape", "Capa do pôr do sol", "raro", 130],
+    /* v2.5: mais roupas no Guarda-roupa */
+    ["kimono_azul", "body", "Kimono do Mar", "comum", 110], ["kimono_verde", "body", "Kimono do Bambu", "comum", 110], ["kimono_rosa", "body", "Kimono da Cerejeira", "raro", 150],
+    ["terno_cinza", "body", "Terno grafite", "comum", 140], ["terno_branco", "body", "Terno branco de gala", "raro", 220], ["terno_verde", "body", "Terno esmeralda", "raro", 190],
+    ["ninja_azul", "body", "Ninja da maré", "raro", 240], ["ninja_roxo", "body", "Ninja do crepúsculo", "raro", 240],
+    ["manto_azul", "body", "Manto do oceano", "epico", 330, { gold: 1 }], ["manto_negro", "body", "Manto do necromante", "epico", 360, { gold: 1 }], ["manto_dourado", "body", "Manto de âmbar", "epico", 340, { gold: 1 }],
+    ["armadura_rubi", "body", "Armadura rubra", "epico", 440, { gold: 1 }], ["armadura_esmeralda", "body", "Armadura de jade", "epico", 440, { gold: 1 }], ["armadura_gelo", "body", "Armadura de gelo", "lendario", 620, { gold: 1 }],
+    ["elmo_negro", "head", "Elmo da meia-noite", "epico", 360, { gold: 1 }], ["elmo_rubi", "head", "Elmo rubro", "epico", 360, { gold: 1 }],
+    ["chapeu_mago_azul", "head", "Chapéu do oceano", "raro", 190], ["chapeu_mago_negro", "head", "Chapéu do necromante", "raro", 210],
+    ["bone_preto", "head", "Boné preto", "comum", 60], ["faixa_vermelha", "head", "Faixa rubra", "comum", 60], ["faixa_dourada", "head", "Faixa dourada", "raro", 110],
+    ["capa_rosa", "cape", "Capa da aurora", "raro", 130], ["capa_ciano", "cape", "Capa da maré", "raro", 130], ["capa_marinho", "cape", "Capa marinha", "raro", 130],
+    ["espada_negra", "hand", "Espada sombria", "epico", 310, { gold: 1 }], ["espada_esmeralda", "hand", "Espada de jade", "epico", 300, { gold: 1 }],
+    ["cajado_fogo", "hand", "Cajado de fogo", "epico", 320, { gold: 1 }], ["cajado_sombra", "hand", "Cajado da sombra", "epico", 320, { gold: 1 }],
+    ["escudo_rubi", "offhand", "Escudo rubro", "raro", 200], ["escudo_negro", "offhand", "Escudo da noite", "raro", 200],
 
     ["aura_azul", "aura", "Aura azul", "raro", 0, { level: 5 }], ["aura_roxa", "aura", "Aura roxa", "epico", 300, { level: 10 }],
     ["aura_dourada", "aura", "Aura dourada", "lendario", 0, { level: 15 }]

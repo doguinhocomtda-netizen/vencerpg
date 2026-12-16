@@ -677,7 +677,17 @@
       const title = () => {
         el.innerHTML = `<div class="vr-title"><div class="vr-title-art"></div><div class="vr-title-t"><span class="vr-eyebrow"><i></i>Caminho da Lembrança</span><h1>VENCERPG</h1><p>Seus deveres viraram monstros. Cada golpe é uma ação real, e o calabouço só se ilumina quando você age e lembra.</p><button class="vr-btn big" data-go>${replay ? "Ver abertura" : "Iniciar"} →</button></div></div>`;
         el.querySelector(".vr-title-art").appendChild(sceneCanvas(SCENES[3].map ? SCENES[3] : SCENES[0], 420, 420));
-        el.querySelector("[data-go]").onclick = () => story(0);
+        el.querySelector("[data-go]").onclick = () => replay ? story(0) : (VR.Quiz && !VR.S.profile ? VR.Quiz.run(el).then(() => create()) : create());
+      };
+      /* criação do herói: aparência + nome (antes da história, para ela já mostrar você) */
+      const create = () => {
+        const dh = VR.Dojo.hero();
+        el.innerHTML = `<div class="vr-setup vr-create"><span class="vr-eyebrow"><i></i>Passo 2 de 4 · Seu herói</span><h2>Quem entra no calabouço?</h2>
+          <label class="vr-f"><span>Nome do herói</span><input data-name maxlength="28" value="${esc((dh && dh.name) || (VR.S.hero.name !== "Herói" ? VR.S.hero.name : "") || "")}" placeholder="Seu nome de herói"></label>
+          <div data-cc></div>
+          <div class="vr-row end vr-create-f"><button class="vr-btn big" data-ok>Começar a história →</button></div></div>`;
+        if (VR.Town && VR.Town.creator) VR.Town.creator(el.querySelector("[data-cc]"));
+        el.querySelector("[data-ok]").onclick = () => { VR.S.hero.name = el.querySelector("[data-name]").value.trim() || "Herói"; VR.save(); if (VR.resetSprites) try { VR.resetSprites(); } catch (e) {} story(0); };
       };
       const story = k => {
         i = k; const sc = SCENES[k];
@@ -689,14 +699,13 @@
           <div class="vr-story-f"><div><b>VENCERPG</b><small>CAMINHO DA LEMBRANÇA</small></div>${k === 3 ? `<button class="vr-btn" data-next>${replay ? "Voltar ao jogo" : "Entrar no calabouço"} →</button>` : `<span class="vr-chip">${esc(sc.chip)}</span>`}</div></div>`;
         const art = el.querySelector(".vr-story-art"); art.appendChild(sceneCanvas(sc, Math.min(window.innerWidth, 480), Math.min(window.innerHeight, 860)));
         el.querySelector("[data-tap]").onclick = e => { if (e.target.closest("[data-next]")) return; if (k < 3) story(k + 1); };
-        const nx = el.querySelector("[data-next]"); if (nx) nx.onclick = () => replay ? finish() : (VR.Quiz && !VR.S.profile ? VR.Quiz.run(el).then(() => setup()) : setup());
+        const nx = el.querySelector("[data-next]"); if (nx) nx.onclick = () => replay ? finish() : (VR.Guide ? VR.Guide.tour(el).then(() => setup()) : setup());
       };
       const setup = () => {
         const dh = VR.Dojo.hero();
         const sug = VR.suggestions().filter(s => !s.ref);
         const pre = new Set(VR.S.settings.pack === "pmal" ? ["Sentinela da Crase", "Hidra da Teoria do Crime"] : ["Titã do Conteúdo Atrasado"]); sug.forEach((s, k) => { if (s.fromProfile && k < 2) pre.add(s.name); });
-        el.innerHTML = `<div class="vr-setup"><span class="vr-eyebrow"><i></i>Antes de entrar</span><h2>Quem entra no calabouço?</h2>
-          <label class="vr-f"><span>Nome do herói</span><input data-name value="${esc((dh && dh.name) || VR.S.hero.name || "")}" placeholder="Seu nome de herói"></label>
+        el.innerHTML = `<div class="vr-setup"><span class="vr-eyebrow"><i></i>Passo 4 de 4 · Antes de entrar</span><h2>${esc(VR.S.hero.name || "Herói")}, escolha seus primeiros desafios</h2>
           <label class="vr-f"><span>Como o Reflexo (sua face oculta) fala com você?</span><select data-tone><option value="acolhedor">Acolhedor: mostra o que falta, sem bronca</option><option value="provocador">Provocador: te cutuca</option><option value="tatico">Tático: direto ao ponto</option><option value="silencio">Silêncio: só fala quando você chama</option></select></label>
           <div class="vr-2"><label class="vr-f"><span>Sua prova ou meta (opcional)</span><input data-gname maxlength="24" placeholder="Ex.: ENEM, OAB, concurso"></label><label class="vr-f"><span>Data</span><input type="date" data-gdate></label></div>
           <h3 class="vr-h3">Vilões de prazo (opcional)</h3><p class="vr-hint">Assuntos grandes com data. Eles se escondem no mapa e têm janela de tempo. Os deveres do dia a dia você cria logo depois, no Quadro de Deveres.</p>
@@ -704,7 +713,6 @@
           <div class="vr-row end"><button class="vr-btn big" data-enter>Entrar no Átrio →</button></div></div>`;
         el.querySelector("[data-tone]").value = VR.S.settings.tone;
         el.querySelector("[data-enter]").onclick = () => {
-          VR.S.hero.name = el.querySelector("[data-name]").value.trim() || "Herói";
           VR.S.settings.tone = el.querySelector("[data-tone]").value;
           const gn = el.querySelector("[data-gname]").value.trim(), gd = el.querySelector("[data-gdate]").value;
           VR.goals(); if (gn && gd) VR.S.settings.goals = [{ name: gn, date: gd }];

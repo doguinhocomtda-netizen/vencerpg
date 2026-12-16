@@ -96,7 +96,7 @@ window.VR = window.VR || {};
   const xpNeed = lvl => Math.round(80 * Math.pow(lvl, 1.35));
   VR.xpNeed = xpNeed;
   VR.maxHp = () => 90 + S.hero.lvl * 10;
-  VR.lightBase = () => 3.6 + Math.min(2.4, S.hero.lvl * 0.12) + (S.hero.pet === "coruja" ? 0.8 : 0);
+  VR.lightBase = () => 4.3 + Math.min(2.4, S.hero.lvl * 0.12) + (S.hero.pet === "coruja" ? 0.8 : 0);
   const TITLES = [[1, "Aprendiz"], [3, "Explorador"], [6, "Guardião da Lembrança"], [10, "Cavaleiro dos Lóci"], [15, "Mestre do Caminho"], [22, "Lenda do Calabouço"], [30, "Oficial da Memória"]];
   function today() { const k = U.dk(); return S.days[k] || (S.days[k] = { ok: 0, miss: 0, xp: 0, steps: 0, villains: 0 }); }
   VR.today = today;

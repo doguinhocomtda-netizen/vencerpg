@@ -108,3 +108,15 @@
 .vr-mini-src .vr-li { min-height: 54px; }
 
 @media (prefers-reduced-motion: reduce) { .vr-mini-gap.cur, .vr-mini-slot.cur { animation: none; } }
+
+/* v2.5 — tela inicial redesenhada: ícones, dificuldade, modo sugerido e prévia real do cenário */
+.vr-mini-tip { font-size: 13px; line-height: 1.4; color: var(--mute); margin: -2px 0 8px; }
+.vr-mini-opt.row { flex-direction: row; align-items: center; gap: 12px; min-height: 64px; }
+.vr-mini-opt.row > img { width: 32px; height: 32px; flex: none; }
+.vr-mini-opt.row > span:first-of-type { flex: 1; display: grid; gap: 3px; }
+.vr-mini-lv { font: 700 11px/1 var(--mono); color: var(--gold); letter-spacing: 1px; flex: none; }
+.vr-mini-sug { font: 700 10px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: #0b1220; background: var(--gold); padding: 3px 6px; margin-left: 6px; vertical-align: 2px; }
+.vr-mini-prev { display: block; width: 100%; height: auto; aspect-ratio: 160 / 64; margin-bottom: 6px; border: 1px solid var(--line); image-rendering: pixelated; }
+.vr-mini-opt { transition: transform .08s ease, border-color .15s ease, background .15s ease; }
+.vr-mini-opt:active { transform: scale(.98); }
+body:has(.vr-sheet-wrap.vr-mini) #vrRfBubble, body:has(.vr-sheet-wrap.battle) #vrRfBubble, body:has(.vr-intro) #vrRfBubble { display: none !important; }

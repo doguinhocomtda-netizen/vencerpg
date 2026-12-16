@@ -132,7 +132,7 @@
       const close = r => { if (own) { el.classList.add("out"); setTimeout(() => el.remove(), 300); if (VR.World) VR.World.paused = false; VR.emit("hud"); } done(r); };
       const intro = () => {
         el.innerHTML = `<div class="vr-quiz"><div class="vr-quiz-orb" aria-hidden="true"><i></i></div>
-          <span class="vr-eyebrow"><i></i>O Oráculo do Átrio</span>
+          <span class="vr-eyebrow"><i></i>${own ? "" : "Passo 1 de 4 · "}O Oráculo do Átrio</span>
           <h2>Antes de entrar, deixa eu te conhecer.</h2>
           <p class="vr-quiz-lead">16 cenas rápidas, só toque. Suas respostas ajustam os vilões sugeridos, o jeito do Reflexo falar com você, a sua classe, o tamanho das missões e a hora dos avisos.</p>
           <p class="vr-hint">Não é teste nem diagnóstico. Não tem resposta certa. Tudo fica só no seu aparelho, e dá para refazer quando quiser (Menu › Perfil e classe).</p>

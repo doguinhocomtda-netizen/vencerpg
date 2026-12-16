@@ -1154,17 +1154,87 @@
   function newPoem() {
     const L = st(), have = new Set(L.poems.map(p => p.title));
     const sh = VR.sheet({ title: "Novo texto para decorar", eyebrow: "Decorar", cls: "vr-lib-new" });
-    sh.set(`<label class="vr-f"><span>Título</span><input data-ti maxlength="120" placeholder="Ex.: Art. 144 da CF"></label>
+    sh.set(`<div class="vr-lib-pdfbox"><div><b>Tem o texto em PDF?</b><small>O jogo lê o PDF, você escolhe o trecho que quer decorar e ele vira torre e minijogo.</small></div><label class="vr-btn sm">Importar PDF<input type="file" accept="application/pdf,.pdf" data-pdf hidden></label></div>
+      <label class="vr-f"><span>Título</span><input data-ti maxlength="120" placeholder="Ex.: Art. 144 da CF"></label>
       <label class="vr-f"><span>Texto (um verso ou trecho por linha)</span><textarea data-tx rows="9" placeholder="Cole o poema ou o artigo. Linhas longas são quebradas em trechos."></textarea></label>
-      <div class="vr-row end"><button class="vr-btn" data-ok>Criar torre</button></div>
+      <div class="vr-row end"><button class="vr-btn ghost" data-ok>Criar torre</button><button class="vr-btn" data-okm>Criar e treinar no minijogo</button></div>
       <h3 class="vr-h3">Coletânea</h3><div class="vr-list">${CLASSICS.map((c, k) => `<button class="vr-li" data-c="${k}" ${have.has(c.title) ? "disabled" : ""}><span>${esc(c.title)}</span><small>${esc(c.author)}${have.has(c.title) ? " · já está" : ""}</small></button>`).join("")}</div>`);
-    sh.body.querySelector("[data-ok]").onclick = () => {
-      const text = sh.body.querySelector("[data-tx]").value.trim(); if (text.length < 10) { VR.toast("Cole o texto primeiro."); return; }
+    const create = mini => {
+      const text = sh.body.querySelector("[data-tx]").value.trim(); if (text.length < 10) { VR.toast("Cole o texto ou importe um PDF primeiro."); return; }
       const p = addPoem({ title: sh.body.querySelector("[data-ti]").value.trim(), text }); if (!p) return;
-      sh.close(true); sfx("ok"); refresh(); openPoem(p);
+      sh.close(true); sfx("ok"); refresh();
+      if (mini && VR.Mini && VR.Mini.startPoem) VR.Mini.startPoem(p); else openPoem(p);
+    };
+    sh.body.querySelector("[data-ok]").onclick = () => create(false);
+    sh.body.querySelector("[data-okm]").onclick = () => create(true);
+    sh.body.querySelector("[data-pdf]").onchange = async e => {
+      const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+      const pick = await pdfPick(f); if (!pick) return;
+      sh.body.querySelector("[data-tx]").value = pick.text;
+      const ti = sh.body.querySelector("[data-ti]"); if (!ti.value.trim()) ti.value = pick.title;
+      VR.toast(`Trecho com ${pick.n} linhas pronto. Confira e crie.`, "ok");
     };
     sh.body.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const c = CLASSICS[+b.dataset.c], p = addPoem(c); sh.close(true); refresh(); if (p) openPoem(p); });
   }
+  /* PDF → texto → o jogador escolhe o trecho (toque no início e no fim) */
+  async function pdfLines(file, onp) {
+    const doc = await openPdf(file), out = [];
+    for (let p = 1; p <= doc.numPages; p++) {
+      if (onp) onp(p, doc.numPages);
+      const page = await doc.getPage(p), tc = await page.getTextContent();
+      let cur = "", lastY = null; const push = () => { const t = cur.replace(/[ \t]+/g, " ").trim(); if (t) out.push({ pg: p, t }); cur = ""; };
+      for (const it of tc.items) {
+        if (typeof it.str !== "string") continue;
+        const y = it.transform ? Math.round(it.transform[5]) : null;
+        if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) { push(); cur = it.str; }
+        else { const sp = cur && !cur.endsWith(" ") && !cur.endsWith("-") && it.str && !it.str.startsWith(" "); cur += (sp ? " " : "") + it.str; }
+        if (it.hasEOL) { push(); lastY = null; } else if (y !== null) lastY = y;
+      }
+      push(); try { page.cleanup(); } catch (e) {}
+    }
+    // junta palavra hifenizada no fim da linha
+    for (let i = out.length - 2; i >= 0; i--) if (/[a-zà-öø-ÿ]-$/.test(out[i].t) && /^[a-zà-öø-ÿ]/.test(out[i + 1].t) && out[i].pg === out[i + 1].pg) { out[i].t = out[i].t.slice(0, -1) + out[i + 1].t; out.splice(i + 1, 1); }
+    return { lines: out, pages: doc.numPages };
+  }
+  function pdfPick(file) {
+    return new Promise(done => {
+      let data = null, a = -1, b = -1, pg = 1, q = "", ended = false, prose = null;
+      const name = String(file.name || "PDF").replace(/\.pdf$/i, "");
+      const sh = VR.sheet({ title: "Escolha o trecho", eyebrow: "Importar PDF · " + esc(name), cls: "full vr-lib-pick", onClose: () => { if (!ended) done(null); } });
+      sh.set(`<p class="vr-hint" data-prog>Abrindo o PDF…</p>`);
+      const isProse = () => { if (prose !== null) return prose; if (a < 0) return false; const part = data.lines.slice(lo(), hi() + 1); if (part.length < 2) return false; const open = part.filter(l => !/[.;:!?,]$/.test(l.t)).length, avg = part.reduce((s, l) => s + l.t.length, 0) / part.length; return avg > 55 && open / part.length > 0.5; };
+      const lo = () => Math.min(a, b < 0 ? a : b), hi = () => Math.max(a, b < 0 ? a : b);
+      const draw = () => {
+        const L = data.lines, P = data.pages;
+        const idx = q ? L.map((l, i) => i).filter(i => L[i].t.toLowerCase().includes(q.toLowerCase())) : L.map((l, i) => i).filter(i => L[i].pg === pg);
+        const sel = a >= 0, n = sel ? hi() - lo() + 1 : 0;
+        sh.set(`<p class="vr-hint">${sel ? (b < 0 ? "Agora toque na <b>última</b> linha do trecho (pode ser em outra página)." : `Trecho escolhido: <b>${n} linhas</b>. Toque numa linha para recomeçar.`) : "Toque na <b>primeira</b> linha do trecho que você quer decorar."}</p>
+          <div class="vr-lib-pick-bar"><input class="vr-in" data-q placeholder="Buscar no PDF (ex.: Art. 5º)" value="${esc(q)}">
+          ${q ? `<button class="vr-btn sm ghost" data-qx>Limpar</button>` : `<div class="vr-row"><button class="vr-btn sm ghost" data-pp ${pg <= 1 ? "disabled" : ""}>‹</button><span class="vr-mono">pág. ${pg}/${P}</span><button class="vr-btn sm ghost" data-pn ${pg >= P ? "disabled" : ""}>›</button></div>`}</div>
+          <div class="vr-lib-pick-list">${idx.length ? idx.slice(0, 400).map(i => `<button class="vr-lib-ln ${sel && i >= lo() && i <= hi() ? "on" : ""} ${i === a || i === b ? "edge" : ""}" data-i="${i}"><small>${q ? "p" + L[i].pg : i + 1}</small><span>${esc(L[i].t)}</span></button>`).join("") : `<p class="vr-empty">${q ? "Nada encontrado." : "Página sem texto (pode ser imagem escaneada)."}</p>`}</div>
+          ${n > 1 ? `<label class="vr-check"><input type="checkbox" data-prose ${isProse() ? "checked" : ""}> Texto corrido: juntar as linhas em frases (desmarque para poema, um verso por linha)</label>` : ""}
+          <div class="vr-row sticky"><button class="vr-btn ghost" data-all>Página inteira</button><button class="vr-btn" data-use ${n ? "" : "disabled"}>Usar ${n ? n + " linhas" : "trecho"}</button></div>`);
+        const $ = s => sh.body.querySelector(s);
+        const qi = $("[data-q]"); qi.onchange = () => { q = qi.value.trim(); draw(); };
+        const qx = $("[data-qx]"); if (qx) qx.onclick = () => { q = ""; draw(); };
+        const pp = $("[data-pp]"); if (pp) pp.onclick = () => { pg--; draw(); };
+        const pn = $("[data-pn]"); if (pn) pn.onclick = () => { pg++; draw(); };
+        sh.body.querySelectorAll("[data-i]").forEach(el => el.onclick = () => { const i = +el.dataset.i; if (a < 0 || b >= 0) { a = i; b = -1; } else b = i; if (q && b >= 0) { q = ""; pg = L[i].pg; } VR.sfx && VR.sfx("click"); draw(); });
+        const pr = $("[data-prose]"); if (pr) pr.onchange = () => { prose = pr.checked; };
+        $("[data-all]").onclick = () => { const ids = L.map((l, i) => i).filter(i => L[i].pg === pg); if (ids.length) { a = ids[0]; b = ids[ids.length - 1]; draw(); } };
+        $("[data-use]").onclick = () => {
+          const part = L.slice(lo(), hi() + 1), p0 = part[0].pg, p1 = part[part.length - 1].pg;
+          ended = true; sh.close(true);
+          const txt = isProse() ? part.map(l => l.t).join(" ").replace(/\s+/g, " ").replace(/([a-zà-öø-ÿ)]{3}[.;:!?])\s+(?=[A-ZÀ-Ý§“"(]|[IVX]+ [-–])/g, "$1\n") : part.map(l => l.t).join("\n");
+          done({ text: txt, n: txt.split("\n").length, title: (name + " · p. " + (p0 === p1 ? p0 : p0 + "–" + p1)).slice(0, 120) });
+        };
+      };
+      pdfLines(file, (i, n) => { const pr = sh.body.querySelector("[data-prog]"); if (pr) pr.textContent = `Lendo página ${i} de ${n}…`; })
+        .then(d => { data = d; if (!d.lines.length) { sh.set(`<p class="vr-empty">Não achei texto neste PDF. Se for escaneado (foto), o texto não é extraível: copie e cole o trecho.</p>`); return; } pg = d.lines[0].pg; draw(); })
+        .catch(err => { sh.set(`<p class="vr-hint bad">Não consegui ler este PDF (${esc(err && err.message || "erro")}).</p>`); });
+    });
+  }
+  VR.pdfPick = pdfPick;
   /* Decorar usa o motor de minijogos em tela cheia (VR.Mini); aqui fica só o progresso e a recompensa */
   function openPoem(p) {
     if (!p) return;
@@ -1232,6 +1302,7 @@
      ===================================================================== */
   const RENDER = { livros: renderBooks, pergaminhos: renderScrolls, visoes: renderVisions, vitrais: renderVitrais, decorar: renderPoems, baralhos: pane => VR.Anki ? VR.Anki.renderDecks(pane, refresh) : (pane.innerHTML = "") };
   VR.Library = {
+    addPoem: o => { const p = addPoem(o); if (p) refresh(); return p; },
     diffCheck, initials, splitLines, drawTower, wordsOf,
     poems: () => st().poems.filter(p => p && p.lines && p.lines.length),
     open: tab => VR.openPanel("biblioteca", tab),

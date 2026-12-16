@@ -1,0 +1,41 @@
+/* VENCERPG v2.5 — guia "Como jogar", cartões da abertura, botão "?" e criação do herói */
+.vr-help { width: 34px; height: 34px; display: grid; place-items: center; flex: none; font: 700 16px/1 var(--px); color: var(--cyan); border: 1px solid rgba(88, 220, 203, .45); background: rgba(88, 220, 203, .08); }
+.vr-help:active { transform: translateY(1px); }
+
+.vr-gd { border: 1px solid var(--line); background: rgba(5, 8, 15, .35); margin: 8px 0; }
+.vr-gd > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: grid; gap: 3px; position: relative; padding-right: 36px; }
+.vr-gd > summary::-webkit-details-marker { display: none; }
+.vr-gd > summary::after { content: "+"; position: absolute; right: 14px; top: 12px; font: 700 18px/1 var(--px); color: var(--cyan); }
+.vr-gd[open] > summary::after { content: "–"; }
+.vr-gd > summary b { font: 700 16px/1.2 var(--px); }
+.vr-gd > summary small { font-size: 13px; color: var(--mute); line-height: 1.35; }
+.vr-gd ul, .vr-gd-ul { margin: 0 14px 10px 30px; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
+.vr-gd-ul { margin: 6px 0 8px 20px; }
+.vr-gd .vr-btn { margin: 0 14px 12px; }
+.vr-gd-tip { margin: 0 14px 12px; padding: 8px 10px; font-size: 13px; line-height: 1.4; border-left: 3px solid var(--gold); background: rgba(243, 201, 105, .08); }
+.vr-gd-sheet .vr-gd-tip { margin: 8px 0; }
+
+.vr-tour { width: min(100%, 520px); margin: auto; padding: calc(28px + var(--safe-t)) 22px calc(28px + var(--safe-b)); display: grid; gap: 12px; align-content: center; min-height: 100%; }
+.vr-tour-sheet .vr-tour { padding: 6px 4px 4px; min-height: 0; }
+.vr-tour-sheet .vr-sheet-h h2:empty { display: none; }
+.vr-tour-bars { display: grid; grid-auto-flow: column; gap: 6px; }
+.vr-tour-bars i { height: 4px; background: rgba(243, 239, 223, .16); }
+.vr-tour-bars i.done { background: rgba(88, 220, 203, .55); }
+.vr-tour-bars i.on { background: var(--cyan); box-shadow: 0 0 10px rgba(88, 220, 203, .6); }
+.vr-tour-ic { width: 96px; height: 96px; display: grid; place-items: center; margin: 10px auto 2px; background: radial-gradient(circle, rgba(88, 220, 203, .22), transparent 70%); border: 1px solid rgba(88, 220, 203, .3); animation: vrTourIn .35s ease-out; }
+.vr-tour-ic img { width: 56px; height: 56px; }
+.vr-tour h2 { font: 700 26px/1.15 var(--px); text-align: center; }
+.vr-tour p { font-size: 16px; line-height: 1.55; color: var(--paper); text-align: center; max-width: 42ch; margin: 0 auto; }
+.vr-tour .vr-row { margin-top: 14px; }
+@keyframes vrTourIn { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* criação do herói */
+.vr-create { display: grid; gap: 10px; }
+.vr-hc { display: grid; gap: 12px; }
+.vr-hc-stage { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 14px; padding: 10px 12px; background: linear-gradient(var(--mid) 70%, rgba(16, 23, 37, .85)); border: 1px solid var(--line); }
+.vr-hc-me { width: 112px; height: 112px; background: radial-gradient(circle at 50% 60%, rgba(88, 220, 203, .18), transparent 70%); border: 1px solid rgba(88, 220, 203, .25); }
+.vr-hc .vr-town-look { border: 0; padding: 0; }
+.vr-hc .vr-town-look > summary { display: none; }
+.vr-create-f { width: 100%; justify-content: stretch; position: sticky; bottom: 0; padding: 12px 0 calc(4px + var(--safe-b)); background: linear-gradient(transparent, var(--mid) 30%); }
+.vr-create-f .vr-btn { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .vr-tour-ic { animation: none; } }
