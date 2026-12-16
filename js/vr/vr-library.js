@@ -177,7 +177,7 @@
   const IMGC = {};
   const imgOf = src => { if (!IMGC[src]) { const i = new Image(); i.src = src; IMGC[src] = i; } return IMGC[src]; };
   function drawTower(cv, o) {
-    const g = cv.getContext("2d"), W = cv.width, H = cv.height; g.imageSmoothingEnabled = false;
+    const g = cv.getContext("2d"), W = o.W || cv.width, H = o.H || cv.height; g.imageSmoothingEnabled = false;
     const F = Math.max(1, o.F | 0), VIS = Math.min(F, 7), crown = 92, base = 26;
     const fh = Math.min(64, (H - crown - base) / VIS), pos = U.clamp(o.pos, 0, F);
     const vb = U.clamp(pos - VIS / 2 + 0.5, 0, F - VIS), baseY = H - base;
@@ -185,7 +185,7 @@
     g.fillStyle = "#0b1120"; g.fillRect(0, 0, W, H);
     const r = U.rng(o.seed || 7); g.fillStyle = "rgba(243,239,223,.45)";
     for (let k = 0; k < 24; k++) g.fillRect(Math.floor(r() * W), Math.floor(r() * H * 0.85), 2, 2);
-    const x0 = 46, x1 = W - 30, tw = x1 - x0, curF = Math.min(F - 1, Math.floor(pos));
+    const tw = Math.min(W - 76, 260), x0 = Math.max(46, Math.round((W - tw) / 2)), x1 = x0 + tw, curF = Math.min(F - 1, Math.floor(pos));
     g.font = "bold 17px 'Red Hat Mono', ui-monospace, monospace"; g.textAlign = "right"; g.textBaseline = "alphabetic";
     for (let i = Math.floor(vb) - 1; i <= Math.ceil(vb + VIS); i++) {
       if (i < 0 || i >= F) continue;
@@ -211,7 +211,7 @@
       for (let bx = x0 - 8; bx < x1 + 8; bx += 20) g.fillRect(bx, yTop - 24, 12, 12);
       const bi = imgOf(bossSrc(o.boss || "sphinx"));
       if (bi.complete && bi.naturalWidth) { g.save(); if (o.done) g.globalAlpha = 0.25; g.drawImage(bi, x0 + tw / 2 - 32, yTop - 90, 64, 64); g.restore(); }
-      else if (!bi._w) { bi._w = 1; bi.addEventListener("load", () => { if (cv.isConnected) paintTower(cv, cv._o || o); }, { once: true }); }
+      else if (!bi._w) { bi._w = 1; if (!o.W) bi.addEventListener("load", () => { if (cv.isConnected) paintTower(cv, cv._o || o); }, { once: true }); }
       if (o.done) { g.fillStyle = "#F3C969"; g.fillRect(x1 - 6, yTop - 74, 3, 50); g.fillRect(x1 - 3, yTop - 74, 22, 14); }
     }
     if (VR.drawLPC) {
@@ -1165,86 +1165,42 @@
     };
     sh.body.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const c = CLASSICS[+b.dataset.c], p = addPoem(c); sh.close(true); refresh(); if (p) openPoem(p); });
   }
+  /* Decorar usa o motor de minijogos em tela cheia (VR.Mini); aqui fica só o progresso e a recompensa */
   function openPoem(p) {
     if (!p) return;
-    const L = p.lines.length; let phase = "ver";
+    if (!VR.Mini) { VR.toast("Minijogos indisponíveis."); return; }
+    const L = p.lines.length, all = p.lines.join("\n");
     p.last = Date.now(); save();
-    const sh = VR.sheet({ title: esc(p.title), eyebrow: "Torre de versos", cls: "full vr-lib-dec", onClose: () => refresh() });
-    sh.set(`<div class="vr-lib-decg"><canvas class="vr-lib-tower" width="240" height="400" data-cv></canvas><div class="vr-lib-decm" data-m></div></div>`);
-    const cv = sh.body.querySelector("[data-cv]"), M = sh.body.querySelector("[data-m]");
-    paintTower(cv, poemOpt(p));
-    const hintChip = () => `<label class="vr-check vr-lib-hintt"><input type="checkbox" data-hint ${p.hint ? "checked" : ""}> Dica: só as iniciais</label>`;
-    const bindHint = () => { const h = M.querySelector("[data-hint]"); if (h) h.onchange = () => { p.hint = h.checked; save(); step(); }; };
-    const step = () => {
-      const f = Math.min(p.floor, L);
-      if (f >= L) return recite();
-      const line = p.lines[f], cue = f > 0 ? `<p class="vr-lib-cue">${esc(p.lines[f - 1])}</p>` : "";
-      if (phase === "ver") {
-        M.innerHTML = `<span class="vr-mono">Andar ${f + 1} de ${L}</span>${cue}<p class="vr-lib-line">${esc(line)}</p>
-          <p class="vr-hint">Leia em voz alta duas vezes e imagine a cena. Depois esconda.</p>
-          <div class="vr-row wrap"><button class="vr-btn" data-hide>Esconder e escrever</button></div>`;
-        M.querySelector("[data-hide]").onclick = () => { phase = "escrever"; step(); };
-      } else {
-        M.innerHTML = `<span class="vr-mono">Andar ${f + 1} de ${L} · de memória</span>${cue}
-          ${p.hint ? `<p class="vr-lib-hintline">${esc(initials(line))}</p>` : `<p class="vr-lib-hintline off">· · ·</p>`}${hintChip()}
-          <textarea class="vr-in" data-ty rows="2" placeholder="Escreva o verso"></textarea>
-          <div class="vr-row end"><button class="vr-btn ghost sm" data-peek>Ver de novo</button><button class="vr-btn" data-chk>Conferir</button></div>`;
-        bindHint();
-        const ta = M.querySelector("[data-ty]"); setTimeout(() => { try { ta.focus({ preventScroll: true }); } catch (e) {} }, 80);
-        ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); M.querySelector("[data-chk]").click(); } });
-        M.querySelector("[data-peek]").onclick = () => { phase = "ver"; step(); };
-        M.querySelector("[data-chk]").onclick = () => check(ta.value, line, f);
-      }
-    };
-    const check = async (typed, line, f) => {
-      if (!typed.trim()) { VR.toast("Escreva o que lembrar."); return; }
-      const d = diffCheck(typed, line), ok = d.pct >= 0.9 && d.typedN <= d.total + 2;
-      const from = p.floor;
-      if (ok) { p.floor = f + 1; sfx("ok"); } else { p.floor = Math.max(0, f - 1); sfx("erro"); }
-      let bonus = null;
-      if (p.floor > p.best) {
-        p.best = p.floor;
-        if (p.best % 5 === 0 && p.best < L) { const w = p.lines.slice(p.best - 5, p.best).join(" ").split(/\s+/).length; bonus = VR.reward({ area: "mente", kind: "decorar", txt: `Decorar: “${p.title}” andar ${p.best}`, xp: 6, small: true, units: { words: w } }); }
-      }
-      save();
-      M.innerHTML = `<span class="vr-mono">Andar ${f + 1} de ${L}</span><div class="vr-lib-diff">${d.html}</div>
-        <div class="vr-lib-cefb ${ok ? "ok" : "bad"}"><b>${ok ? "Subiu um andar." : "Desceu um andar."}</b> ${Math.round(d.pct * 100)}% das palavras na ordem.${ok ? "" : " Sem perda: o andar de baixo é revisão."}${bonus && bonus.xp ? ` +${bonus.xp} XP (marco de ${p.best} andares).` : ""}</div>
-        <div class="vr-row end"><button class="vr-btn" data-cont>Continuar</button></div>`;
-      const cont = M.querySelector("[data-cont]"); cont.disabled = true;
-      cont.onclick = () => { phase = "ver"; step(); };
-      await animTower(cv, poemOpt(p), from, p.floor);
-      cont.disabled = false; try { cont.focus({ preventScroll: true }); } catch (e) {}
-    };
-    const recite = () => {
-      const all = p.lines.join("\n"), dk = U.dk();
-      M.innerHTML = `<span class="vr-mono">Topo da torre</span><h3 class="vr-h3">Recite o texto inteiro</h3>
-        ${p.hint ? `<p class="vr-lib-hintline">${esc(initials(all)).replace(/\n/g, "<br>")}</p>` : ""}${hintChip()}
-        <textarea class="vr-in" data-ty rows="${Math.min(12, L + 1)}" placeholder="Escreva tudo de memória"></textarea>
-        <div class="vr-row between"><button class="vr-btn ghost sm" data-restart>Recomeçar do térreo</button><button class="vr-btn" data-chk>Conferir</button></div>
-        ${p.lastDone === dk ? `<p class="vr-hint">Hoje este texto já valeu XP. Recitar de novo ainda fixa.</p>` : ""}`;
-      bindHint();
-      M.querySelector("[data-restart]").onclick = () => { p.floor = 0; save(); paintTower(cv, poemOpt(p)); phase = "ver"; step(); };
-      M.querySelector("[data-chk]").onclick = async () => {
-        const typed = M.querySelector("[data-ty]").value; if (!typed.trim()) { VR.toast("Escreva o que lembrar."); return; }
-        const d = diffCheck(typed, all), ok = d.pct >= 0.9 && d.typedN <= d.total + 4;
+    VR.Mini.play({
+      title: p.title, kind: "texto", items: p.lines.map(t => ({ text: t })), startAt: Math.min(p.floor, L), seed: U.hash(p.id), boss: "orb_eyes", labelPrefix: "v",
+      hint: !!p.hint, onHint: v => { p.hint = !!v; save(); },
+      onStep(pos) {
+        p.floor = pos; let bonus = null;
+        if (p.floor > p.best) {
+          p.best = p.floor;
+          if (p.best % 5 === 0 && p.best < L) { const w = p.lines.slice(p.best - 5, p.best).join(" ").split(/\s+/).length; bonus = VR.reward({ area: "mente", kind: "decorar", txt: `Decorar: “${p.title}” andar ${p.best}`, xp: 6, small: true, units: { words: w } }); }
+        }
+        save();
+        return bonus && bonus.xp ? { msg: `+${bonus.xp} XP (marco de ${p.best} andares).` } : null;
+      },
+      recite: { text: all, rows: Math.min(12, L + 1) },
+      onRestart() { p.floor = 0; save(); },
+      onRecite(typed) {
+        const dk = U.dk(), d = diffCheck(typed, all), ok = d.pct >= 0.9 && d.typedN <= d.total + 4;
         p.recits = (p.recits || 0) + 1;
         if (ok) {
           let res = null; const firstEver = !p.done;
           if (p.lastDone !== dk) { p.lastDone = dk; const xp = Math.round((20 + Math.min(40, L * 2)) * (p.hint ? 0.5 : 1)); res = VR.reward({ area: "mente", kind: "decorar", txt: `Recitou “${p.title}”${p.hint ? " (com iniciais)" : ""}`, xp, gold: Math.round(xp / 4), units: { words: d.total } }); }
           p.done = (p.done || 0) + 1; save(); sfx("nivel");
-          M.innerHTML = `<div class="vr-lib-diff">${d.html}</div><div class="vr-result ok"><div class="vr-res-ic">✦</div><h3>Recitação completa</h3><p>${Math.round(d.pct * 100)}% das palavras${res && res.xp ? ` · +${res.xp} XP` : ""}${p.hint ? " · da próxima vez, tente sem as iniciais" : ""}.</p></div>
-            <div class="vr-row end"><button class="vr-btn ghost" data-restart>Subir de novo</button><button class="vr-btn" data-close>Fechar</button></div>`;
-          M.querySelector("[data-restart]").onclick = () => { p.floor = 0; save(); paintTower(cv, poemOpt(p)); phase = "ver"; step(); };
-          if (firstEver) VR.celebrate("Texto decorado", `<b>${esc(p.title)}</b> agora mora em você: ${L} versos, de cor.`);
-        } else {
-          const from = p.floor; p.floor = Math.max(0, L - 1); save(); sfx("erro");
-          M.innerHTML = `<div class="vr-lib-diff">${d.html}</div><div class="vr-lib-cefb bad"><b>${Math.round(d.pct * 100)}%.</b> Faltou pouco: desce um andar e revisa o último verso.</div><div class="vr-row end"><button class="vr-btn" data-cont>Continuar</button></div>`;
-          M.querySelector("[data-cont]").onclick = () => { phase = "ver"; step(); };
-          await animTower(cv, poemOpt(p), from, p.floor);
+          if (firstEver) setTimeout(() => VR.celebrate("Texto decorado", `<b>${esc(p.title)}</b> agora mora em você: ${L} versos, de cor.`), 350);
+          return { ok: true, diff: d.html, title: "Recitação completa", msg: `${Math.round(d.pct * 100)}% das palavras${res && res.xp ? ` · +${res.xp} XP` : ""}${p.hint ? " · da próxima vez, tente sem as iniciais" : ""}.` };
         }
-      };
-    };
-    step();
+        p.floor = Math.max(0, L - 1); save(); sfx("erro");
+        return { ok: false, diff: d.html, pos: p.floor, msg: `<b>${Math.round(d.pct * 100)}%.</b> Faltou pouco: desce um andar e revisa o último verso.` };
+      },
+      doneNote: () => p.lastDone === U.dk() ? "Hoje este texto já valeu XP. Recitar de novo ainda fixa." : "",
+      onClose: () => refresh()
+    });
   }
 
   /* =====================================================================
@@ -1276,6 +1232,8 @@
      ===================================================================== */
   const RENDER = { livros: renderBooks, pergaminhos: renderScrolls, visoes: renderVisions, vitrais: renderVitrais, decorar: renderPoems, baralhos: pane => VR.Anki ? VR.Anki.renderDecks(pane, refresh) : (pane.innerHTML = "") };
   VR.Library = {
+    diffCheck, initials, splitLines, drawTower, wordsOf,
+    poems: () => st().poems.filter(p => p && p.lines && p.lines.length),
     open: tab => VR.openPanel("biblioteca", tab),
     activeBooks: () => activeBooks().slice(),
     books: () => st().books.slice(),
