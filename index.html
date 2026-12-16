@@ -20,30 +20,47 @@
 <link rel="stylesheet" href="css/vr-palace.css">
 <link rel="stylesheet" href="css/vr-nums.css">
 <link rel="stylesheet" href="css/vr-town.css">
+<link rel="stylesheet" href="css/vr-minigames.css">
+<link rel="stylesheet" href="css/vr-powers.css">
+<link rel="stylesheet" href="css/vr-quiz.css">
+<link rel="stylesheet" href="css/vr-hud24.css">
 </head>
 <body>
 <canvas id="world" aria-label="Calabouço"></canvas>
 <div id="hurtFx"></div>
 
 <div id="hud">
-  <div class="hud-tl">
-    <div class="hud-id" data-panel="heroi" role="button" title="Herói"><b id="hName">Herói</b><small id="hLvl">Nv 1</small></div>
-    <div class="hud-bars">
-      <div class="vr-bar me" title="Vida"><i id="hHp"></i><span id="hHpT"></span></div>
-      <div class="vr-bar oil" title="Lanterna"><i id="hOil"></i></div>
-      <div class="vr-bar xp" title="XP"><i id="hXp"></i></div>
+  <header class="hud-top">
+    <button class="hud-me" data-panel="heroi" title="Herói">
+      <span class="hud-av" id="hAv"></span>
+      <span class="hud-me-t"><b id="hName">Herói</b><small id="hLvl">Nv 1</small>
+        <span class="hud-bars"><span class="vr-bar me" title="Vida"><i id="hHp"></i><span id="hHpT"></span></span><span class="vr-bar xp" title="XP"><i id="hXp"></i></span><span class="vr-bar oil" title="Lanterna"><i id="hOil"></i></span></span>
+      </span>
+    </button>
+    <div class="hud-chips">
+      <span class="hud-chip fire" title="Sequência de dias"><img src="assets/px/icons/fire.webp" alt=""><b id="hStreak">0</b></span>
+      <span class="hud-chip" title="Ouro"><img src="assets/px/icons/coin.webp" alt=""><b id="hGold">0</b></span>
+      <span class="hud-chip mono" id="hCount"></span>
     </div>
+    <button class="hud-ic" id="hMiniT" title="Mostrar/esconder o minimapa" aria-label="Minimapa"><img src="assets/px/icons/map.webp" alt=""></button>
+  </header>
+  <button class="hud-quest" id="hQuest" title="Objetivo do momento"><i></i><span class="hud-q-r" id="hReino"></span><span class="hud-q-t" id="hTip"></span></button>
+  <div class="hud-side">
+    <canvas id="mini" width="136" height="136" title="Mapa (M)"></canvas>
+    <button id="hDue" class="hud-due" hidden title="Cartas para revisar">0</button>
+    <button id="hArrow" class="hud-arrow" hidden><span>➤</span><b></b><small></small></button>
   </div>
-  <div class="hud-tr">
-    <span class="hud-chip fire" title="Sequência de dias"><img src="assets/px/icons/fire.webp" alt=""><b id="hStreak">0</b></span>
-    <span class="hud-chip" title="Ouro"><img src="assets/px/icons/coin.webp" alt=""><b id="hGold">0</b></span>
-    <span class="hud-chip mono" id="hCount"></span>
+  <div class="hud-right">
+    <div class="hud-powers" id="hPowers"></div>
+    <button class="hud-act" id="hAct" hidden><img alt=""><span><small></small><b></b></span></button>
   </div>
-  <canvas id="mini" width="136" height="136" title="Mapa (M)"></canvas>
-  <button id="hDue" class="hud-due" hidden title="Cartas para revisar">0</button>
-  <button id="hArrow" class="hud-arrow" hidden><span>➤</span><b></b><small></small></button>
-  <div class="hud-tip"><span class="vr-eyebrow"><i></i><span id="hReino"></span></span><p id="hTip"></p></div>
-
+  <div class="dpad" aria-label="Direcional">
+    <button data-d="3" class="u" aria-label="Cima">▲</button>
+    <button data-d="1" class="l" aria-label="Esquerda">◀</button>
+    <button data-act class="c" aria-label="Interagir">✦</button>
+    <button data-d="2" class="r" aria-label="Direita">▶</button>
+    <button data-d="0" class="d" aria-label="Baixo">▼</button>
+  </div>
   <nav class="hud-nav">
     <button data-panel="deveres"><img src="assets/px/icons/sword.webp" alt=""><span>Deveres</span></button>
     <button data-panel="mapa"><img src="assets/px/icons/map.webp" alt=""><span>Mapa</span></button>
@@ -52,15 +69,7 @@
     <button data-panel="reflexo"><img src="assets/px/icons/mirror.webp" alt=""><span>Reflexo</span></button>
     <button data-panel="cidade"><img src="assets/px/icons/helm.webp" alt=""><span>Menu</span></button>
   </nav>
-
-  <div class="dpad" aria-label="Direcional">
-    <button data-d="3" class="u" aria-label="Cima">▲</button>
-    <button data-d="1" class="l" aria-label="Esquerda">◀</button>
-    <button data-act class="c" aria-label="Interagir">✦</button>
-    <button data-d="2" class="r" aria-label="Direita">▶</button>
-    <button data-d="0" class="d" aria-label="Baixo">▼</button>
-  </div>
-  <div class="hud-keys">WASD/setas andar · E interagir · M mapa · toque/clique para ir</div>
+  <div class="hud-keys">WASD/setas andar · E interagir · M mapa · toque para ir</div>
 </div>
 <div id="banner"></div>
 
@@ -79,6 +88,7 @@
 <script src="js/vr/vr-duties.js"></script>
 <script src="js/vr/vr-reflexo.js"></script>
 <script src="js/vr/vr-library.js"></script>
+<script src="js/vr/vr-minigames.js"></script>
 <script src="js/vr/vr-mind.js"></script>
 <script src="js/vr/vr-palace-core.js"></script>
 <script src="js/vr/vr-nums-core.js"></script>
@@ -88,6 +98,9 @@
 <script src="js/vr/vr-arena-core.js"></script>
 <script src="js/vr/vr-arena.js"></script>
 <script src="js/vr/vr-town.js"></script>
+<script src="js/vr/vr-cosmetics.js"></script>
+<script src="js/vr/vr-powers.js"></script>
+<script src="js/vr/vr-quiz.js"></script>
 <script src="js/vr/vr-import.js"></script>
 <script src="js/vr/vr-anki-core.js"></script>
 <script src="js/vr/vr-anki-store.js"></script>

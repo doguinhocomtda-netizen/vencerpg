@@ -1,0 +1,48 @@
+/* VENCERPG 2.4 — classes, poderes, aliados, tarô */
+.vr-cls-l { display: grid; gap: 12px; margin-top: 10px; }
+.vr-cls { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(5, 8, 15, .4); }
+.vr-cls.on { border-color: var(--gold); background: rgba(243, 201, 105, .08); }
+.vr-cls.rec:not(.on) { border-color: rgba(88, 220, 203, .5); }
+.vr-cls-h { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; }
+.vr-cls-h img { width: 40px; height: 40px; image-rendering: pixelated; }
+.vr-cls-h span { display: grid; gap: 2px; } .vr-cls-h b { font: 700 18px var(--sans); color: var(--paper); } .vr-cls-h small { font-size: 12.5px; color: var(--mute); }
+.vr-cls-h em { font: 700 10px var(--sans); font-style: normal; text-transform: uppercase; letter-spacing: .04em; padding: 3px 8px; border-radius: 8px; background: var(--gold); color: var(--mid); }
+.vr-cls-h em.r { background: var(--cyan); }
+.vr-cls p { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--paper); }
+.vr-cls-p { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; }
+.vr-cls-p img { width: 26px; height: 26px; image-rendering: pixelated; margin-top: 2px; }
+.vr-cls-p small { color: var(--mute); font-size: 12px; }
+
+/* aliados */
+.vr-ally-l { display: grid; gap: 8px; margin: 8px 0 12px; }
+.vr-ally { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; min-height: 60px; color: var(--paper); font: inherit; background: rgba(5, 8, 15, .45); border: 1px solid rgba(88, 220, 203, .35); border-radius: 12px; cursor: pointer; }
+.vr-ally img { width: 34px; height: 34px; image-rendering: pixelated; }
+.vr-ally span { display: grid; gap: 2px; } .vr-ally b { font-size: 15.5px; } .vr-ally small { font-size: 12.5px; color: var(--mute); line-height: 1.3; }
+.vr-ally em { font: 700 11px var(--sans); font-style: normal; text-transform: uppercase; padding: 4px 9px; border-radius: 8px; background: var(--cyan); color: var(--mid); }
+.vr-ally.off { opacity: .5; border-color: var(--line); } .vr-ally.off em { background: rgba(243, 239, 223, .2); color: var(--paper); }
+
+/* tarô */
+.vr-tarot { perspective: 900px; width: min(220px, 62vw); aspect-ratio: 2 / 3.2; margin: 6px auto 12px; cursor: pointer; }
+.vr-tarot-in { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); transform-style: preserve-3d; }
+.vr-tarot.flip .vr-tarot-in { transform: rotateY(180deg); }
+.vr-tarot-back, .vr-tarot-front { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; border: 2px solid var(--gold); }
+.vr-tarot-back { background: repeating-linear-gradient(45deg, #2a1d4a 0 10px, #21173c 10px 20px); box-shadow: 0 0 30px #b48cff44; }
+.vr-tarot-back i { width: 60%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #F3C96988; box-shadow: inset 0 0 20px #F3C96944, 0 0 20px #b48cff66; animation: vrqOrb 3s ease-in-out infinite; }
+.vr-tarot-back span { position: absolute; bottom: 12px; font-size: 12px; color: var(--gold); letter-spacing: .06em; text-transform: uppercase; }
+.vr-tarot-front { transform: rotateY(180deg); background: linear-gradient(180deg, #F3EFDF, #e6dcc0); color: #2a1d4a; padding: 14px; align-content: center; gap: 8px; text-align: center; }
+.vr-tarot-front small { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.vr-tarot-front b { font: 700 22px/1.1 var(--sans); }
+.vr-tarot-front img { width: 64px; height: 64px; image-rendering: pixelated; margin: 0 auto; }
+.vr-tarot-front p { margin: 0; font-size: 14px; line-height: 1.35; }
+.vr-tarot-omen { text-align: center; }
+
+/* bola de cristal e mão */
+.vr-crystal { width: 110px; height: 110px; margin: 4px auto 8px; border-radius: 50%; position: relative; background: radial-gradient(circle at 35% 30%, #ffffffaa 0, #b48cff88 22%, #3a2a6a 62%, #120d24 100%); box-shadow: 0 0 44px #b48cff66, inset 0 0 24px #000a; animation: vrqOrb 3.4s ease-in-out infinite; }
+.vr-crystal i { position: absolute; inset: 25%; border-radius: 50%; background: radial-gradient(circle, #58DCCB88, transparent 70%); animation: vrqOrb 2.2s ease-in-out infinite reverse; }
+@keyframes vrqOrb { 50% { transform: scale(1.06); filter: brightness(1.25); } }
+.vr-proph { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; color: var(--paper); }
+.vr-palm { display: grid; gap: 10px; margin: 8px 0 12px; }
+.vr-palm-r { display: grid; grid-template-columns: 1fr 70px 38px; gap: 8px; align-items: center; font-size: 13.5px; color: var(--paper); }
+.vr-palm-r span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vr-palm-r b { font: 700 13px var(--mono); text-align: right; }
+.vr-palm-q:empty { display: none; }

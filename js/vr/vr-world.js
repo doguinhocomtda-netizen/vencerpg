@@ -7,6 +7,7 @@
   "use strict";
   const U = VR.U, bit = VR.bit;
   const TL = window.VR_TILES;
+  VR.HERO_FX = VR.HERO_FX || []; // [{ under(ctx,cx,dy,T,t,W), over(...) }] aura, trilha, efeitos de poder
   const DIRS = [[0, 1], [-1, 0], [1, 0], [0, -1]]; // baixo, esquerda, direita, cima
 
   /* ---------------- imagens ---------------- */
@@ -61,7 +62,7 @@
     return s;
   }
   VR.sprite = sprite;
-  VR.resetSprites = () => { for (const k in SPR) delete SPR[k]; };
+  VR.resetSprites = () => { for (const k in SPR) delete SPR[k]; VR._lookV = (VR._lookV || 0) + 1; };
   /* desenha o quadro (dir: 0 baixo, 1 esq, 2 dir, 3 cima) com os pés no ponto (fx, fy) */
   function drawLPC(ctx, look, dir, frame, fx, fy, T, alpha = 1) {
     const s = sprite(look); if (!s.ready) return;
@@ -119,7 +120,8 @@
   function regen() { // 1 de vida a cada 6 min e lanterna recarrega devagar fora de combate
     const S = VR.S, now = Date.now(), last = S.lastRegen || now;
     const n = Math.floor((now - last) / 360000);
-    if (n > 0) { S.hero.hp = Math.min(VR.maxHp(), S.hero.hp + n); S.hero.oil = Math.min(100, S.hero.oil + n * 2); S.lastRegen = last + n * 360000; VR.save(); VR.emit("hud"); }
+    const rm = VR.regenMul ? VR.regenMul() : 1;
+    if (n > 0) { S.hero.hp = Math.min(VR.maxHp(), S.hero.hp + Math.round(n * rm)); S.hero.oil = Math.min(100, S.hero.oil + n * 2); S.lastRegen = last + n * 360000; VR.save(); VR.emit("hud"); }
     if (!S.lastRegen) S.lastRegen = now;
   }
   W.regen = regen;
@@ -133,7 +135,7 @@
     S.cur.map = idx; S.cur.x = W.hx; S.cur.y = W.hy;
     W.st.visits++;
     VR.Villains.all().forEach(v => { if (v.x < 0) VR.Villains.place(v); });
-    rebuildEnts(); reveal(); VR.save();
+    rebuildEnts(); reveal(); findNear(); VR.save();
     if (!quiet) VR.emit("enter", idx);
     VR.emit("hud");
   };
@@ -153,6 +155,7 @@
     // entidades de módulos (deveres, estações…)
     W.ents = E;
     (VR.ENT_HOOKS || []).forEach(fn => { try { (fn(W.idx, W) || []).forEach(e => { if (e && e.x >= 0 && !E.has(key(e.x, e.y))) E.set(key(e.x, e.y), e); }); } catch (err) { console.error(err); } });
+    if (W.st) findNear();
     // marcas (pontos de retorno) não bloqueiam; ficam à parte
   }
   W.rebuild = rebuildEnts;
@@ -195,14 +198,12 @@
   /* ---------------- movimento ---------------- */
   function canStep(x, y) {
     const m = W.m; if (x < 0 || y < 0 || x >= m.W || y >= m.H) return false;
-    return VR.walkable(m.t[y * m.W + x]) && !W.ents.has(y * m.W + x);
+    return VR.walkable(m.t[y * m.W + x]); // v2.4: ninguém bloqueia o caminho; interagir é escolha
   }
   function tryMove(d) {
     const [dx, dy] = DIRS[d]; W.dir = d;
     const nx = W.hx + dx, ny = W.hy + dy, i = ny * W.m.W + nx;
-    const e = W.ents.get(i);
-    if (e && e.t !== "portal" && e.t !== "back") { W.path = []; interact(e); return false; }
-    if (!canStep(nx, ny) && !(e && (e.t === "portal" || e.t === "back"))) { W.path = []; return false; }
+    if (!canStep(nx, ny)) { W.path = []; return false; }
     W.from = [W.hx, W.hy]; W.hx = nx; W.hy = ny; W.moving = true; W.prog = 0;
     return true;
   }
@@ -210,14 +211,31 @@
     const S = VR.S, m = W.m, i = W.hy * m.W + W.hx;
     S.cur.x = W.hx; S.cur.y = W.hy; S.stats.steps++; VR.today().steps++;
     if (!bit.get(W.st._lit, i)) { W.trail.push(i); if (W.trail.length > 400) W.trail.shift(); }
-    if (S.stats.steps % 10 === 0) { S.hero.oil = Math.max(0, S.hero.oil - 1); VR.emit("hud"); }
+    if (S.stats.steps % 10 === 0 && !(VR.oilFree && VR.oilFree())) { S.hero.oil = Math.max(0, S.hero.oil - 1); VR.emit("hud"); }
     reveal(); ghostRecord();
     const e = W.ents.get(i);
-    if (e && (e.t === "portal" || e.t === "back")) { W.path = []; interact(e); }
+    if (e && (e.t === "portal" || e.t === "back") && !W.path.length) { interact(e); }
+    findNear();
+    if (W.want && !W.path.length) { const w = W.want; W.want = null; const en = W.ents.get(w); if (en && en.t !== "portal" && en.t !== "back") interact(en); }
+    VR.emit("step", { x: W.hx, y: W.hy });
     const mk = S.marks.find(k => k.map === W.idx && k.x === W.hx && k.y === W.hy && !k.done);
     if (mk && !W.path.length) VR.emit("mark", mk);
     VR.save();
   }
+
+  /* entidade "ao alcance": a do próprio tile, a da frente ou a vizinha (botão de ação contextual) */
+  function entAt(x, y) { return W.m && x >= 0 && y >= 0 && x < W.m.W && y < W.m.H ? W.ents.get(y * W.m.W + x) : null; }
+  function findNear() {
+    let e = entAt(W.hx, W.hy);
+    if (!e) { const [dx, dy] = DIRS[W.dir]; e = entAt(W.hx + dx, W.hy + dy); }
+    if (!e) DIRS.some(([dx, dy]) => (e = entAt(W.hx + dx, W.hy + dy)));
+    if (e && (e.t === "back")) e = null;
+    const prev = W.near; W.near = e || null;
+    if ((prev && prev.id) !== (W.near && W.near.id) || prev !== W.near) VR.emit("near", W.near);
+    return W.near;
+  }
+  W.findNear = findNear;
+  W.actNear = function () { const e = findNear(); if (e) interact(e); return !!e; };
 
   /* toque/clique: caminho por BFS só pelo que você já viu */
   function pathTo(tx, ty) {
@@ -227,27 +245,27 @@
     let found = -1, lim = 0;
     while (q.length && lim++ < 40000) {
       const c = q.shift(); const x = c % m.W, y = (c / m.W) | 0;
-      if (c === goal || (target && Math.abs(x - tx) + Math.abs(y - ty) === 1)) { found = c; break; }
+      if (c === goal) { found = c; break; }
       for (const [dx, dy] of DIRS) {
         const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= m.W || ny >= m.H) continue;
         const n = ny * m.W + nx; if (prev[n] >= 0) continue;
         if (!bit.get(W.st._seen, n)) continue;
-        const ent = W.ents.get(n);
-        if (!VR.walkable(m.t[n]) || (ent && n !== goal && ent.t !== "portal" && ent.t !== "back")) continue;
-        if (ent && n === goal && ent.t !== "portal" && ent.t !== "back") continue;
+        if (!VR.walkable(m.t[n])) continue;
         prev[n] = c; q.push(n);
       }
     }
     if (found < 0) return [];
     const out = []; let c = found; while (c !== start) { out.unshift(c); c = prev[c]; }
-    if (target && found !== goal) out.push(goal); // último passo "esbarra" na entidade → interage
     return out;
   }
   W.goTo = function (tx, ty) { W.path = pathTo(tx, ty); };
+  /* revela o reino inteiro (poderes, itens) */
+  W.revealAll = function () { const m = W.m; for (let i = 0; i < m.W * m.H; i++) if (m.t[i] !== 0 || [1, -1, m.W, -m.W].some(o => m.t[i + o] && m.t[i + o] !== 0)) bit.set(W.st._seen, i); VR.save(); };
+  W.entAt = entAt;
   W.teleport = function (x, y, idx) {
     if (idx != null && idx !== W.idx) { W.enter(idx, [x, y]); return; }
     W.hx = W.px = x; W.hy = W.py = y; W.moving = false; W.path = []; W.trail = []; reveal(); VR.S.cur.x = x; VR.S.cur.y = y; VR.save();
-    burst(x, y, "c", 24); VR.sfx("brilho");
+    burst(x, y, "c", 24); VR.sfx("brilho"); findNear();
   };
 
   /* ---------------- interações ---------------- */
@@ -303,9 +321,9 @@
     window.addEventListener("keydown", e => {
       if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
       if (VR.sheets()) return;
-      if (e.key in map) { W.keys.add(map[e.key]); W.path = []; e.preventDefault(); }
+      if (e.key in map) { W.keys.add(map[e.key]); W.path = []; W.want = null; e.preventDefault(); }
       if (e.key === "m" || e.key === "M") VR.emit("open", "mapa");
-      if (e.key === "e" || e.key === "E" || e.key === " " || e.key === "Enter") { const [dx, dy] = DIRS[W.dir]; const en = W.ents.get((W.hy + dy) * W.m.W + W.hx + dx); if (en) interact(en); e.preventDefault(); }
+      if (e.key === "e" || e.key === "E" || e.key === " " || e.key === "Enter") { W.actNear(); e.preventDefault(); }
     });
     window.addEventListener("keyup", e => { if (e.key in map) W.keys.delete(map[e.key]); });
     window.addEventListener("blur", () => W.keys.clear());
@@ -316,12 +334,13 @@
       const tx = Math.floor((e.clientX - r.left + camX) / T), ty = Math.floor((e.clientY - r.top + camY) / T);
       if (tx < 0 || ty < 0 || tx >= W.m.W || ty >= W.m.H) return;
       const en = W.ents.get(ty * W.m.W + tx);
-      if (en && Math.abs(tx - W.hx) + Math.abs(ty - W.hy) === 1) { interact(en); return; }
-      W.path = pathTo(tx, ty);
+      if (VR.tapHook && VR.tapHook(tx, ty, en) === true) return; // poderes que miram um ponto
+      if (en && Math.abs(tx - W.hx) + Math.abs(ty - W.hy) <= 1) { interact(en); return; }
+      W.path = pathTo(tx, ty); W.want = en ? ty * W.m.W + tx : null;
       W.tapMark = { x: tx, y: ty, t: performance.now() };
     });
   }
-  W.press = d => { W.keys.add(d); W.path = []; };
+  W.press = d => { W.keys.add(d); W.path = []; W.want = null; };
   W.release = d => W.keys.delete(d);
 
   /* ---------------- laço principal ---------------- */
@@ -333,7 +352,7 @@
     requestAnimationFrame(loop);
   }
   function update(dt) {
-    const speed = 7.5;
+    let speed = 7.5; try { if (VR.speedMul) speed *= VR.speedMul(); } catch (e) {}
     if (W.moving) {
       W.prog += dt * speed;
       W.frame += dt * speed * 1.6;
@@ -456,8 +475,10 @@
     switch (e.t) {
       case "hero": {
         const fr = W.moving ? 1 + (Math.floor(W.frame) % 8) : 0;
+        (VR.HERO_FX || []).forEach(f => { if (f.under) try { f.under(ctx, cx, dy, T, t, W); } catch (err) {} });
         ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(cx, dy + T * 0.9, T * 0.32, T * 0.12, 0, 0, 6.283); ctx.fill();
         drawLPC(ctx, "hero", W.dir, fr, cx, dy + T * 0.95, T);
+        (VR.HERO_FX || []).forEach(f => { if (f.over) try { f.over(ctx, cx, dy, T, t, W); } catch (err) {} });
         // companheiro
         const pet = VR.petImg(S.hero.pet || "coruja");
         if (pet.complete && pet.naturalWidth) { const bob = Math.sin(t * 3) * T * 0.06; ctx.drawImage(pet, dx - T * 0.55, dy + T * 0.15 + bob, T * 0.7, T * 0.7); }
@@ -529,7 +550,7 @@
         const im = VR.monImg(v.sprite); if (im.complete && im.naturalWidth) ctx.drawImage(im, cx - s / 2, dy + T - s + bob, s, s);
         // barra de vida
         const bw = T * 1.1, hp = v.hp / v.maxHp; ctx.fillStyle = "rgba(16,23,37,.9)"; ctx.fillRect(cx - bw / 2, dy + T - s - 8 + bob, bw, 5); ctx.fillStyle = fury ? "#ff5050" : "#E97878"; ctx.fillRect(cx - bw / 2, dy + T - s - 8 + bob, bw * hp, 5);
-        if (Math.abs(e.x - W.hx) + Math.abs(e.y - W.hy) < 8) label(ctx, (fury ? "⚡ " : "") + v.name, cx, dy + T - s - 10 + bob, "#E97878", T);
+        if (Math.abs(e.x - W.hx) + Math.abs(e.y - W.hy) < 5) label(ctx, (fury ? "⚡ " : "") + v.name, cx, dy + T - s - 10 + bob, "#E97878", T);
         break;
       }
     }

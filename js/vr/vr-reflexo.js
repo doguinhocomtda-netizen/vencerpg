@@ -758,6 +758,7 @@
     let t = tone(); if (!["acolhedor", "tatico", "provocador"].includes(t)) t = "acolhedor";
     if (heavy) t = "acolhedor";
     const sg = stage().i, s = st();
+    if (!heavy && (trigger === "greet" || trigger === "idle" || trigger === "postpone") && VR.Quiz && Math.random() < 0.2) { const l = VR.Quiz.reflexoLine(); if (l) return l; }
     if (trigger === "greet") {
       const y = yesterdaySentence(), r = Math.random();
       if (y && y.days === 1 && !day().morning) { day().morning = 1; const l = pickFrom(B.morning[t], { ontem: y.txt }); if (l) return l; }

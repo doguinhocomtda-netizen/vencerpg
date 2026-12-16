@@ -74,6 +74,21 @@ window.Art = window.Avatar = (() => {
     ["quartel", "bg", "Quartel", "raro", 150], ["castelo", "bg", "Castelo", "raro", 200],
     ["cosmos", "bg", "Cristais", "epico", 400],
 
+    /* v2.4: variantes recoloridas (tools/recolor_items.py); gold = peça épica vendida por ouro no Mercador */
+    ["kimono_negro", "body", "Kimono da Sombra", "raro", 160], ["kimono_vermelho", "body", "Kimono Rubro", "raro", 160], ["kimono_dourado", "body", "Kimono do Mestre", "raro", 190],
+    ["terno_marinho", "body", "Terno marinho", "raro", 190], ["terno_vinho", "body", "Terno vinho", "raro", 190],
+    ["ninja_vermelho", "body", "Ninja carmesim", "raro", 260], ["ninja_branco", "body", "Ninja da neve", "raro", 260],
+    ["manto_verde", "body", "Manto da floresta", "epico", 340, { gold: 1 }], ["manto_carmesim", "body", "Manto carmesim", "epico", 340, { gold: 1 }],
+    ["armadura_dourada", "body", "Armadura solar", "epico", 450, { gold: 1 }], ["armadura_negra", "body", "Armadura da meia-noite", "epico", 450, { gold: 1 }],
+    ["chapeu_mago_rubi", "head", "Chapéu de mago rubi", "raro", 200], ["chapeu_mago_verde", "head", "Chapéu do herbalista", "raro", 200],
+    ["bone_vermelho", "head", "Boné de feltro rubi", "comum", 70], ["bone_verde", "head", "Boné de feltro esmeralda", "comum", 70],
+    ["faixa_azul", "head", "Faixa ninja azul", "comum", 60], ["faixa_negra", "head", "Faixa da noite", "comum", 60],
+    ["elmo_dourado", "head", "Elmo dourado", "epico", 380, { gold: 1 }],
+    ["espada_rubi", "hand", "Espada de rubi", "epico", 300, { gold: 1 }], ["cajado_gelo", "hand", "Cajado de gelo", "epico", 320, { gold: 1 }],
+    ["escudo_dourado", "offhand", "Escudo dourado", "epico", 280, { gold: 1 }],
+    ["capa_verde", "cape", "Capa da floresta", "raro", 130], ["capa_roxa", "cape", "Capa violeta", "raro", 130], ["capa_preta", "cape", "Capa da noite", "raro", 140],
+    ["capa_branca", "cape", "Capa de inverno", "raro", 140], ["capa_laranja", "cape", "Capa do pôr do sol", "raro", 130],
+
     ["aura_azul", "aura", "Aura azul", "raro", 0, { level: 5 }], ["aura_roxa", "aura", "Aura roxa", "epico", 300, { level: 10 }],
     ["aura_dourada", "aura", "Aura dourada", "lendario", 0, { level: 15 }]
   ].map(([id, slot, name, rarity, price, req]) => ({ id, slot, name, rarity, price, req: req || {} }));

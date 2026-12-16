@@ -1,0 +1,41 @@
+/* VENCERPG 2.4 — Questionário do Oráculo (mobile first, botões grandes) */
+.vr-quiz { width: min(100%, 560px); min-height: 100%; padding: calc(26px + var(--safe-t)) 20px calc(26px + var(--safe-b)); display: flex; flex-direction: column; gap: 14px; align-self: start; animation: vrqIn .28s ease; }
+@keyframes vrqIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.vr-quiz h2 { font: 700 clamp(22px, 6vw, 28px)/1.18 var(--sans); color: var(--paper); margin: 0; text-wrap: balance; }
+.vr-quiz .vr-quiz-q { font-size: clamp(21px, 5.6vw, 26px); min-height: 3.6em; display: flex; align-items: flex-end; }
+.vr-quiz-lead { font-size: 16px; line-height: 1.5; color: var(--paper); opacity: .9; margin: 0; }
+.vr-quiz-orb { width: 96px; height: 96px; margin: 8px auto 4px; border-radius: 50%; position: relative; background: radial-gradient(circle at 35% 30%, #fff8 0, #58DCCB66 25%, #3a2a6a 60%, #120d24 100%); box-shadow: 0 0 40px #58DCCB55, inset 0 0 22px #000a; animation: vrqOrb 4s ease-in-out infinite; }
+.vr-quiz-orb i { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, #F3C96988, transparent 70%); animation: vrqOrb 2.6s ease-in-out infinite reverse; }
+@keyframes vrqOrb { 50% { transform: scale(1.06); filter: brightness(1.25); } }
+
+/* trilha de progresso: 16 pedras */
+.vr-quiz-path { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; margin-bottom: 4px; }
+.vr-quiz-path i { height: 8px; border-radius: 4px; background: rgba(243, 239, 223, .12); transition: background .25s; }
+.vr-quiz-path i.done { background: var(--cyan); }
+.vr-quiz-path i.on { background: var(--gold); box-shadow: 0 0 10px #F3C96988; }
+
+.vr-quiz-opts { display: grid; gap: 10px; margin-top: 6px; }
+.vr-quiz-opt { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; text-align: left; min-height: 64px; padding: 12px 14px; font: 500 17px/1.3 var(--sans); color: var(--paper); background: rgba(5, 8, 15, .45); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: transform .12s, border-color .15s, background .15s; -webkit-tap-highlight-color: transparent; }
+.vr-quiz-opt span { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; font: 700 16px var(--px); color: var(--mid); background: var(--paper); opacity: .85; }
+.vr-quiz-opt:active { transform: scale(.98); }
+.vr-quiz-opt.on { border-color: var(--gold); background: rgba(243, 201, 105, .14); }
+.vr-quiz-opt.on span { background: var(--gold); opacity: 1; }
+.vr-quiz-f { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 10px; }
+
+/* resultado */
+.vr-quiz-res { gap: 12px; }
+.vr-quiz-bars { display: grid; gap: 8px; }
+.vr-quiz-bars > div { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: center; font-size: 14px; color: var(--mute); }
+.vr-quiz-facts { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; line-height: 1.4; color: var(--paper); }
+.vr-quiz-vil { display: grid; gap: 8px; }
+.vr-quiz-vil > div { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(5, 8, 15, .4); }
+.vr-quiz-vil img { width: 48px; height: 48px; image-rendering: pixelated; }
+.vr-quiz-vil span { display: grid; gap: 2px; } .vr-quiz-vil b { font-size: 15px; } .vr-quiz-vil small { font-size: 12.5px; color: var(--mute); }
+.vr-quiz-cls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.vr-quiz-c { position: relative; display: grid; justify-items: center; gap: 4px; padding: 14px 8px 12px; color: var(--paper); background: rgba(5, 8, 15, .45); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; font: inherit; }
+.vr-quiz-c img { width: 40px; height: 40px; image-rendering: pixelated; }
+.vr-quiz-c b { font: 700 16px var(--sans); } .vr-quiz-c small { font-size: 12px; color: var(--mute); text-align: center; line-height: 1.25; }
+.vr-quiz-c.rec { border-color: rgba(88, 220, 203, .6); box-shadow: 0 0 0 1px rgba(88, 220, 203, .25) inset; }
+.vr-quiz-c.on { border-color: var(--gold); background: rgba(243, 201, 105, .14); }
+.vr-quiz-c em { position: absolute; top: -8px; right: 8px; font: 700 10px var(--sans); font-style: normal; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 8px; background: var(--cyan); color: var(--mid); }
+@media (min-width: 520px) { .vr-quiz-cls { grid-template-columns: repeat(3, 1fr); } }

@@ -215,3 +215,40 @@
 .vr-town-lsw { display: flex; flex-wrap: wrap; gap: 6px; }
 .vr-town-sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #05080f; box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
 .vr-town-sw.on { box-shadow: 0 0 0 3px var(--gold, #E8C26A); }
+
+/* ===== v2.4: loja (Balcão · Catálogo · Arsenal), guarda-roupa e personalização ===== */
+.vr-town-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; margin-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.vr-town-chips::-webkit-scrollbar { display: none; }
+.vr-town-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 8px 11px; font: 600 12px/1 var(--sans); color: var(--paper); background: rgba(5, 8, 15, .45); border: 1px solid var(--line); border-radius: 999px; min-height: 36px; }
+.vr-town-chip small { font: 600 10px/1 var(--mono); color: var(--mute); }
+.vr-town-chip.on { color: var(--cyan); border-color: var(--cyan); background: rgba(88, 220, 203, .1); }
+.vr-town-chip.on small { color: var(--cyan); }
+.vr-town-deal { color: var(--gold); font-weight: 700; }
+.vr-town-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.vr-town-ware .vr-mono { font-weight: 500; color: var(--mute); }
+.vr-town-fit { display: flex; gap: 12px; align-items: center; padding: 10px; margin-bottom: 8px; background: rgba(5, 8, 15, .4); border: 1px solid var(--line); }
+.vr-town-fit b { display: block; margin-bottom: 8px; font: 700 14px/1.2 var(--px); }
+.vr-town-me { width: 84px; height: 84px; flex: none; image-rendering: pixelated; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+.vr-town-outs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-bottom: 8px; }
+.vr-town-out { display: grid; justify-items: center; gap: 6px; padding: 8px; background: rgba(5, 8, 15, .4); border: 1px solid var(--line); }
+.vr-town-out img { width: 64px; height: 64px; image-rendering: pixelated; }
+.vr-town-out b { font: 600 12px/1.2 var(--sans); }
+.vr-town-swatch.fx { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font: 700 12px/1 var(--px); color: #05080f; }
+.vr-town-swatch.fx-nome { border-radius: 4px; }
+.vr-town-swatch.fx-tema { border-radius: 4px; }
+.vr-town-swatch.fx-aura { box-shadow: 0 0 10px 2px rgba(255, 255, 255, .25); }
+
+/* cor do nome e do título (HUD e Quarto do Herói) */
+body[class*="nome-"] #hName, body[class*="nome-"] .vr-town-name, body[class*="nome-"] .vr-town-id .vr-gold { color: var(--nc); }
+body.nome-ouro { --nc: #F5C33B; } body.nome-coral { --nc: #FF8A7A; } body.nome-violeta { --nc: #C4A0FF; } body.nome-esmeralda { --nc: #5EE6A0; }
+body.nome-arco #hName, body.nome-arco .vr-town-name, body.nome-arco .vr-town-id .vr-gold {
+  background: linear-gradient(90deg, #ff6b6b, #ffd166, #7bed9f, #5ad8ff, #c490ff, #ff6b6b); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent; animation: vr-nome-arco 6s linear infinite; }
+@keyframes vr-nome-arco { to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) { body.nome-arco #hName, body.nome-arco .vr-town-name, body.nome-arco .vr-town-id .vr-gold { animation: none; } }
+
+/* tema da interface: troca o destaque (ciano padrão) */
+body.theme-ouro { --cyan: #F3C969; }
+body.theme-coral { --cyan: #F08A82; }
+body.theme-violeta { --cyan: #B48CFF; }
+body.theme-verde { --cyan: #8FDC7A; }

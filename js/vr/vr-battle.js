@@ -173,6 +173,7 @@
     const hitFoe = (amt) => {
       let a = amt * (1 + Math.min(0.5, B.combo * 0.1));
       if (VR.buffOn("dano")) a *= 1.25;
+      try { if (VR.dmgMul) a *= VR.dmgMul(); } catch (e) {}
       if (S.hero.pet === "dragao") a *= 1.1;
       a = Math.round(a);
       v.hp = Math.max(0, v.hp - a); B.dmg += a;
@@ -191,6 +192,7 @@
     const finish = (why) => {
       if (B.done) return; B.done = true;
       if (VR.buffOn("dano")) VR.useBuff("dano");
+      try { VR.emit("battleEnd", { v, won: v.hp <= 0, reflexo: !!opt.reflexo }); } catch (e) {}
       const won = v.hp <= 0;
       if (won && !opt.reflexo) { v.acc = B.hits / Math.max(1, B.hits + B.miss); VR.Villains.defeat(v); }
       const units = { questions: B.hits + B.miss, correct: B.hits, minutes: Math.round((Date.now() - B.t0) / 60000) };

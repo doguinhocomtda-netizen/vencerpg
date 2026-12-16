@@ -13,7 +13,7 @@
   /* ================= estado ================= */
   const DEF_LOOK = () => ({ gender: "m", skin: 1, hair: "curto", hairColor: (A() && A().HAIRC[0]) || "#2A1E1B", eyes: "determinado", eye: 0, beard: "nenhuma", acc: "nenhum", colors: { body: "#3B82F6" }, eq: { body: "camisa" } });
   const st = () => {
-    const t = VR.ns("town", () => ({ v: 1, owned: {}, equip: { mol: "", titulo: "" }, look: null, torch: 0, stock: null, season: {}, checkins: [], baseline: null, books: 0, records: {}, duties: 0, bestStreak: 0, attrBest: {}, freshSeen: "", lastBackup: 0, imported: false }));
+    const t = VR.ns("town", () => ({ v: 1, owned: {}, equip: { mol: "", titulo: "", aura: "", trilha: "", luz: "", nome: "", tema: "" }, upg: {}, bag: {}, outfits: [], key: false, look: null, torch: 0, stock: null, season: {}, checkins: [], baseline: null, books: 0, records: {}, duties: 0, bestStreak: 0, attrBest: {}, freshSeen: "", lastBackup: 0, imported: false }));
     if (!t.imported) importOnce(t);
     return t;
   };
@@ -54,9 +54,15 @@
   /* tocha melhor: +0,3 de luz por nível, permanente (máx. 3) */
   if (typeof VR.lightBase === "function" && !VR.lightBase.__town) {
     const base = VR.lightBase;
-    VR.lightBase = function () { let v = base.apply(this, arguments); try { const t = VR.S && VR.S.town; if (t && t.torch) v += 0.3 * Math.min(3, t.torch); } catch (e) {} return v; };
+    VR.lightBase = function () { let v = base.apply(this, arguments); try { const t = VR.S && VR.S.town; if (t && t.torch) v += 0.3 * Math.min(3, t.torch); if (t && t.upg && t.upg.cristal) v += 0.5; } catch (e) {} return v; };
     VR.lightBase.__town = true;
   }
+
+  /* ================= v2.4: melhorias permanentes e consumíveis (Arsenal) ================= */
+  VR.upg = k => { try { return +((VR.S && VR.S.town && VR.S.town.upg) || {})[k] || 0; } catch (e) { return 0; } };
+  VR.speedMul = () => 1 + 0.1 * VR.upg("botas");
+  VR.hasMasterKey = () => { try { return !!(VR.S && VR.S.town && VR.S.town.key); } catch (e) { return false; } };
+  VR.useMasterKey = () => { if (!VR.hasMasterKey()) return false; VR.S.town.key = false; VR.save(); return true; };
 
   /* ================= datas e métricas ================= */
   const M = () => (VR.S && VR.S.metrics) || {};
@@ -85,34 +91,42 @@
   const fmtN = n => (Math.round(n * 10) / 10).toLocaleString("pt-BR");
 
   /* ================= catálogo de cosméticos ================= */
-  const SLOT_N = { body: "Roupa", head: "Cabeça", hand: "Arma", offhand: "Escudo", cape: "Capa", acc: "Acessório", cor: "Cor da roupa", pet: "Companheiro", mol: "Moldura", titulo: "Título" };
-  const SLOT_I = { body: "helm", head: "helm", hand: "sword", offhand: "escudo", cape: "feather", acc: "eye", cor: "ruby", pet: "clover", mol: "mirror", titulo: "medal" };
+  const SLOT_N = { body: "Roupa", head: "Cabeça", hand: "Arma", offhand: "Escudo", cape: "Capa", acc: "Acessório", cor: "Cor da roupa", pet: "Companheiro", mol: "Moldura", titulo: "Título", aura: "Aura no mapa", trilha: "Trilha de passos", luz: "Cor da lanterna", tema: "Tema da interface", nome: "Cor do nome" };
+  const SLOT_I = { body: "helm", head: "helm", hand: "sword", offhand: "escudo", cape: "feather", acc: "eye", cor: "ruby", pet: "clover", mol: "mirror", titulo: "medal", aura: "gem", trilha: "feather", luz: "torch", tema: "crystal", nome: "scroll" };
+  /* categorias (chips) do Catálogo e do Guarda-roupa */
+  const CATS = [["body", "Roupa"], ["head", "Cabeça"], ["hand", "Arma"], ["offhand", "Escudo"], ["cape", "Capa"], ["acc", "Acessório"], ["cor", "Tinta"], ["aura", "Aura"], ["trilha", "Trilha"], ["luz", "Lanterna"], ["tema", "Tema"], ["nome", "Nome"], ["mol", "Moldura"], ["titulo", "Título"], ["pet", "Companheiro"]];
+  const DEAL = 0.8; // vitrine de hoje: 20% de desconto
   const COLN = ["azul", "verde-mar", "âmbar", "violeta", "rubi", "ardósia", "folha", "neve"];
   const FRAMES = [["bronze", "Moldura de bronze", "comum", 40, "#c98a4b"], ["prata", "Moldura de prata", "raro", 90, "#c9d3df"], ["ciano", "Moldura da lembrança", "raro", 120, "#58DCCB"], ["coral", "Moldura de brasa", "raro", 120, "#E97878"], ["ouro", "Moldura de ouro", "epico", 0, "#F3C969"], ["sombra", "Moldura do Reflexo", "epico", 0, "#b48cff"]];
   const TITLES = [["comeca", "Quem Começa", 30], ["leitor", "Leitor Até o Fim", 45], ["sono", "Sentinela do Sono", 45], ["casa", "Guardião da Casa", 40], ["palacio", "Arquiteto de Palácios", 50], ["questoes", "Caçador de Questões", 50], ["corpo", "Fôlego de Ferro", 45], ["constante", "O Constante", 60]];
   const PET_FUNC = ["coruja", "cachorro", "gato", "dragao", "raposa"];
   const PETS = [["coruja", "Coruja", 1, "enxerga mais longe (+luz)"], ["cachorro", "Cachorro", 3, "fareja o vilão mais próximo"], ["gato", "Gato", 5, "mostra o baú mais próximo"], ["dragao", "Dragão", 8, "+10% de dano nas batalhas"], ["raposa", "Raposa", 12, "+20% de ouro nos baús"]];
   const RARE = { epico: 3, lendario: 5 };
-  let CAT = null;
+  let CAT = null, CATN = -1;
   function catalog() {
-    if (CAT) return CAT;
+    const nx = (VR.COSM || []).length;
+    if (CAT && CATN === nx) return CAT;
+    CATN = nx;
     const out = [], Ar = A();
     if (Ar) {
       Ar.ITEMS.forEach(i => {
         if (!["body", "head", "hand", "offhand", "cape"].includes(i.slot) || i.req.boss) return;
         if (!i.price && i.rarity === "comum") return; // grátis (já vem com o herói)
-        out.push({ id: "eq:" + i.id, kind: "eq", slot: i.slot, ref: i.id, name: i.name, rar: i.rarity, price: i.price, lvl: i.req.level || 0, fem: !!i.req.fem });
+        out.push({ id: "eq:" + i.id, kind: "eq", slot: i.slot, ref: i.id, name: i.name, rar: i.rarity, price: i.price, lvl: i.req.level || 0, fem: !!i.req.fem, gold: !!i.req.gold });
       });
       Ar.ACCS.slice(1).forEach(([k, n]) => out.push({ id: "acc:" + k, kind: "acc", slot: "acc", ref: k, name: n, rar: "comum", price: 45 }));
       Ar.BODYC.forEach((c, i) => out.push({ id: "cor:" + i, kind: "cor", slot: "cor", ref: c, name: "Tinta " + (COLN[i] || i), rar: "comum", price: 35, color: c }));
       Ar.ITEMS.filter(i => i.slot === "pet" && !PET_FUNC.includes(i.id) && !i.req.boss).forEach(i => out.push({ id: "pet:" + i.id, kind: "pet", slot: "pet", ref: i.id, name: i.name, rar: i.rarity, price: i.price || 400, lvl: i.req.level || 0 }));
     }
+    (VR.COSM || []).forEach(d => out.push({ id: d.kind + ":" + d.ref, kind: d.kind, slot: d.kind, ref: d.ref, name: d.name, rar: d.rar, price: d.price, color: d.color, lvl: d.lvl || 0, gold: true }));
     FRAMES.forEach(([k, n, r, p, c]) => out.push({ id: "mol:" + k, kind: "mol", slot: "mol", ref: k, name: n, rar: r, price: p, color: c }));
     TITLES.forEach(([k, n, p]) => out.push({ id: "titulo:" + k, kind: "titulo", slot: "titulo", ref: k, name: n, rar: "comum", price: p }));
-    out.forEach(c => { c.rare = !!RARE[c.rar]; c.frag = RARE[c.rar] || 0; });
+    out.forEach(c => { c.rare = !!RARE[c.rar] && !c.gold; c.frag = c.rare ? RARE[c.rar] : 0; });
     return (CAT = out);
   }
   const byId = id => catalog().find(c => c.id === id);
+  const isDeal = c => { const t = st(); return !!(c && !c.rare && t.stock && t.stock.dk === U.dk() && t.stock.cos.includes(c.id)); };
+  const priceOf = c => isDeal(c) ? Math.round(c.price * DEAL) : c.price;
   const isFem = () => (st().look || {}).gender === "f";
   const fits = c => !(c.fem && !isFem());
   const RAR_N = { comum: "Comum", raro: "Raro", epico: "Épico", lendario: "Lendário" };
@@ -144,6 +158,7 @@
   }
   const dressable = c => c && ["eq", "acc", "cor"].includes(c.kind);
   function hydrate(root) {
+    root.querySelectorAll(".vr-town-chip.on").forEach(c => { const p = c.parentNode; if (p) p.scrollLeft = Math.max(0, c.offsetLeft - 40); });
     root.querySelectorAll("img[data-lt]").forEach(im => {
       const c = byId(im.dataset.lt) || freeItem(im.dataset.lt); if (!dressable(c)) return;
       lookThumb(lookWith(c), c.slot).then(u => { if (u) { im.src = u; im.classList.add("hero"); } });
@@ -159,7 +174,7 @@
     if (!dressable(c)) return;
     VR.sheet({ title: c.name, eyebrow: (SLOT_N[c.slot] || "") + " · " + (RAR_N[c.rar] || ""), render: sh => {
       const draw = () => {
-        const t = st(), own = !!t.owned[c.id] || !byId(c.id), on = isOn(c), price = c.rare ? c.frag : c.price;
+        const t = st(), own = !!t.owned[c.id] || !byId(c.id), on = isOn(c), price = c.rare ? c.frag : priceOf(c);
         sh.set(`<div class="vr-town-prev">
             <figure><img data-pa alt="Agora"><figcaption>Agora</figcaption></figure>
             <figure class="new"><img data-pb alt="Com a peça"><figcaption>Com a peça</figcaption></figure></div>
@@ -177,8 +192,8 @@
   function buy(c) {
     const t = st(); if (!c || t.owned[c.id]) return false;
     if (c.rare) { if (frags() < c.frag) { VR.toast(`Faltam ${c.frag - frags()} fragmento(s). Eles saem dos baús-surpresa.`, "warn"); VR.sfx("erro"); return false; } VR.S.loot.tokens -= c.frag; VR.sfx("brilho"); }
-    else if (!pay(c.price, c.name)) return false;
-    grant(c.id); VR.save(); VR.emit("hud"); VR.emit("town:buy", { id: c.id, price: c.rare ? c.frag : c.price, cur: c.rare ? "frag" : "ouro" });
+    else if (!pay(priceOf(c), c.name)) return false;
+    grant(c.id); VR.save(); VR.emit("hud"); VR.emit("town:buy", { id: c.id, price: c.rare ? c.frag : priceOf(c), cur: c.rare ? "frag" : "ouro" });
     VR.toast(`<b>${esc(c.name)}</b> é seu. Vista aqui ou no Quarto do Herói.`, "ok"); return true;
   }
   function thumb(c) {
@@ -186,6 +201,7 @@
     if (c.kind === "pet") return `<img class="vr-town-thumb" src="${U.url("assets/px/pets/" + c.ref + ".webp")}" alt="">`;
     if (c.kind === "cor") return `<i class="vr-town-swatch" style="background:${c.color}"></i>`;
     if (c.kind === "mol") return `<i class="vr-town-swatch frame" style="border-color:${c.color}"></i>`;
+    if (c.color) return `<i class="vr-town-swatch fx fx-${c.kind}" style="background:${c.color}">${c.kind === "nome" ? "Aa" : ""}</i>`;
     return `<img class="vr-town-thumb" src="${icon(SLOT_I[c.slot] || "gem")}" alt="">`;
   }
   const isOn = c => {
@@ -224,7 +240,7 @@
     const r = U.rng(U.hash("mercador:" + k + ":" + (VR.S.seed || 0)));
     const lvl = VR.S.hero.lvl;
     const pool = catalog().filter(c => !c.rare && !t.owned[c.id] && fits(c) && (!c.lvl || c.lvl <= lvl + 3));
-    const kinds = U.shuffle(["eq", "eq", "acc", "cor", "pet", "mol", "titulo"], r);
+    const kinds = U.shuffle(["eq", "eq", "eq", "acc", "cor", "pet", "mol", "titulo", "aura", "trilha", "luz", "nome", "tema"], r);
     const cos = [];
     kinds.forEach(kd => { if (cos.length >= 3) return; const opts = pool.filter(c => c.kind === kd && !cos.includes(c.id)); if (opts.length) cos.push(U.pick(opts, r).id); });
     const rare = U.shuffle(catalog().filter(c => c.rare && !t.owned[c.id] && fits(c)), r).slice(0, 2).map(c => c.id);
@@ -365,12 +381,7 @@
           body = `<p class="vr-mono">${got}/${tr.T.length} troféus</p><div class="vr-town-troph">${tr.T.map(x => `<div class="vr-town-tro ${x.ok ? "ok" : ""}" title="${esc(x.d)}">${img(x.i)}<b>${esc(x.name)}</b><small>${esc(x.d)}</small><span class="vr-mono">${x.ok ? "conquistado" : x.prog}</span></div>`).join("")}</div>
             <h3 class="vr-h3">Recordes de memória</h3>${recs.length ? `<div class="vr-list">${recs.map(([k, v]) => `<div class="vr-li"><span>${esc(k)}</span><b class="vr-gold">${esc(v)}</b></div>`).join("")}</div>` : `<p class="vr-empty">Seus recordes do Reino da Mente aparecem aqui.</p>`}`;
         } else if (tab === "roupa") {
-          const owned = catalog().filter(c => t.owned[c.id] && fits(c) && c.kind !== "pet");
-          const free = A() ? A().ITEMS.filter(i => i.slot === "body" && !i.price && i.rarity === "comum" && !i.req.boss && (!i.req.fem || isFem())).map(i => freeItem(i.id)) : [];
-          const all = free.concat(owned.filter(c => !free.some(f => f.id === c.id)));
-          const slots = ["body", "head", "hand", "offhand", "cape", "acc", "cor", "mol", "titulo"];
-          body = slots.map(sl => { const its = all.filter(c => c.slot === sl); return its.length ? `<h3 class="vr-h3">${SLOT_N[sl]}</h3><div class="vr-town-ward">${its.map(c => `<button class="vr-town-it ${isOn(c) ? "on" : ""}" data-eq="${esc(c.id)}">${thumb(c)}<b>${esc(c.name)}</b><small>${isOn(c) ? "em uso" : "vestir"}</small></button>`).join("")}</div>` : ""; }).join("")
-            + `<p class="vr-hint">Peças novas: no Mercador (ouro), na Temporada ou trocando fragmentos de traje.</p>` + lookEditor(t.look);
+          body = wardrobe(t) + lookEditor(t.look);
         } else {
           const cos = catalog().filter(c => c.kind === "pet" && t.owned[c.id]);
           body = `<p class="vr-hint">O companheiro anda com você no calabouço. Os cinco primeiros têm um poder; os do Mercador são só visuais.</p>
@@ -394,11 +405,59 @@
         sh.body.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
         sh.body.querySelector("[data-name]").onchange = e => { const v = e.target.value.trim(); if (!v) return; h.name = v.slice(0, 28); VR.save(); VR.emit("hud"); VR.toast("Nome salvo."); };
         sh.body.querySelectorAll("[data-pet]").forEach(b => b.onclick = () => { h.pet = b.dataset.pet; VR.save(); VR.emit("hud"); VR.sfx("click"); draw(); });
+        sh.body.querySelectorAll("[data-wc]").forEach(b => b.onclick = () => { wcat = b.dataset.wc; draw(); });
+        const rnd = sh.body.querySelector("[data-rand]"); if (rnd) rnd.onclick = () => { randomOutfit(t); VR.sfx("brilho"); VR.toast("Visual aleatório aplicado.", "ok"); draw(); };
+        const sv = sh.body.querySelector("[data-osave]"); if (sv) sv.onclick = () => { if ((t.outfits || []).length >= 3) return; (t.outfits = t.outfits || []).push(snapOutfit(t)); VR.save(); VR.sfx("click"); VR.toast("Visual salvo.", "ok"); draw(); };
+        sh.body.querySelectorAll("[data-oap]").forEach(b => b.onclick = () => { applyOutfit(t, t.outfits[+b.dataset.oap]); VR.sfx("click"); VR.toast("Visual aplicado.", "ok"); draw(); });
+        sh.body.querySelectorAll("[data-odel]").forEach(b => b.onclick = () => { t.outfits.splice(+b.dataset.odel, 1); VR.save(); draw(); });
+        sh.body.querySelectorAll("img[data-me]").forEach(im => lookThumb(t.look || DEF_LOOK(), "body").then(u => { if (u) im.src = u; }));
+        sh.body.querySelectorAll("img[data-of]").forEach(im => { const o = t.outfits[+im.dataset.of]; if (o) lookThumb(outfitLook(t, o), "body").then(u => { if (u) im.src = u; }); });
         sh.body.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => { const c = byId(b.dataset.eq) || freeItem(b.dataset.eq); if (c) { equip(c); VR.sfx("click"); draw(); } });
         sh.body.querySelectorAll("[data-look]").forEach(el => el.onclick = () => { const L = t.look || (t.look = DEF_LOOK()), k = el.dataset.look, v = el.dataset.v; L[k] = k === "skin" || k === "eye" ? +v : v; VR.sfx("click"); refreshLook(); draw(); const d = sh.body.querySelector(".vr-town-look"); if (d) d.open = true; });
       };
       draw();
     } });
+  }
+  /* ================= Guarda-roupa: categorias, visual aleatório e conjuntos salvos ================= */
+  let wcat = "body";
+  const FXK = ["aura", "trilha", "luz", "nome", "tema", "mol", "titulo"];
+  function wearable(t) {
+    const owned = catalog().filter(c => t.owned[c.id] && fits(c) && c.kind !== "pet");
+    const free = A() ? A().ITEMS.filter(i => i.slot === "body" && !i.price && i.rarity === "comum" && !i.req.boss && (!i.req.fem || isFem())).map(i => freeItem("eq:" + i.id)) : [];
+    return free.concat(owned.filter(c => !free.some(f => f.ref === c.ref && f.slot === c.slot)));
+  }
+  function snapOutfit(t) {
+    const L = t.look || DEF_LOOK(), fx = {}; FXK.forEach(k => { fx[k] = t.equip[k] || ""; });
+    return { name: "Visual " + ((t.outfits || []).length + 1), eq: Object.assign({}, L.eq), acc: L.acc || "nenhum", body: (L.colors || {}).body, fx };
+  }
+  function outfitLook(t, o) {
+    const L = JSON.parse(JSON.stringify(t.look || DEF_LOOK())); L.eq = Object.assign({}, o.eq); L.acc = o.acc; L.colors = Object.assign({}, L.colors, { body: o.body || (L.colors || {}).body });
+    const A_ = A(), bi = A_ && A_.byId[L.eq.body]; if (bi && bi.req.fem && !isFem()) L.eq.body = "camisa";
+    return L;
+  }
+  function applyOutfit(t, o) {
+    if (!o) return;
+    t.look = outfitLook(t, o);
+    FXK.forEach(k => { const v = o.fx && o.fx[k]; if (v === "" || (v && t.owned[k + ":" + v])) t.equip[k] = v; });
+    refreshLook(); VR.emit("town:equip", { outfit: true });
+  }
+  function randomOutfit(t) {
+    const L = t.look || (t.look = DEF_LOOK()), all = wearable(t), pick = a => a[Math.floor(Math.random() * a.length)];
+    L.eq = L.eq || {}; L.colors = L.colors || {};
+    ["body", "head", "hand", "offhand", "cape"].forEach(sl => { const o = all.filter(c => c.slot === sl); if (!o.length) return; L.eq[sl] = sl !== "body" && Math.random() < 0.25 ? "" : pick(o).ref; });
+    const ac = all.filter(c => c.slot === "acc"); if (ac.length) L.acc = Math.random() < 0.3 ? "nenhum" : pick(ac).ref;
+    const co = all.filter(c => c.slot === "cor"); if (co.length) L.colors.body = pick(co).ref;
+    refreshLook(); VR.emit("town:equip", { random: true });
+  }
+  function wardrobe(t) {
+    const all = wearable(t), cats = CATS.filter(([k]) => k !== "pet" && all.some(c => c.slot === k));
+    if (!cats.some(([k]) => k === wcat)) wcat = (cats[0] || ["body"])[0];
+    const its = all.filter(c => c.slot === wcat), outs = t.outfits || [];
+    return `<div class="vr-town-fit"><img class="vr-town-me" data-me alt="Seu herói vestido"><div><b>Seu visual agora</b><div class="vr-row wrap"><button class="vr-btn sm" data-rand>Aleatório</button><button class="vr-btn sm ghost" data-osave ${outs.length >= 3 ? "disabled" : ""}>Salvar visual (${outs.length}/3)</button></div></div></div>
+      ${outs.length ? `<div class="vr-town-outs">${outs.map((o, i) => `<div class="vr-town-out"><img data-of="${i}" alt=""><b>${esc(o.name)}</b><div class="vr-row"><button class="vr-btn sm" data-oap="${i}">Aplicar</button><button class="vr-btn sm ghost danger-t" data-odel="${i}" aria-label="Apagar ${esc(o.name)}">Apagar</button></div></div>`).join("")}</div>` : ""}
+      ${chips(cats.map(([k, n]) => [k, n, all.filter(c => c.slot === k).length]), wcat, "data-wc")}
+      <div class="vr-town-ward">${its.map(c => `<button class="vr-town-it ${isOn(c) ? "on" : ""}" data-eq="${esc(c.id)}">${thumb(c)}<b>${esc(c.name)}</b><small>${isOn(c) ? "em uso" : "vestir"}</small></button>`).join("")}</div>
+      <p class="vr-hint">Peças novas: no Mercador (Catálogo), na Temporada ou trocando fragmentos de traje. Toque na peça em uso para tirar.</p>`;
   }
   function lookEditor(L) {
     const Ar = A(); if (!Ar || !L) return "";
@@ -412,15 +471,61 @@
       ${pics("hair", "Cabelo", Ar.HAIRS)}
       ${sw("hairColor", "Cor do cabelo", Ar.HAIRC.map((c, i) => [c, c, "Cor " + (i + 1)]))}
       ${pics("eyes", "Expressão", Ar.EYES)}
+      ${sw("eye", "Cor dos olhos", Ar.EYEC.map((c, i) => [i, c, Ar.EYEC_N[i]]))}
       ${fem ? "" : pics("beard", "Barba", Ar.BEARDS)}
       <p class="vr-hint">Grátis e sem XP. Mexer na aparência não é agir: escolha uma vez e volte ao calabouço.</p></details>`;
   }
 
-  /* ================= painel: Mercador ================= */
-  function panelShop() {
-    VR.sheet({ title: "Mercador", eyebrow: "Estoque de hoje · muda amanhã", cls: "full vr-town", render: sh => {
+  /* ================= Arsenal: melhorias permanentes e consumíveis ================= */
+  const UPGS = [
+    { k: "botas", n: "Botas de viagem", ic: "feather", max: 3, p: [100, 200, 350], d: "+10% de velocidade de andar por nível." },
+    { k: "mochila", n: "Mochila do aventureiro", ic: "chest_madeira", max: 2, p: [150, 300], d: "+1 carga diária de poder de classe por nível." },
+    { k: "bussola", n: "Bússola de runas", ic: "map", max: 1, p: [180], d: "Ao entrar num reino, avisa a direção da runa apagada mais próxima." },
+    { k: "cristal", n: "Lanterna de cristal", ic: "crystal", max: 1, p: [300], d: "+0,5 de luz para sempre." }
+  ];
+  const BAGS = [
+    { k: "mapa", n: "Mapa do reino", ic: "map", p: 70, d: "Revela o mapa do reino em que você está." },
+    { k: "retorno", n: "Pergaminho de retorno", ic: "scroll", p: 40, d: "Leva você de volta à entrada do reino." },
+    { k: "chave", n: "Chave mestra", ic: "key", p: 90, d: "Depois de preparada, o próximo baú selado abre sem pergunta." },
+    { k: "elixir", n: "Elixir de foco", ic: "pocao", p: 55, d: "Vida e lanterna cheias de uma vez." }
+  ];
+  const bagN = k => (st().bag || {})[k] | 0;
+  VR.useItem = function (k) {
+    const t = st(), S = VR.S, W = VR.World; t.bag = t.bag || {};
+    if (!BAGS.some(b => b.k === k) || !(t.bag[k] > 0)) return false;
+    if (k === "mapa") { if (!W || !W.m) return false; W.revealAll(); W.reveal(); VR.toast("<b>Mapa do reino</b> aberto: o reino inteiro está desenhado.", "ok"); }
+    else if (k === "retorno") { if (!W || !W.m || !W.m.entry) return false; W.teleport(W.m.entry[0], W.m.entry[1]); VR.toast("<b>Pergaminho de retorno</b>: de volta à entrada do reino.", "ok"); }
+    else if (k === "chave") { if (t.key) { VR.toast("A chave mestra já está preparada.", "warn"); return false; } t.key = true; VR.toast("<b>Chave mestra</b> pronta: o próximo baú selado abre sem pergunta.", "ok"); }
+    else if (k === "elixir") { if (S.hero.oil >= 100 && S.hero.hp >= VR.maxHp()) { VR.toast("Você já está com tudo cheio.", "warn"); return false; } S.hero.oil = 100; VR.heal(VR.maxHp()); VR.sfx("brilho"); VR.toast("<b>Elixir de foco</b>: vida e lanterna cheias.", "ok"); }
+    t.bag[k]--; VR.save(); VR.emit("hud"); VR.emit("town:use", { k });
+    return true;
+  };
+  /* Bússola de runas: ao entrar num reino, diz onde está a runa apagada mais próxima */
+  const DIR8 = ["a leste", "a sudeste", "ao sul", "a sudoeste", "a oeste", "a noroeste", "ao norte", "a nordeste"];
+  VR.on("enter", () => {
+    if (!VR.upg("bussola")) return;
+    setTimeout(() => {
+      try {
+        const W = VR.World; if (!W || !W.m || !W.st) return;
+        const runes = W.m.ents.filter(e => e.t === "rune" && !(W.st.runes[e.id] && W.st.runes[e.id].ok));
+        if (!runes.length) { VR.toast("<b>Bússola:</b> todas as runas deste reino já estão acesas.", "ok"); return; }
+        let best = null, bd = 1e9;
+        runes.forEach(e => { const d = Math.hypot(e.x - W.hx, e.y - W.hy); if (d < bd) { bd = d; best = e; } });
+        const a = Math.atan2(best.y - W.hy, best.x - W.hx), k = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8;
+        VR.toast(`<b>Bússola:</b> a runa apagada mais próxima fica ${DIR8[k]}, a uns ${Math.max(1, Math.round(bd))} passos.`, "ok");
+      } catch (e) {}
+    }, 700);
+  });
+
+  /* ================= painel: Mercador (Balcão · Catálogo · Arsenal) ================= */
+  let scat = "body";
+  const chips = (list, cur, attr) => `<div class="vr-town-chips">${list.map(([k, n, c]) => `<button class="vr-town-chip ${cur === k ? "on" : ""}" ${attr}="${k}">${n}${c != null ? `<small>${c}</small>` : ""}</button>`).join("")}</div>`;
+  function panelShop(tab) {
+    tab = tab === "catalogo" || tab === "arsenal" ? tab : "balcao";
+    VR.sheet({ title: "Mercador", eyebrow: "Balcão do dia · catálogo · arsenal", cls: "full vr-town", render: sh => {
       const draw = () => {
         const t = st(), sk = stock(), S = VR.S, lvl = S.hero.lvl, tl = t.torch || 0;
+        t.upg = t.upg || {}; t.bag = t.bag || {};
         const line = LINES_M[U.hash(U.dk()) % LINES_M.length];
         const fullHp = S.hero.oil >= 100 && S.hero.hp >= VR.maxHp();
         const staples = [
@@ -428,23 +533,52 @@
           { k: "pocao", ic: "pocao", n: "Óleo e poção", d: "Lanterna cheia e +30 de vida.", p: 25, off: fullHp ? "Já está cheio" : "" },
           { k: "tocha", ic: "torch", n: tl < 3 ? `Tocha melhor (nível ${tl + 1})` : "Tocha melhor", d: tl < 3 ? `+0,3 de luz para sempre. Você tem ${tl}/3.` : "Sua tocha já está no máximo (3/3).", p: TORCH[tl] || 0, off: tl >= 3 ? "Máximo" : "" }
         ];
-        const card = (c, cur) => {
-          const own = !!t.owned[c.id], lock = c.lvl && c.lvl > lvl, price = cur === "frag" ? c.frag : c.price;
-          return `<div class="vr-town-ware ${own ? "own" : ""}">${dressable(c) ? `<button class="vr-town-pv" data-prev="${esc(c.id)}" aria-label="Ver no herói">${thumb(c)}</button>` : thumb(c)}<div><b>${esc(c.name)}</b><small>${SLOT_N[c.slot]} · <span class="vr-town-rar ${c.rar}">${RAR_N[c.rar] || ""}</span>${c.kind === "cor" ? " · tinge camiseta, moletom e regata" : ""}${c.kind === "pet" ? " · só visual" : ""}</small></div>
-            ${own ? `<button class="vr-btn sm ghost" data-wear="${esc(c.id)}">${isOn(c) ? "Em uso" : "Vestir"}</button>` : lock ? `<span class="vr-pill mid">nível ${c.lvl}</span>` : `<button class="vr-btn sm" data-buy="${esc(c.id)}" data-cur="${cur}">${img(cur === "frag" ? "gem" : "coin", "vr-town-ic")}${price}</button>`}</div>`;
+        const card = c => {
+          const own = !!t.owned[c.id], lock = c.lvl && c.lvl > lvl, deal = isDeal(c), price = c.rare ? c.frag : priceOf(c);
+          return `<div class="vr-town-ware ${own ? "own" : ""}">${dressable(c) ? `<button class="vr-town-pv" data-prev="${esc(c.id)}" aria-label="Ver no herói">${thumb(c)}</button>` : thumb(c)}<div><b>${esc(c.name)}</b><small>${SLOT_N[c.slot]} · <span class="vr-town-rar ${c.rar}">${RAR_N[c.rar] || ""}</span>${deal && !own ? ` · <span class="vr-town-deal">-20% hoje</span>` : ""}${c.kind === "cor" ? " · tinge camiseta, moletom e regata" : ""}${c.kind === "pet" ? " · só visual" : ""}</small></div>
+            ${own ? `<button class="vr-btn sm ghost" data-wear="${esc(c.id)}">${isOn(c) ? "Em uso" : "Vestir"}</button>` : lock ? `<span class="vr-pill mid">nível ${c.lvl}</span>` : `<button class="vr-btn sm" data-buy="${esc(c.id)}">${img(c.rare ? "gem" : "coin", "vr-town-ic")}${price}</button>`}</div>`;
         };
-        sh.set(`<div class="vr-town-npc"><div class="vr-town-npc-a"></div><div><p class="vr-say">“${esc(line)}”</p>${wallet()}</div></div>
-          <h3 class="vr-h3">Sempre no balcão</h3>
+        let body = "";
+        if (tab === "balcao") {
+          body = `<h3 class="vr-h3">Sempre no balcão</h3>
           <div class="vr-town-wares">${staples.map(s => `<div class="vr-town-ware">${img(s.ic, "vr-town-thumb")}<div><b>${esc(s.n)}</b><small>${esc(s.d)}</small></div>${s.off ? `<span class="vr-pill mid">${esc(s.off)}</span>` : `<button class="vr-btn sm" data-staple="${s.k}">${img("coin", "vr-town-ic")}${s.p}</button>`}</div>`).join("")}</div>
-          <h3 class="vr-h3">Vitrine de hoje</h3>
-          ${sk.cos.length ? `<div class="vr-town-wares">${sk.cos.map(id => byId(id)).filter(Boolean).map(c => card(c, "ouro")).join("")}</div>` : `<p class="vr-empty">Você já tem tudo o que eu vendo. Respeito.</p>`}
+          <h3 class="vr-h3">Vitrine de hoje <small class="vr-mono">20% de desconto · muda amanhã</small></h3>
+          ${sk.cos.length ? `<div class="vr-town-wares">${sk.cos.map(id => byId(id)).filter(Boolean).map(card).join("")}</div>` : `<p class="vr-empty">Você já tem tudo o que eu vendo. Respeito.</p>`}
           <h3 class="vr-h3">Troca de fragmentos</h3>
-          <p class="vr-hint">Fragmentos de traje saem dos baús-surpresa, depois de ações reais. Peças épicas e lendárias só por aqui ou na Temporada.</p>
-          ${sk.rare.length ? `<div class="vr-town-wares">${sk.rare.map(id => byId(id)).filter(Boolean).map(c => card(c, "frag")).join("")}</div>` : `<p class="vr-empty">Nada raro hoje.</p>`}
+          <p class="vr-hint">Fragmentos de traje saem dos baús-surpresa, depois de ações reais. Peças épicas e lendárias de traje só por aqui ou na Temporada.</p>
+          ${sk.rare.length ? `<div class="vr-town-wares">${sk.rare.map(id => byId(id)).filter(Boolean).map(card).join("")}</div>` : `<p class="vr-empty">Nada raro hoje.</p>`}`;
+        } else if (tab === "catalogo") {
+          const all = catalog().filter(c => fits(c)), cnt = k => all.filter(c => c.slot === k).length;
+          const list = all.filter(c => c.slot === scat).sort((a, b) => (a.rare - b.rare) || ((a.rare ? a.frag : a.price) - (b.rare ? b.frag : b.price)));
+          const have = list.filter(c => t.owned[c.id]).length;
+          body = `<p class="vr-hint">Tudo o que o Mercador vende, a qualquer hora e sem sorteio. Escolha uma categoria.</p>
+          ${chips(CATS.filter(([k]) => cnt(k)).map(([k, n]) => [k, n, cnt(k)]), scat, "data-cat")}
+          <p class="vr-mono">${esc(SLOT_N[scat])} · você tem ${have}/${list.length}</p>
+          <div class="vr-town-wares">${list.map(card).join("")}</div>`;
+        } else {
+          body = `<p class="vr-hint">Melhorias que ficam e itens de uma vez para usar no mapa. Nada aqui dá XP: só facilita o caminho.</p>
+          <h3 class="vr-h3">Melhorias permanentes</h3>
+          <div class="vr-town-wares">${UPGS.map(u => {
+            const n = VR.upg(u.k), max = n >= u.max;
+            return `<div class="vr-town-ware">${img(u.ic, "vr-town-thumb")}<div><b>${esc(u.n)} <span class="vr-mono">${n}/${u.max}</span></b><small>${esc(u.d)}</small></div>${max ? `<span class="vr-pill ok">Máximo</span>` : `<button class="vr-btn sm" data-upg="${u.k}">${img("coin", "vr-town-ic")}${u.p[n]}</button>`}</div>`;
+          }).join("")}</div>
+          <h3 class="vr-h3">Para usar no mapa</h3>
+          <div class="vr-town-wares">${BAGS.map(b => {
+            const q = bagN(b.k), armed = b.k === "chave" && t.key;
+            return `<div class="vr-town-ware">${img(b.ic, "vr-town-thumb")}<div><b>${esc(b.n)} <span class="vr-mono">x${q}</span></b><small>${esc(b.d)}${armed ? " Preparada agora." : ""}</small></div>
+              <div class="vr-town-btns">${q > 0 ? `<button class="vr-btn sm ghost" data-use="${b.k}">Usar</button>` : ""}<button class="vr-btn sm" data-bag="${b.k}">${img("coin", "vr-town-ic")}${b.p}</button></div></div>`;
+          }).join("")}</div>
+          <p class="vr-hint">O escudo de sequência fica no Balcão.</p>`;
+        }
+        sh.set(`<div class="vr-town-npc"><div class="vr-town-npc-a"></div><div><p class="vr-say">“${esc(line)}”</p>${wallet()}</div></div>
+          ${tabs([["balcao", "Balcão"], ["catalogo", "Catálogo"], ["arsenal", "Arsenal"]], tab)}
+          ${body}
           <p class="vr-hint">Só ouro do jogo. Nada aqui custa dinheiro de verdade, e nada some: o que não comprar hoje pode voltar outro dia.</p>
           ${nav([["heroi", "Herói", "helm"], ["temporada", "Temporada", "medal"]])}`);
         sh.body.querySelector(".vr-town-npc-a").appendChild(tileArt("golden_statue", 72));
         hydrate(sh.body);
+        sh.body.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
+        sh.body.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { scat = b.dataset.cat; draw(); });
         sh.body.querySelectorAll("[data-prev]").forEach(b => b.onclick = () => preview(byId(b.dataset.prev), draw));
         bindNav(sh);
         sh.body.querySelectorAll("[data-staple]").forEach(b => b.onclick = () => {
@@ -454,14 +588,22 @@
           if (k === "tocha") t.torch = Math.min(3, (t.torch || 0) + 1);
           VR.save(); VR.emit("hud"); VR.emit("town:buy", { id: k, price: s.p, cur: "ouro" }); VR.toast("Comprado: <b>" + esc(s.n) + "</b>.", "ok"); draw();
         });
-        sh.body.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => {
-          const c = byId(b.dataset.buy); if (!c || t.owned[c.id]) return;
-          if (b.dataset.cur === "frag") { if (frags() < c.frag) { VR.toast(`Faltam ${c.frag - frags()} fragmento(s). Eles saem dos baús-surpresa.`, "warn"); VR.sfx("erro"); return; } VR.S.loot.tokens -= c.frag; VR.sfx("brilho"); }
-          else if (!pay(c.price, c.name)) return;
-          grant(c.id); VR.save(); VR.emit("hud"); VR.emit("town:buy", { id: c.id, price: b.dataset.cur === "frag" ? c.frag : c.price, cur: b.dataset.cur });
-          VR.toast(`<b>${esc(c.name)}</b> é seu. Vista aqui ou no Quarto do Herói.`, "ok"); draw();
-        });
+        sh.body.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => { if (buy(byId(b.dataset.buy))) draw(); });
         sh.body.querySelectorAll("[data-wear]").forEach(b => b.onclick = () => { const c = byId(b.dataset.wear); if (c && !isOn(c)) { equip(c); VR.toast("Pronto, em uso."); draw(); } });
+        sh.body.querySelectorAll("[data-upg]").forEach(b => b.onclick = () => {
+          const u = UPGS.find(x => x.k === b.dataset.upg), n = VR.upg(u.k); if (!u || n >= u.max || !pay(u.p[n], u.n)) return;
+          t.upg[u.k] = n + 1; VR.save(); VR.emit("hud"); VR.emit("town:buy", { id: "upg:" + u.k, price: u.p[n], cur: "ouro" });
+          VR.toast(`<b>${esc(u.n)}</b> no nível ${n + 1}.`, "ok"); draw();
+        });
+        sh.body.querySelectorAll("[data-bag]").forEach(b => b.onclick = () => {
+          const it = BAGS.find(x => x.k === b.dataset.bag); if (!it || !pay(it.p, it.n)) return;
+          t.bag[it.k] = bagN(it.k) + 1; VR.save(); VR.emit("hud"); VR.emit("town:buy", { id: "bag:" + it.k, price: it.p, cur: "ouro" });
+          VR.toast("Comprado: <b>" + esc(it.n) + "</b>.", "ok"); draw();
+        });
+        sh.body.querySelectorAll("[data-use]").forEach(b => b.onclick = () => {
+          const k = b.dataset.use;
+          if (VR.useItem(k)) { if (k === "mapa" || k === "retorno") VR.closeAll(); else draw(); }
+        });
       };
       draw();
     } });
@@ -778,7 +920,7 @@
 
   /* ================= registros ================= */
   VR.registerPanel("heroi", { title: "Herói", desc: "Atributos, troféus, guarda-roupa e companheiro", icon: "helm", group: "cidade", open: a => panelHero(a) });
-  VR.registerPanel("loja", { title: "Mercador", desc: "Estoque do dia: escudos, tocha, cosméticos", icon: "coin", group: "cidade", open: () => panelShop() });
+  VR.registerPanel("loja", { title: "Mercador", desc: "Balcão do dia, catálogo completo e arsenal", icon: "coin", group: "cidade", open: a => panelShop(a) });
   VR.registerPanel("temporada", { title: "Temporada", desc: "Capítulo da semana e passe sem prazo", icon: "medal", group: "cidade", open: () => panelSeason() });
   VR.registerPanel("progresso", { title: "Meu progresso", desc: "Resultados reais: 5/7, páginas, questões, sono", icon: "telescope", group: "cidade", open: a => panelProgress(a) });
   VR.registerPanel("ajustes", { title: "Guardião do Sono", desc: "Sono, tom do Reflexo, backup", icon: "torch", group: "cidade", open: () => panelSettings() });

@@ -479,7 +479,7 @@
     if (im.complete && im.naturalWidth) { if (nev) ctx.globalAlpha = 0.45 + (red ? 0 : Math.sin(t * 1.5 + e.y) * 0.12); ctx.drawImage(im, cx - s / 2, dy + T - s + bob, s, s); ctx.globalAlpha = 1; }
     const top = dy + T - s + bob;
     if (!nev) { const bw = T, mx = maxHp(d), p = mx ? hpLeft(d) / mx : 1; ctx.fillStyle = "rgba(16,23,37,.9)"; ctx.fillRect(cx - bw / 2, top - 7, bw, 5); ctx.fillStyle = rk >= 3 ? "#ff5a5a" : VR.areaOf(d.area).color; ctx.fillRect(cx - bw / 2, top - 7, bw * p, 5); }
-    if (Math.abs(e.x - w.hx) + Math.abs(e.y - w.hy) < 7) { const nm = rk >= 2 ? epithet(d) : d.title, txt = (rk ? "✦".repeat(Math.min(4, rk)) + " " : nev ? "~ " : "") + (nm.length > 26 ? nm.slice(0, 25) + "…" : nm); w.label(ctx, txt, cx, top - 9, rk >= 2 ? "#E97878" : nev ? "#9fb0c8" : "#F3EFDF", T); }
+    if (Math.abs(e.x - w.hx) + Math.abs(e.y - w.hy) < 4) { const nm = rk >= 2 ? epithet(d) : d.title, txt = (rk ? "✦".repeat(Math.min(4, rk)) + " " : nev ? "~ " : "") + (nm.length > 26 ? nm.slice(0, 25) + "…" : nm); w.label(ctx, txt, cx, top - 9, rk >= 2 ? "#E97878" : nev ? "#9fb0c8" : "#F3EFDF", T); }
   });
   VR.onInteract("duty", e => openCombat(e.did));
 

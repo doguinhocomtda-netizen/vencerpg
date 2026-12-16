@@ -12,7 +12,9 @@
     const S = VR.S, h = S.hero, el = U.$("#hud"); if (!el || !W.m) return;
     const max = VR.maxHp();
     U.$("#hName").textContent = h.name || "Herói";
-    U.$("#hLvl").textContent = "Nv " + h.lvl + " · " + h.title;
+    const cls = VR.Powers && VR.Powers.cls ? VR.Powers.cls() : null;
+    U.$("#hLvl").textContent = "Nv " + h.lvl + " · " + (cls ? cls.name : h.title);
+    const av = U.$("#hAv"); if (av && (!av.firstChild || av._v !== VR._lookV)) { av._v = VR._lookV; av.innerHTML = ""; av.appendChild(VR.portrait("hero", 52)); }
     U.$("#hHp").style.width = (100 * h.hp / max) + "%"; U.$("#hHpT").textContent = h.hp + "/" + max;
     U.$("#hOil").style.width = h.oil + "%";
     U.$("#hXp").style.width = (100 * h.xp / VR.xpNeed(h.lvl)) + "%";
@@ -34,9 +36,17 @@
     else if (due) tip = `${due} carta(s) pedem revisão. O Reflexo está esperando.`;
     else if (marks) tip = `${marks} ponto(s) de retorno neste reino.`;
     else tip = "O portal está aberto. Siga para o próximo reino quando quiser.";
-    U.$("#hTip").textContent = tip;
+    questSet(tip);
     const pd = U.$("#hDue"); pd.textContent = due; pd.hidden = !due;
   }
+  /* objetivo do momento: pílula de 1 linha; recolhe sozinha depois de 7 s; toque abre/fecha */
+  let qT = 0, qLast = "";
+  function questSet(tip) {
+    const q = U.$("#hQuest"); if (!q) return;
+    U.$("#hTip").textContent = tip;
+    if (tip !== qLast) { qLast = tip; q.classList.remove("mini"); q.classList.add("pulse"); clearTimeout(qT); qT = setTimeout(() => { if (!q.classList.contains("open")) q.classList.add("mini"); q.classList.remove("pulse"); }, 7000); }
+  }
+  VR.questSet = questSet;
   VR.on("hud", hud); VR.on("action", () => setTimeout(hud, 50));
 
   /* minimapa (área ao redor) */
@@ -76,6 +86,33 @@
     b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
     hud();
   });
+  /* botão de ação contextual: aparece só com algo ao alcance */
+  const ACT_N = { rune: ["Runa", "Lembrar", "crystal"], chest: ["Baú", "Abrir", "chest_madeira"], fountain: ["Fonte", "Beber", "pocao"], shrine: ["Santuário", "Entrar", "holy"], portal: ["Portal", "Atravessar", "map"], station: ["Lugar", "Entrar", "holy"], npc: ["Personagem", "Falar", "mirror"], friend: ["Amigo", "Falar", "holy"], villain: ["Vilão", "Enfrentar", "bomba"], duty: ["Dever", "Atacar", "sword"], locus: ["Lócus", "Visitar", "key"], ankinpc: ["Carta", "Responder", "book"], "reflexo-echo": ["Eco do Reflexo", "Tocar", "mirror"] };
+  function actName(e) {
+    try {
+      if (e.t === "villain") return e.v.name;
+      if (e.t === "duty") return (e.d && e.d.title) || "Dever";
+      if (e.t === "npc") return (VR.NPCS[e.npc] || {}).name || "";
+      if (e.t === "friend") return e.f.name;
+      if (e.t === "shrine") return ((VR.SHRINES || []).find(x => x.id === e.shrine) || {}).name || "";
+      if (e.t === "station") return ((VR.STATIONS || []).find(x => x.id === e.station) || {}).name || "";
+      if (e.t === "chest") return W.st.chests[e.id] ? "Baú vazio" : ["Baú de madeira", "Baú de prata", "Baú selado"][e.tier || 0];
+      if (e.t === "portal") return VR.portalOpen(W.idx) ? "Portal aberto" : "Portal selado";
+      if (e.t === "ankinpc") return (e.n && e.n.name) || "Carta do baralho";
+    } catch (err) {}
+    return "";
+  }
+  function actBtn(e) {
+    const b = U.$("#hAct"); if (!b) return;
+    if (!e || VR.sheets()) { b.hidden = true; return; }
+    const n = ACT_N[e.t] || ["", "Interagir", "scroll"];
+    b.hidden = false; b.className = "hud-act" + (e.t === "villain" || e.t === "duty" ? " foe" : "");
+    const im = b.querySelector("img"), src = e.t === "villain" ? U.url("assets/px/bosses/" + e.v.sprite + ".webp") : U.url("assets/px/icons/" + n[2] + ".webp");
+    if (im.getAttribute("src") !== src) im.src = src;
+    b.querySelector("small").textContent = n[1] + (n[0] ? " · " + n[0] : "");
+    b.querySelector("b").textContent = actName(e) || n[0];
+  }
+  VR.on("near", actBtn); VR.on("sheets", () => actBtn(W.near));
   VR.on("hurt", () => { const f = U.$("#hurtFx"); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); });
 
   /* ================= INTERAÇÕES ================= */
@@ -95,11 +132,12 @@
     }
   });
 
+  VR.openChest = e => openChest(e);
   function openChest(e) {
     const st = W.st; if (st.chests[e.id]) { VR.toast("Baú vazio."); return; }
     const give = () => {
       st.chests[e.id] = Date.now(); VR.S.stats.chests++;
-      const gold = Math.round(([12, 28, 70][e.tier || 0] + Math.floor(Math.random() * 10)) * (VR.S.hero.pet === "raposa" ? 1.2 : 1));
+      const gold = Math.round(([12, 28, 70][e.tier || 0] + Math.floor(Math.random() * 10)) * (VR.S.hero.pet === "raposa" ? 1.2 : 1) * (VR.goldMul ? VR.goldMul() : 1));
       VR.coins(gold, "Baú");
       let extra = "";
       const r = Math.random();
@@ -110,7 +148,8 @@
       VR.toast(`Baú aberto: <b>${gold} de ouro</b>${extra ? " e " + extra : ""}.`);
       VR.save(); hud();
     };
-    if (e.tier === 2) {
+    if (e.tier === 2 && VR.hasMasterKey && VR.hasMasterKey()) { VR.useMasterKey(); VR.toast("A chave-mestra abriu o selo."); give(); return; }
+    if (e.tier === 2 && !e.force) {
       const sh = VR.sheet({ title: "Baú selado", eyebrow: "Responda para abrir", cls: "rune" });
       VR.recall(sh.body, VR.pickCard()).then(r => { sh.close(true); if (r.g > 0) { VR.S.stats.ok++; VR.today().ok++; give(); } else VR.toast("O selo resistiu. Tente outra hora."); });
     } else give();
@@ -644,12 +683,12 @@
           <div class="vr-story-f"><div><b>VENCERPG</b><small>CAMINHO DA LEMBRANÇA</small></div>${k === 3 ? `<button class="vr-btn" data-next>${replay ? "Voltar ao jogo" : "Entrar no calabouço"} →</button>` : `<span class="vr-chip">${esc(sc.chip)}</span>`}</div></div>`;
         const art = el.querySelector(".vr-story-art"); art.appendChild(sceneCanvas(sc, Math.min(window.innerWidth, 480), Math.min(window.innerHeight, 860)));
         el.querySelector("[data-tap]").onclick = e => { if (e.target.closest("[data-next]")) return; if (k < 3) story(k + 1); };
-        const nx = el.querySelector("[data-next]"); if (nx) nx.onclick = () => replay ? finish() : setup();
+        const nx = el.querySelector("[data-next]"); if (nx) nx.onclick = () => replay ? finish() : (VR.Quiz && !VR.S.profile ? VR.Quiz.run(el).then(() => setup()) : setup());
       };
       const setup = () => {
         const dh = VR.Dojo.hero();
         const sug = VR.suggestions().filter(s => !s.ref);
-        const pre = new Set(["Sentinela da Crase", "Hidra da Teoria do Crime"]);
+        const pre = new Set(["Sentinela da Crase", "Hidra da Teoria do Crime"]); sug.forEach((s, k) => { if (s.fromProfile && k < 2) pre.add(s.name); });
         el.innerHTML = `<div class="vr-setup"><span class="vr-eyebrow"><i></i>Antes de entrar</span><h2>Quem entra no calabouço?</h2>
           <label class="vr-f"><span>Nome do herói</span><input data-name value="${esc((dh && dh.name) || VR.S.hero.name || "")}" placeholder="Seu nome de herói"></label>
           <label class="vr-f"><span>Como o Reflexo (sua face oculta) fala com você?</span><select data-tone><option value="acolhedor">Acolhedor: mostra o que falta, sem bronca</option><option value="provocador">Provocador: te cutuca</option><option value="tatico">Tático: direto ao ponto</option><option value="silencio">Silêncio: só fala quando você chama</option></select></label>
@@ -674,6 +713,11 @@
   VR.bindHud = function () {
     U.$$("[data-panel]").forEach(b => b.onclick = () => openPanel(b.dataset.panel));
     U.$("#mini").onclick = () => openPanel("mapa");
+    const mt = U.$("#hMiniT"), miniOff = () => !!(VR.S.ui && VR.S.ui.miniOff);
+    const applyMini = () => { document.body.classList.toggle("mini-off", miniOff()); mt.classList.toggle("on", !miniOff()); };
+    mt.onclick = () => { VR.S.ui = VR.S.ui || {}; VR.S.ui.miniOff = !miniOff(); VR.save(); applyMini(); }; applyMini();
+    const q = U.$("#hQuest"); q.onclick = () => { if (q.classList.contains("mini")) { q.classList.remove("mini"); q.classList.add("open"); } else q.classList.toggle("open"); clearTimeout(q._t); q._t = setTimeout(() => { q.classList.remove("open"); q.classList.add("mini"); }, 9000); };
+    U.$("#hAct").onclick = () => { if (!W.actNear()) U.$("#hAct").hidden = true; };
     U.$("#hArrow").onclick = () => openPanel("viloes");
     U.$("#hDue").onclick = () => openPanel("grimorio");
     // D-pad
@@ -683,12 +727,7 @@
       const up = () => { W.release(d); b.classList.remove("on"); };
       b.addEventListener("pointerdown", down); b.addEventListener("pointerup", up); b.addEventListener("pointerleave", up); b.addEventListener("pointercancel", up);
     });
-    U.$("[data-act]").onclick = () => {
-      const D = [[0, 1], [-1, 0], [1, 0], [0, -1]];
-      let e = null; const [dx, dy] = D[W.dir]; e = W.ents.get((W.hy + dy) * W.m.W + W.hx + dx);
-      if (!e) D.some(([a, b]) => (e = W.ents.get((W.hy + b) * W.m.W + W.hx + a)));
-      if (e) W.interact(e); else VR.toast("Nada para interagir aqui. Encoste numa runa, baú ou personagem.");
-    };
+    U.$("[data-act]").onclick = () => { if (!W.actNear()) VR.toast("Nada ao alcance. Pare em cima ou ao lado de uma runa, baú, vilão ou personagem."); };
     const dp = VR.S.settings.dpad, touch = dp === "sempre" ? true : dp === "nunca" ? false : matchMedia("(pointer: coarse)").matches;
     document.body.classList.toggle("touch", touch);
     document.body.classList.toggle("reduce", !!VR.S.settings.reduce);
