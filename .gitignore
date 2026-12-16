@@ -6,5 +6,5 @@ android-project/build/
 *.jks
 tmp*/
 .superpowers/
-www/
-ios/
+/www/
+/ios/
