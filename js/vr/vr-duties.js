@@ -44,7 +44,7 @@
     { type: "monstro", verb: "Fazer", obj: "10 questões de crase", anchor: "13:30", area: "estudo", proof: "questoes", target: 10, size: "medio", min: "fazer 1 questão" },
     { type: "monstro", verb: "Calçar", obj: "o tênis e correr 15 min", anchor: "ao acordar", area: "corpo", proof: "minutos", target: 15, size: "medio", min: "calçar o tênis e sair na porta" },
     { type: "monstro", verb: "Treinar", obj: "barra: 3 séries", anchor: "depois do café", area: "corpo", proof: "check", target: 1, size: "pequeno", min: "1 série de barra" },
-    { type: "monstro", verb: "Revisar", obj: "1 página do TCC", anchor: "12:30", area: "projetos", proof: "paginas", target: 1, size: "pequeno", min: "abrir o arquivo e ler 1 parágrafo" },
+    { type: "monstro", verb: "Revisar", obj: "1 página do projeto", anchor: "12:30", area: "projetos", proof: "paginas", target: 1, size: "pequeno", min: "abrir o arquivo e ler 1 parágrafo" },
     { type: "monstro", verb: "Marcar", obj: "consulta com a psiquiatra", anchor: "depois do café", area: "saude", proof: "check", target: 1, size: "pequeno", min: "achar o número da clínica" },
     { type: "habito", verb: "Tomar", obj: "os remédios no horário", anchor: "08:00 · 09:00 · 13:00", area: "saude", proof: "check", target: 1, size: "pequeno", min: "tomar o próximo do horário", days: [0, 1, 2, 3, 4, 5, 6] },
     { type: "monstro", verb: "Levar", obj: "a vó/vô à consulta", anchor: "no horário marcado", area: "familia", proof: "check", target: 1, size: "medio", min: "separar documentos e cartão" },
@@ -66,7 +66,7 @@
   const ANCHOR_END = /\s*,?\s*\b((?:logo\s+)?(?:depois|ap[oó]s|antes)\s+[^,.;]+|ao\s+(?:acordar|levantar|chegar|sair|voltar|terminar|deitar|almo[çc]ar|jantar)[^,.;]*|assim\s+que\s+[^,.;]+|de\s+manh[ãa]|[àa]\s+tarde|[àa]\s+noite|hoje\s+cedo|no\s+hor[aá]rio(?:\s+marcado)?)\s*$/i;
   const ANCHOR_START = /^((?:logo\s+)?(?:depois|ap[oó]s|antes|ao|assim que)\s+[^,]+),\s*(.+)$/i;
   const AREA_KW = [
-    ["familia", /\bvo\b|\bavo|\bavos\b|\bmae\b|\bpainho\b|\bpai\b|\btia\b|\birmao\b|\bigor\b|familia/],
+    ["familia", /\bvo\b|\bavo|\bavos\b|\bmae\b|\bpai\b|\btia\b|\birmao\b|familia/],
     ["saude", /consulta|medic|psiquiat|remedi|dentist|exame|\bdormir\b|\bsono\b|terapia|endocrin|dermato|urolog|vacina|farmacia|clinica|dentista/],
     ["projetos", /\btcc\b|projeto|\bvideo|\bapp\b|artigo|orientador|monografia|canal/],
     ["mente", /palacio|numeros|memoriz|\bpao\b|baralho|xadrez|digitos/],

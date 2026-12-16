@@ -132,8 +132,34 @@
     }
   };
 
-  /* sugestões feitas para você (edital PMAL/CBMAL, pontos fracos, TAF, TCC, memória) */
+  /* sugestões de vilões: genéricas para qualquer jogador; o pacote "pmal" (edital PMAL/CBMAL) liga nos Ajustes */
+  const GENERIC = [
+    { name: "Sentinela da Crase", sprite: "sphinx", tag: "Português", kind: "cartas", power: 3, days: 4, desc: "Guarda o acento grave e a regência. Cai com cartas certas sem olhar.", weak: "crase, regência e concordância" },
+    { name: "Esfinge dos Números", sprite: "orb_eyes", tag: "Matemática", kind: "cartas", power: 4, days: 6, desc: "Faz perguntas de cálculo. Só passa quem lembra a fórmula sem consultar.", weak: "porcentagem, razão e proporção" },
+    { name: "Quimera da Redação", sprite: "eastern_dragon", tag: "Redação", kind: "missao", power: 3, days: 5, cfg: { minutes: 25, recall: false, task: "Escrever 1 parágrafo (introdução ou argumento) e reler em voz alta" }, desc: "Tem três cabeças: tese, argumento e conclusão.", weak: "um parágrafo por dia" },
+    { name: "Titã do Conteúdo Atrasado", sprite: "titan", tag: "Estudo", kind: "missao", power: 4, days: 6, cfg: { minutes: 25, recall: true, task: "Um bloco no assunto mais atrasado e recordar 3 pontos sem olhar" }, desc: "Cresce com cada aula que você pulou.", weak: "blocos curtos e recordação" },
+    { name: "Golem do Sofá", sprite: "golem", tag: "Corpo", kind: "missao", power: 3, days: 3, cfg: { minutes: 20, recall: false, task: "20 minutos de exercício: caminhada, corrida ou treino em casa" }, desc: "Parado, ele fica mais forte.", weak: "só calçar o tênis" },
+    { name: "Espectro do Projeto Parado", sprite: "reaper", tag: "Projeto", kind: "missao", power: 2, days: 5, cfg: { minutes: 30, recall: true, task: "Avançar 1 parte do projeto parado (trabalho, TCC, artigo)" }, desc: "Mora no arquivo que você não abre há dias.", weak: "abrir o arquivo e escrever 3 linhas" },
+    { name: "Olho Que Tudo Conta", sprite: "orb_eyes", tag: "Memória", kind: "numeros", power: 3, days: 3, cfg: { digits: 40, secs: 120 }, desc: "Memorize 40 dígitos em 2 minutos e recite.", weak: "imagens para os números" },
+    { name: "Guardião da Rota", sprite: "spectre", tag: "Memória", kind: "loci", power: 3, days: 4, desc: "Percorra seu palácio sem errar a ordem.", weak: "rever a rota antes de dormir" }
+  ];
+  VR.goals = () => {
+    const st = VR.S.settings;
+    if (!Array.isArray(st.goals)) { // saves de antes da 2.4.1: mantém as provas do dono original
+      const old = !!VR.S.onboarded;
+      st.goals = old ? [{ name: "PMAL", date: "2027-01-17" }, { name: "CBMAL", date: "2027-01-24" }] : [];
+      st.pack = old ? "pmal" : "";
+    }
+    return st.goals.filter(g => g && g.name && /^\d{4}-\d{2}-\d{2}$/.test(g.date || ""));
+  };
   VR.suggestions = function () {
+    VR.goals();
+    if (VR.S.settings.pack !== "pmal") {
+      const have0 = new Set(VR.S.villains.filter(v => v.status !== "derrotado").map(v => v.name));
+      const l0 = GENERIC.map(s => Object.assign({}, s, { cfg: s.cfg ? Object.assign({}, s.cfg) : undefined }));
+      VR.Dojo.bosses().slice(0, 6).forEach(b => { if (!VR.S.villains.some(v => v.ref === "dojo:" + b.id)) l0.push({ name: b.name || "Chefe do Dojo", sprite: (window.Art && Art.monKey ? Art.monKey(b) : "golem"), tag: b.area || "Geral", kind: "cartas", power: 4, days: 5, ref: "dojo:" + b.id, desc: "Trazido do Dojo." }); });
+      return l0.filter(s => !have0.has(s.name));
+    }
     const D = (n, d) => Date.now() + d * DAY;
     const list = [
       { name: "Sentinela da Crase", sprite: "sphinx", tag: "Português", kind: "cartas", power: 3, days: 4, desc: "Guarda o acento grave. Ataca quem não sabe a regência.", weak: "regência + crase", line: "À ou a? Você hesita, eu ataco." },
@@ -176,8 +202,11 @@
     };
   };
   VR.week = W;
-  const PMAL = new Date("2027-01-17T08:00:00-03:00").getTime(), CBMAL = new Date("2027-01-24T08:00:00-03:00").getTime();
-  VR.countdown = () => ({ pmal: Math.ceil((PMAL - Date.now()) / DAY), cbmal: Math.ceil((CBMAL - Date.now()) / DAY) });
+  /* contagem para as provas/metas do jogador (Ajustes); pmal/cbmal = 1ª e 2ª, por compatibilidade */
+  VR.countdown = () => {
+    const list = VR.goals().map(g => ({ name: g.name, days: Math.ceil((new Date(g.date + "T08:00:00").getTime() - Date.now()) / DAY) })).filter(g => g.days > 0).sort((a, b) => a.days - b.days);
+    return { list, pmal: list[0] ? list[0].days : 0, cbmal: list[1] ? list[1].days : 0 };
+  };
 
   VR.NPCS = {
     reflexo: {
@@ -201,7 +230,7 @@
     if (id === "reflexo") { const L = n.lines[VR.S.settings.tone] || n.lines.acolhedor; return U.pick(L); }
     if (id === "oficial") {
       const c = VR.countdown();
-      if (c.pmal > 0) return `Faltam ${c.pmal} dias para a PMAL e ${c.cbmal} para o CBMAL. Hoje, vença um vilão e revise o que errou. Só isso.`;
+      if (c.list.length) return `Faltam ${c.list.map(g => `${g.days} dias para ${g.name}`).join(" e ")}. Hoje, vença um vilão e revise o que errou. Só isso.`;
       return n.line;
     }
     if (id === "guardiao") {

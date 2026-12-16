@@ -20,7 +20,7 @@
     U.$("#hXp").style.width = (100 * h.xp / VR.xpNeed(h.lvl)) + "%";
     U.$("#hStreak").textContent = VR.streak();
     U.$("#hGold").textContent = h.gold;
-    const c = VR.countdown(); U.$("#hCount").textContent = c.pmal > 0 && S.settings.countdown !== false ? `PMAL ${c.pmal}d` : ""; U.$("#hCount").hidden = !U.$("#hCount").textContent;
+    const c = VR.countdown(); U.$("#hCount").textContent = c.list.length && S.settings.countdown !== false ? `${c.list[0].name.slice(0, 10)} ${c.list[0].days}d` : ""; U.$("#hCount").hidden = !U.$("#hCount").textContent;
     U.$("#hReino").textContent = W.m.reino.name;
     // dica do momento
     const due = VR.Cards.due().length, marks = S.marks.filter(k => !k.done && k.map === W.idx).length;
@@ -234,7 +234,7 @@
     if (id === "oficial") {
       const best = VR.Villains.all().filter(v => ["ativo", "furia"].includes(VR.Villains.phase(v))).sort((a, b) => a.end - b.end)[0];
       const c = VR.countdown();
-      const sh = npcSheet("oficial", `<div class="vr-count"><div><b>${Math.max(0, c.pmal)}</b><small>dias · PMAL</small></div><div><b>${Math.max(0, c.cbmal)}</b><small>dias · CBMAL</small></div></div>
+      const sh = npcSheet("oficial", `${c.list.length ? `<div class="vr-count">${c.list.slice(0, 2).map(g => `<div><b>${g.days}</b><small>dias · ${esc(g.name)}</small></div>`).join("")}</div>` : `<p class="vr-hint">Cadastre sua prova ou meta com data nos Ajustes (Menu › Torre do Guardião) e eu conto os dias com você.</p>`}
         ${best ? `<p class="vr-p"><b>Ordem do dia:</b> vença <b>${esc(best.name)}</b> (${esc(best.tag)}). A janela dele fecha em ${U.fmtDur(best.end - Date.now())}.</p>` : `<p class="vr-p">Nenhum vilão ativo. Crie um no Bestiário: escolha o assunto que você mais evita.</p>`}`,
         `<button class="vr-btn ghost" data-close>Até mais</button>${best ? `<button class="vr-btn" data-track>Rastrear</button>` : `<button class="vr-btn" data-new>Abrir Bestiário</button>`}`);
       const t = sh.body.querySelector("[data-track]"); if (t) t.onclick = () => { VR.S.track = best.id; VR.save(); sh.close(true); VR.toast("A bússola aponta para " + esc(best.name) + "."); };
@@ -378,7 +378,7 @@
         };
         const sug = VR.suggestions();
         sh.set(`<div class="vr-tabs wide">${[["ativos", "Ativos"], ["dormindo", "Dormindo"], ["vencidos", "Vencidos"], ["sugestoes", "Sugestões"]].map(([k, n]) => `<button class="vr-tab ${tab === k ? "on" : ""}" data-t="${k}">${n}${groups[k] ? ` <small>${groups[k].length}</small>` : ` <small>${sug.length}</small>`}</button>`).join("")}</div>
-          ${tab === "sugestoes" ? `<p class="vr-hint">Pensadas a partir do edital PMAL/CBMAL, dos seus pontos fracos (Português, Penal Militar, teoria do crime, Física e Química), do TAF, do TCC e do treino de memória. Toque para adicionar e depois ajuste como quiser.</p>
+          ${tab === "sugestoes" ? `<p class="vr-hint">${VR.S.settings.pack === "pmal" ? "Pensadas a partir do edital PMAL/CBMAL, dos pontos fracos (Português, Penal Militar, teoria do crime, Física e Química), do TAF, do TCC e do treino de memória." : "Inimigos comuns de quem estuda: assuntos difíceis, redação, corpo parado, projeto parado e memória."}${VR.S.profile ? " As do seu perfil vêm primeiro." : ""} Toque para adicionar e depois ajuste como quiser.</p>
             <div class="vr-sug">${sug.map((s, i) => `<button class="vr-sg" data-s="${i}"><img src="${U.url("assets/px/bosses/" + s.sprite + ".webp")}" alt=""><span><b>${esc(s.name)}</b><small>${esc(s.tag)} · ${esc(VR.KINDS[s.kind].name)} · ${s.days} dias${s.hours ? ` · ${s.hours[0]}h–${s.hours[1]}h` : ""}</small><small>${esc(s.desc)}</small></span><i>＋</i></button>`).join("") || "<p class='vr-p'>Você já adicionou todas.</p>"}</div>`
             : `<div class="vr-vlist">${(groups[tab] || []).map(vCard).join("") || `<p class="vr-empty">${tab === "ativos" ? "Nenhum vilão ativo. Crie um ou pegue uma sugestão." : "Nada aqui."}</p>`}</div>`}
           <div class="vr-row end sticky"><button class="vr-btn" data-new>＋ Novo vilão</button></div>`);
@@ -570,6 +570,9 @@
           <div class="vr-2"><label class="vr-f"><span>Tom do Reflexo</span><select data-tone>${[["acolhedor", "Acolhedor"], ["provocador", "Provocador"], ["tatico", "Tático"]].map(([k, n]) => `<option value="${k}" ${S.settings.tone === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
           <label class="vr-f"><span>Aviso de sono (hora)</span><input type="number" min="20" max="23" data-sleep value="${S.settings.sleepHour}"></label></div>
           <label class="vr-f"><span>Nome do herói</span><input data-name value="${esc(h.name)}"></label>
+          <h3 class="vr-h3">Provas e metas com data</h3><p class="vr-hint">Aparecem na contagem do topo e na fala do Oficial. Deixe em branco para não usar.</p>
+          ${[0, 1].map(i => { const g = (VR.goals(), S.settings.goals[i]) || {}; return `<div class="vr-2"><label class="vr-f"><span>Prova ou meta ${i + 1}</span><input data-gn="${i}" maxlength="24" placeholder="${i ? "Outra prova" : "Ex.: ENEM, OAB, concurso"}" value="${esc(g.name || "")}"></label><label class="vr-f"><span>Data</span><input type="date" data-gd="${i}" value="${esc(g.date || "")}"></label></div>`; }).join("")}
+          <label class="vr-check"><input type="checkbox" data-pack ${S.settings.pack === "pmal" ? "checked" : ""}> Sugestões de vilões do edital PMAL/CBMAL</label>
           <div class="vr-row wrap"><button class="vr-btn sm ghost" data-look>Mudar aparência (no Dojo)</button><button class="vr-btn sm ghost" data-exp>Exportar progresso</button><label class="vr-btn sm ghost">Importar<input type="file" accept=".json" data-imp hidden></label><button class="vr-btn sm ghost" data-intro>Ver abertura</button><button class="vr-btn sm ghost danger-t" data-reset>Recomeçar</button></div>
           <p class="vr-hint">Arte: Dungeon Crawl Stone Soup (CC0), LPC (CC-BY-SA 3.0/GPL 3.0), 7Soul (CC0), sons Kenney (CC0). Fontes: Pixelify Sans, Instrument Sans e Red Hat Mono (OFL). Detalhes em CREDITOS.md.</p>`);
         sh.body.querySelector(".vr-hero-p").appendChild(VR.portrait("hero", 112));
@@ -580,6 +583,9 @@
         $("[data-tone]").onchange = e => { S.settings.tone = e.target.value; VR.save(); };
         $("[data-sleep]").onchange = e => { S.settings.sleepHour = U.clamp(+e.target.value || 23, 20, 23); VR.save(); };
         $("[data-name]").onchange = e => { h.name = e.target.value.trim(); VR.save(); hud(); };
+        const saveGoals = () => { S.settings.goals = [0, 1].map(i => ({ name: $(`[data-gn="${i}"]`).value.trim(), date: $(`[data-gd="${i}"]`).value })).filter(g => g.name && g.date); VR.save(); hud(); };
+        sh.body.querySelectorAll("[data-gn],[data-gd]").forEach(i => i.onchange = saveGoals);
+        $("[data-pack]").onchange = e => { S.settings.pack = e.target.checked ? "pmal" : ""; VR.save(); };
         $("[data-look]").onclick = () => { sh.close(true); VR.openPanel("heroi"); };
         $("[data-intro]").onclick = () => { sh.close(true); VR.intro(true); };
         $("[data-exp]").onclick = () => {
@@ -688,10 +694,11 @@
       const setup = () => {
         const dh = VR.Dojo.hero();
         const sug = VR.suggestions().filter(s => !s.ref);
-        const pre = new Set(["Sentinela da Crase", "Hidra da Teoria do Crime"]); sug.forEach((s, k) => { if (s.fromProfile && k < 2) pre.add(s.name); });
+        const pre = new Set(VR.S.settings.pack === "pmal" ? ["Sentinela da Crase", "Hidra da Teoria do Crime"] : ["Titã do Conteúdo Atrasado"]); sug.forEach((s, k) => { if (s.fromProfile && k < 2) pre.add(s.name); });
         el.innerHTML = `<div class="vr-setup"><span class="vr-eyebrow"><i></i>Antes de entrar</span><h2>Quem entra no calabouço?</h2>
           <label class="vr-f"><span>Nome do herói</span><input data-name value="${esc((dh && dh.name) || VR.S.hero.name || "")}" placeholder="Seu nome de herói"></label>
           <label class="vr-f"><span>Como o Reflexo (sua face oculta) fala com você?</span><select data-tone><option value="acolhedor">Acolhedor: mostra o que falta, sem bronca</option><option value="provocador">Provocador: te cutuca</option><option value="tatico">Tático: direto ao ponto</option><option value="silencio">Silêncio: só fala quando você chama</option></select></label>
+          <div class="vr-2"><label class="vr-f"><span>Sua prova ou meta (opcional)</span><input data-gname maxlength="24" placeholder="Ex.: ENEM, OAB, concurso"></label><label class="vr-f"><span>Data</span><input type="date" data-gdate></label></div>
           <h3 class="vr-h3">Vilões de prazo (opcional)</h3><p class="vr-hint">Assuntos grandes com data. Eles se escondem no mapa e têm janela de tempo. Os deveres do dia a dia você cria logo depois, no Quadro de Deveres.</p>
           <div class="vr-pick">${sug.map((s, k) => `<label class="vr-pk"><input type="checkbox" data-s="${k}" ${pre.has(s.name) ? "checked" : ""}><img src="${U.url("assets/px/bosses/" + s.sprite + ".webp")}" alt=""><span><b>${esc(s.name)}</b><small>${esc(s.tag)} · ${esc(VR.KINDS[s.kind].name)} · ${s.days} dias</small></span></label>`).join("")}</div>
           <div class="vr-row end"><button class="vr-btn big" data-enter>Entrar no Átrio →</button></div></div>`;
@@ -699,6 +706,8 @@
         el.querySelector("[data-enter]").onclick = () => {
           VR.S.hero.name = el.querySelector("[data-name]").value.trim() || "Herói";
           VR.S.settings.tone = el.querySelector("[data-tone]").value;
+          const gn = el.querySelector("[data-gname]").value.trim(), gd = el.querySelector("[data-gdate]").value;
+          VR.goals(); if (gn && gd) VR.S.settings.goals = [{ name: gn, date: gd }];
           el.querySelectorAll("[data-s]:checked").forEach(c => { const s = sug[+c.dataset.s]; const v = VR.Villains.create({ ...s, map: 0 }); v.map = 0; VR.Villains.place(v, VR.map(0).entry); });
           VR.Cards.syncDojo();
           VR.S.onboarded = true; VR.save(true); finish();

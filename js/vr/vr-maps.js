@@ -288,7 +288,7 @@
     { id: "arena", name: "Arena de Memorização", tile: "statue_sword", view: "arena", desc: "Números, nomes, rostos e textos com tempo." },
     { id: "palaces", name: "Santuário dos Palácios", tile: "statue_angel", view: "palaces", desc: "Seus palácios e lóci." },
     { id: "pao", name: "Oráculo PAO", tile: "statue_orb", view: "pao", desc: "Sistema PAO 00–99." },
-    { id: "concurso", name: "Estátua do Edital", tile: "golden_statue", view: "concurso", desc: "Edital PMAL/CBMAL, blocos e revisões." },
+    { id: "concurso", name: "Estátua do Edital", tile: "golden_statue", view: "concurso", desc: "Edital, blocos de estudo e revisões." },
     { id: "reading", name: "Púlpito da Leitura", tile: "book_cyan", view: "reading", desc: "Textos, PDFs e revisão espaçada." },
     { id: "academy", name: "Academia dos Mestres", tile: "statue_twins", view: "academy", desc: "Técnicas e treinos guiados." }
   ];

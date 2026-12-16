@@ -1,4 +1,4 @@
-const CACHE_NAME = "vencerpg-v2-4-0-cache";
+const CACHE_NAME = "vencerpg-v2-4-1-cache";
 const ASSETS = [
   "./",
   "./index.html",

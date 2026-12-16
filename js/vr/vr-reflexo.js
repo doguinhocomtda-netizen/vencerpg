@@ -1,10 +1,10 @@
 /* ==========================================================================
-   VENCERPG v2 — O Reflexo (Nêmesis): a versão do Theus que "venceu", a que
-   planeja sistemas perfeitos e nunca executa. Conhece o dossiê dele, reage
+   VENCERPG v2 — O Reflexo (Nêmesis): a versão do jogador que "venceu", a que
+   planeja sistemas perfeitos e nunca executa. Conhece o dossiê, reage
    aos eventos do jogo, propõe apostas concretas, evolui (Zombeteiro →
    Companheiro, arco da Badeline), faz o check-in da noite ("Você se traiu
    hoje?"), tem modo "hoje tá pesado" e a sessão lado a lado (body double).
-   Limites duros: nunca fala de epilepsia, remédios, família, corpo/aparência
+   Limites duros: nunca fala de saúde, remédios, família, corpo/aparência
    ou dinheiro; provoca comportamentos, nunca a pessoa. Depois do horário de
    sono só manda dormir.
    ========================================================================== */
@@ -45,7 +45,7 @@
         "Eu conheço todas as suas desculpas, porque fui eu que escrevi. Bora ver qual você não usa hoje.",
         "Tô aqui. Não pra te julgar: pra te lembrar do que você mesmo disse que queria.",
         "Você já me venceu antes. Pouco, mas venceu. Hoje dá de novo.",
-        "Eu sou o Theus que montou o sistema perfeito e nunca abriu. Você não precisa ser eu.",
+        "Eu sou a versão de {heroi} que montou o sistema perfeito e nunca abriu. Você não precisa ser eu.",
         "Um golpe pequeno já me deixa sem argumento. Só um.",
         "Eu sei que você sabe o que tem que fazer. A gente só nunca começou junto.",
         "Respira. Escolhe uma coisa concreta. Eu fico olhando.",
@@ -67,7 +67,7 @@
       ],
       provocador: [
         "Olha quem voltou. Veio fazer ou veio olhar, igual faz no Obsidian?",
-        "Eu sou o Theus que venceu. O que planeja perfeito e nunca executa. Tô ganhando, né?",
+        "Eu sou a versão de {heroi} que venceu. A que planeja perfeito e nunca executa. Tô ganhando, né?",
         "Você sempre diz que amanhã começa. Eu adoro o seu amanhã.",
         "Pode falar: hoje você vai ‘só organizar primeiro’. Eu espero.",
         "Eu conheço você melhor que você. Por isso eu aposto contra.",
@@ -182,7 +182,7 @@
         "Criar tarefa é planejamento. Planejamento é meu território."
       ],
       provocador: [
-        "{n} tarefas criadas e nenhuma feita. Esse é o Theus que eu conheço.",
+        "{n} tarefas criadas e nenhuma feita. Essa é a versão de {heroi} que eu conheço.",
         "Olha a lista crescendo! Igual a Metodologia 1.0, 1.1, 1.2…",
         "Mais uma? Vai, cria mais uma. Eu adoro lista que só cresce.",
         "Você tá montando o sistema perfeito de novo. Eu tô amando.",
@@ -251,7 +251,7 @@
         "Uma feita e você já tá se achando, né? Faz outra então.",
         "Isso foi irritante. Faz de novo pra eu ver se foi acaso.",
         "Eu ia apostar que ela ficava pra semana que vem. Ia perder.",
-        "Hm. Terminou. Quem é você e o que fez com o Theus que eu conheço?",
+        "Hm. Terminou. Quem é você e o que fez com a versão de {heroi} que eu conheço?",
         "Tá bom. Ponto seu. Mas eu ainda tô na frente no histórico.",
         "Feito. Mas amanhã você acorda tarde e cancela tudo, né? Prova que não."
       ]
@@ -640,7 +640,7 @@
     },
     checkinNao: { all: ["Você não se traiu hoje. Anotei. Isso é mais raro do que parece.", "Hoje você foi quem disse que seria. Eu vi.", "Sem traição hoje. Amanhã eu cobro de novo, mas hoje é seu."] },
     checkinPouco: { all: ["Um pouco. Honesto. Isso já é mais do que eu faria.", "Meio dia seu, meio meu. Amanhã a gente vê quem leva.", "Admitir o ‘um pouco’ é o começo de não repetir."] },
-    checkinSim: { all: ["Você admitiu. Isso é coragem, não fracasso. Amanhã começa pela frase que você escreveu.", "Hoje foi meu. Amanhã não precisa ser.", "Você se traiu e teve coragem de escrever. O Theus que eu sou nunca escreveu."] },
+    checkinSim: { all: ["Você admitiu. Isso é coragem, não fracasso. Amanhã começa pela frase que você escreveu.", "Hoje foi meu. Amanhã não precisa ser.", "Você se traiu e teve coragem de escrever. A versão de {heroi} que eu sou nunca escreveu."] },
     sleep: {
       all: [
         "Já passou da hora. Vai dormir. Sono é treino.",
@@ -662,7 +662,7 @@
     "Hm. Você tá fazendo mais do que eu esperava. Ainda não acredito, mas tô olhando.",
     "Tá bom. Eu te respeito. Não conta pra ninguém.",
     "Agora você é meu rival de verdade. Não tem mais vitória fácil pra mim.",
-    "Eu era o Theus que planejava e não fazia. Você me mostrou o outro. Agora eu ando com você."
+    "Eu era a versão de {heroi} que planejava e não fazia. Você me mostrou o outro. Agora eu ando com você."
   ];
   /* falas do arco (Badeline): a partir de Respeitoso, ele amolece */
   const EVO = {
@@ -717,15 +717,17 @@
       s.stage = g.i; VR.save();
       VR.emit("reflexo:stage", { stage: g.i, name: g.name });
       VR.sfx("nivel");
-      queue({ prio: 9, direct: true, text: EVOLVE[g.i], act: { label: "Ver", fn: () => VR.openPanel("reflexo") } });
+      queue({ prio: 9, direct: true, text: fill(EVOLVE[g.i], {}) || EVOLVE[g.i], act: { label: "Ver", fn: () => VR.openPanel("reflexo") } });
       setTimeout(() => VR.toast(`O Reflexo agora é <b>${esc(g.name)}</b>. ${esc(g.desc)}`, "ok"), 300);
       rerender();
     }
   }
 
   /* ---------------- escolher / preencher falas ---------------- */
+  const heroName = () => { const n = String((VR.S && VR.S.hero && VR.S.hero.name) || "").trim(); return n && n !== "Herói" ? n : "você"; };
   const fill = (t, c) => {
     let ok = true;
+    if (t.indexOf("{heroi}") >= 0) c = Object.assign({ heroi: heroName() }, c);
     const s = t.replace(/\{(\w+)\}/g, (_, k) => { const v = c[k]; if (v === undefined || v === null || v === "") { ok = false; return ""; } return typeof v === "string" ? v.replace(/(?<!\.)\.\s*$/, "") : String(v); });
     return ok ? s : null;
   };
@@ -1207,7 +1209,7 @@
   }
 
   /* ---------------- "hoje tá pesado" ---------------- */
-  const MICRO = [["Ler 1 página", "livros"], ["Fazer 1 questão", "estudo"], ["Calçar o tênis e sair na porta", "corpo"], ["Arrumar uma coisa só", "casa"], ["Escrever 3 linhas do TCC", "projetos"], ["Revisar 1 erro", "estudo"], ["Beber água e respirar 2 minutos", "saude"]];
+  const MICRO = [["Ler 1 página", "livros"], ["Fazer 1 questão", "estudo"], ["Calçar o tênis e sair na porta", "corpo"], ["Arrumar uma coisa só", "casa"], ["Escrever 3 linhas do projeto", "projetos"], ["Revisar 1 erro", "estudo"], ["Beber água e respirar 2 minutos", "saude"]];
   function heavyOn() {
     const s = st();
     s.heavy = U.dk();
@@ -1411,8 +1413,9 @@
   if (VR.NPCS && VR.NPCS.reflexo) {
     const n = VR.NPCS.reflexo;
     n.role = "o você que venceu";
-    n.intro = "Eu sou o Theus que venceu: o que monta o sistema perfeito e nunca executa. Eu tenho razão sobre o seu passado. Me prova errado sobre o seu futuro.";
-    n.lines = { acolhedor: B.greet.acolhedor, tatico: B.greet.tatico, provocador: B.greet.provocador, silencio: ["…"] };
+    n.intro = "Eu sou a sua versão que venceu: a que monta o sistema perfeito e nunca executa. Eu tenho razão sobre o seu passado. Me prova errado sobre o seu futuro.";
+    const nl = a => new Proxy(a, { get: (o, k) => { const v = o[k]; return typeof v === "string" && v.indexOf("{") >= 0 ? (fill(v, {}) || "Me prova errado hoje.") : v; } });
+    n.lines = { acolhedor: nl(B.greet.acolhedor), tatico: nl(B.greet.tatico), provocador: nl(B.greet.provocador), silencio: ["…"] };
   }
   const origLine = VR.npcLine;
   VR.npcLine = function (id) {

@@ -628,6 +628,9 @@
           <p class="vr-hint">Sono regular protege a memória e a saúde, e é parte do treino. Depois do corte o jogo registra o que você fez, mas não paga XP nem ouro. Acordou tarde? O dia não acabou: vira Dia Curto, e 3 golpes salvam ele.</p>
           <h3 class="vr-h3">Tom do Reflexo</h3>
           <div class="vr-town-tones">${TONES.map(([k, n, d]) => `<label class="vr-town-tone ${S.settings.tone === k ? "on" : ""}"><input type="radio" name="vrtone" value="${k}" ${S.settings.tone === k ? "checked" : ""}><b>${n}</b><small>${d}</small></label>`).join("")}</div>
+          <h3 class="vr-h3">Provas e metas com data</h3><p class="vr-hint">Aparecem na contagem do topo e na fala do Oficial. Deixe em branco para não usar.</p>
+          ${[0, 1].map(i => { VR.goals(); const g = S.settings.goals[i] || {}; return `<div class="vr-2"><label class="vr-f"><span>Prova ou meta ${i + 1}</span><input data-gn="${i}" maxlength="24" placeholder="${i ? "Outra prova" : "Ex.: ENEM, OAB, concurso"}" value="${U.esc(g.name || "")}"></label><label class="vr-f"><span>Data</span><input type="date" data-gd="${i}" value="${U.esc(g.date || "")}"></label></div>`; }).join("")}
+          <label class="vr-check"><input type="checkbox" data-pack ${S.settings.pack === "pmal" ? "checked" : ""}> Sugestões de vilões do edital PMAL/CBMAL</label>
           <h3 class="vr-h3">Ritmo do jogo</h3>
           <label class="vr-f"><span>Teto diário de XP: <b data-capv>${ec.capXp || 600}</b></span><input type="range" min="300" max="1000" step="50" value="${ec.capXp || 600}" data-cap></label>
           <p class="vr-hint">Ao bater o teto, o jogo para de pagar. Ele não deve roubar o tempo da tarefa.</p>
@@ -656,6 +659,9 @@
         const cap = $("[data-cap]"); cap.oninput = () => { $("[data-capv]").textContent = cap.value; }; cap.onchange = () => { ec.capXp = U.clamp(+cap.value, 300, 1000); saved(); };
         const mx = $("[data-max]"); if (mx) mx.onchange = () => { const D = VR.ns("duties", {}); D.maxToday = +mx.value; saved(); };
         $("[data-wf]").onchange = e => { S.streak.weekendsFree = e.target.checked; saved(); };
+        const saveGoals = () => { S.settings.goals = [0, 1].map(i => ({ name: $(`[data-gn="${i}"]`).value.trim(), date: $(`[data-gd="${i}"]`).value })).filter(g => g.name && g.date); saved(); };
+        sh.body.querySelectorAll("[data-gn],[data-gd]").forEach(i => i.onchange = saveGoals);
+        $("[data-pack]").onchange = e => { S.settings.pack = e.target.checked ? "pmal" : ""; saved(); };
         sh.body.querySelectorAll("[data-set]").forEach(i => i.onchange = () => { S.settings[i.dataset.set] = i.checked; saved(); });
         $("[data-dpad]").onchange = e => { S.settings.dpad = e.target.value; saved(); applyDpad(); };
         if (VR.Notify) bindNotify(sh, draw);
